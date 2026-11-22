@@ -128,7 +128,11 @@ def main():
     for model in args.models:
         for ds in args.datasets:
             run = model + ("_trial" if args.trial else "")
-            fn, ck = load_model(model, ds, run)
+            try:
+                fn, ck = load_model(model, ds, run)
+            except (SystemExit, FileNotFoundError) as e:  # unfinished/failed training: test the others
+                print(f"SKIPPED {model} / {ds}: {e}", flush=True)
+                continue
             out_dir = RESULTS / run / ds
             out_dir.mkdir(parents=True, exist_ok=True)
             times = []

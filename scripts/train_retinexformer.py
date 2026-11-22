@@ -51,6 +51,11 @@ def make_cfg(dataset, total_iter, exp_name, bench=False):
                       "GT_size", "use_flip", "use_rot", "color", "batch_size", "n_workers"):
                 d.pop(k, None)
         tr["geometric_augs"] = True
+    if BASE[dataset] == "RetinexFormer_LOL_v2_real.yml":
+        # batch 8 x 256x256 needs 12.5 GB (> 12 GB RTX 3060; Windows then spills to system RAM at ~1.6 s/it).
+        # User decision 2026-11-22: keep the official 256x256 patches, batch 4 (9.7 GB, 0.31 s/it); lr unchanged.
+        tr["batch_size_per_gpu"] = 4
+        tr["mini_batch_sizes"] = [4]
     opt["name"] = exp_name
     opt["manual_seed"] = 42
     tr["dataroot_lq"], tr["dataroot_gt"] = (split_dir(dataset, "train", q).as_posix() for q in ("low", "high"))
