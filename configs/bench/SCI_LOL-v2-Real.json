@@ -1,0 +1,10 @@
+{
+  "model": "SCI",
+  "dataset": "LOL-v2-Real",
+  "peak_gpu_gb": 1.91,
+  "unit": "epoch",
+  "s_per_iter": 0.09119389966554842,
+  "iters_per_epoch": 639,
+  "val_s": 5.433032699998876,
+  "official_epochs": 3000
+}

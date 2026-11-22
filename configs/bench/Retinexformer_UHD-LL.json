@@ -1,0 +1,10 @@
+{
+  "model": "Retinexformer",
+  "dataset": "UHD-LL",
+  "peak_gpu_gb": 2.57,
+  "unit": "iteration",
+  "s_per_iter": 0.31880000000000003,
+  "val_s": 91.05749260000084,
+  "official_iters": 150000,
+  "train_pairs": 1900
+}

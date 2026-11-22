@@ -1,0 +1,10 @@
+{
+  "model": "Retinexformer",
+  "dataset": "LOL-v2-Real",
+  "peak_gpu_gb": 0.62,
+  "unit": "iteration",
+  "s_per_iter": 0.31366923076923076,
+  "val_s": 9.846260800000891,
+  "official_iters": 150000,
+  "train_pairs": 639
+}

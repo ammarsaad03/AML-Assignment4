@@ -1,0 +1,10 @@
+{
+  "model": "SCI",
+  "dataset": "UHD-LL",
+  "peak_gpu_gb": 1.93,
+  "unit": "epoch",
+  "s_per_iter": 0.09831619096989637,
+  "iters_per_epoch": 1900,
+  "val_s": 52.56331879999925,
+  "official_epochs": 3000
+}

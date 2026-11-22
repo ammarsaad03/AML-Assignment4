@@ -1,0 +1,20 @@
+{
+  "model": "URetinex-Net++",
+  "dataset": "LOL-v2-Real",
+  "peak_gpu_gb": 0.6,
+  "unit": "epoch_per_stage",
+  "s_per_iter_stage": {
+    "decom_low": 0.019943903378368082,
+    "decom_high": 0.01906716081081155,
+    "unfolding": 0.08308618378378997,
+    "adjust": 0.07055763851351642
+  },
+  "iters_per_epoch": 159,
+  "val_s": 9.317490700002963,
+  "official_epochs": {
+    "decom_low": 2000,
+    "decom_high": 300,
+    "unfolding": 2000,
+    "adjust": 100
+  }
+}

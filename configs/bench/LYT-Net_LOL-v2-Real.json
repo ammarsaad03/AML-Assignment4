@@ -1,0 +1,10 @@
+{
+  "model": "LYT-Net",
+  "dataset": "LOL-v2-Real",
+  "peak_gpu_gb": 1.92,
+  "unit": "epoch",
+  "s_per_iter": 0.08787230234112794,
+  "iters_per_epoch": 639,
+  "val_s": 6.66929259999597,
+  "official_epochs": 1500
+}

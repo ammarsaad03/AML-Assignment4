@@ -1,0 +1,15 @@
+{
+  "model": "R2RNet",
+  "dataset": "LOL-v2-Real",
+  "peak_gpu_gb": 7.65,
+  "unit": "epoch_per_phase",
+  "s_per_iter_phase": {
+    "Decom": 0.393354801666707,
+    "Denoise": 0.43143444833331157,
+    "Relight": 0.4838821183333494
+  },
+  "val_s": 36.74909029999981,
+  "s_per_iter": 0.436223789444456,
+  "iters_per_epoch": 159,
+  "official_epochs": 20
+}

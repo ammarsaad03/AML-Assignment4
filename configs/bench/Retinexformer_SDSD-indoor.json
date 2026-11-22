@@ -1,0 +1,10 @@
+{
+  "model": "Retinexformer",
+  "dataset": "SDSD-indoor",
+  "peak_gpu_gb": 1.22,
+  "unit": "iteration",
+  "s_per_iter": 0.08486923076923077,
+  "val_s": 60.61090509999849,
+  "official_iters": 50000,
+  "train_pairs": 1505
+}

@@ -1,0 +1,10 @@
+{
+  "model": "HVI-CIDNet",
+  "dataset": "SDSD-indoor",
+  "peak_gpu_gb": 10.27,
+  "unit": "epoch",
+  "s_per_iter": 0.7019752562814049,
+  "iters_per_epoch": 189,
+  "val_s": 54.53865399999995,
+  "official_epochs": 1000
+}

@@ -1,0 +1,20 @@
+{
+  "model": "URetinex-Net++",
+  "dataset": "SDSD-indoor",
+  "peak_gpu_gb": 1.19,
+  "unit": "epoch_per_stage",
+  "s_per_iter_stage": {
+    "decom_low": 0.044520695973158386,
+    "decom_high": 0.045245501342277984,
+    "unfolding": 0.0928907751677743,
+    "adjust": 0.07770917583892263
+  },
+  "iters_per_epoch": 376,
+  "val_s": 55.34991169999921,
+  "official_epochs": {
+    "decom_low": 2000,
+    "decom_high": 300,
+    "unfolding": 2000,
+    "adjust": 100
+  }
+}

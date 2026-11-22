@@ -1,0 +1,10 @@
+{
+  "model": "HVI-CIDNet",
+  "dataset": "LOL-v2-Real",
+  "peak_gpu_gb": 10.27,
+  "unit": "epoch",
+  "s_per_iter": 0.7189561391959747,
+  "iters_per_epoch": 80,
+  "val_s": 9.61551899999904,
+  "official_epochs": 1000
+}

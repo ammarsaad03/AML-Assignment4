@@ -1,0 +1,20 @@
+{
+  "model": "URetinex-Net++",
+  "dataset": "UHD-LL",
+  "peak_gpu_gb": 2.52,
+  "unit": "epoch_per_stage",
+  "s_per_iter_stage": {
+    "decom_low": 0.6899065422818581,
+    "decom_high": 0.7387052395973316,
+    "unfolding": 0.6838127395972975,
+    "adjust": 0.6502858516778482
+  },
+  "iters_per_epoch": 475,
+  "val_s": 81.87766449999981,
+  "official_epochs": {
+    "decom_low": 2000,
+    "decom_high": 300,
+    "unfolding": 2000,
+    "adjust": 100
+  }
+}

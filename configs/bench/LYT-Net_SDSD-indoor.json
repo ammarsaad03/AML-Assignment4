@@ -1,0 +1,10 @@
+{
+  "model": "LYT-Net",
+  "dataset": "SDSD-indoor",
+  "peak_gpu_gb": 2.25,
+  "unit": "epoch",
+  "s_per_iter": 0.0913763939799452,
+  "iters_per_epoch": 1505,
+  "val_s": 44.995212099995115,
+  "official_epochs": 1500
+}

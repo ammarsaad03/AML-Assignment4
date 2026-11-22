@@ -1,0 +1,10 @@
+{
+  "model": "LYT-Net",
+  "dataset": "UHD-LL",
+  "peak_gpu_gb": 9.33,
+  "unit": "epoch",
+  "s_per_iter": 0.11180968561872993,
+  "iters_per_epoch": 1900,
+  "val_s": 83.28999569999723,
+  "official_epochs": 1500
+}

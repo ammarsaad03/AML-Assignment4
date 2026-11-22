@@ -1,0 +1,15 @@
+{
+  "model": "R2RNet",
+  "dataset": "UHD-LL",
+  "peak_gpu_gb": 13.99,
+  "unit": "epoch_per_phase",
+  "s_per_iter_phase": {
+    "Decom": 1.0268436266667171,
+    "Denoise": 1.065081529999952,
+    "Relight": 1.1181288233333058
+  },
+  "val_s": 11531.989678599995,
+  "s_per_iter": 1.070017993333325,
+  "iters_per_epoch": 475,
+  "official_epochs": 20
+}

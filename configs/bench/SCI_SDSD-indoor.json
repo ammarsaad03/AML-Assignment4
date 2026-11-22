@@ -1,0 +1,10 @@
+{
+  "model": "SCI",
+  "dataset": "SDSD-indoor",
+  "peak_gpu_gb": 3.89,
+  "unit": "epoch",
+  "s_per_iter": 0.12687380066889573,
+  "iters_per_epoch": 1505,
+  "val_s": 39.58085589999973,
+  "official_epochs": 3000
+}
