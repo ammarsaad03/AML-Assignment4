@@ -24,7 +24,7 @@ from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
 from common import MODELS, list_images, seed_everything, split_dir
-from train_common import Progress, Run, StepTimer, ValSet, checkpoint_steps, get_budget, write_bench
+from train_common import Progress, Run, StepTimer, ValSet, checkpoint_steps, get_budget, time_validation, write_bench
 
 CID = MODELS / "HVI-CIDNet"
 sys.path.insert(0, str(CID))
@@ -111,7 +111,9 @@ def main():
                 n += 1
                 if n >= args.bench + timer.warmup:
                     break
+        model.eval()
         write_bench(NAME, args.dataset, {"unit": "epoch", "s_per_iter": timer.s_per_iter, "iters_per_epoch": ipe,
+                                         "val_s": time_validation(args.dataset, lambda x: model(x)),
                                          "official_epochs": OFFICIAL_EPOCHS})
         return
 

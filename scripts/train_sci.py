@@ -20,7 +20,7 @@ import torch
 import torch.nn as nn
 
 from common import MODELS, seed_everything, split_dir
-from train_common import Progress, Run, StepTimer, ValSet, checkpoint_steps, get_budget, write_bench
+from train_common import Progress, Run, StepTimer, ValSet, checkpoint_steps, get_budget, time_validation, write_bench
 
 sys.path.insert(0, str(MODELS / "SCI" / "TPAMI"))
 from model import Network  # noqa: E402
@@ -97,7 +97,9 @@ def main():
                 timer.tick()
                 if n >= args.bench + timer.warmup:
                     break
+        model.eval()
         write_bench(NAME, args.dataset, {"unit": "epoch", "s_per_iter": timer.s_per_iter, "iters_per_epoch": ipe,
+                                         "val_s": time_validation(args.dataset, lambda x: model(x)[1][0], multiple=1),
                                          "official_epochs": OFFICIAL_EPOCHS})
         return
 

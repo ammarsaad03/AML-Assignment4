@@ -1,4 +1,4 @@
-# Training and evaluation protocol (draft, 2026-11-22)
+# Training and evaluation protocol (2026-11-22)
 
 **Status: approved 2026-11-22 (4 h budget, checkpoint plan).** Everything here is fixed **before any training result is seen**. Numbers marked
 "est." come from the smoke tests (`aml4`, RTX 3060 12 GB, 16 GB RAM). The exact iteration counts are measured by a timing
@@ -21,21 +21,25 @@ augmentation.
 
 | Rule | How |
 |---|---|
-| Shorter schedule | The iteration count `N` comes from the 4 h budget (≈ 10 % is reserved for validation). `N` is **measured once by a timing benchmark before any training and then fixed**: the budget is a number of iterations, not a wall-clock limit, so other use of the PC during training only stretches the wall time and never changes how much a model is trained. |
+| Shorter schedule | The iteration count `N` comes from the 4 h budget **including validation**: the benchmark also times one validation pass, and `N` = what fits in 4 h minus the run's validation passes (`scripts/benchmark.py`, `configs/budget.json`). `N` is **measured once by a timing benchmark before any training and then fixed**: the budget is a number of iterations, not a wall-clock limit, so other use of the PC during training only stretches the wall time and never changes how much a model is trained. |
 | Settings on datasets without an official config | No model has an official UHD-LL configuration, and only Retinexformer has one for SDSD. Each model uses its own **LOL-v2-Real settings** (or its only/default settings) wherever no dataset-specific official configuration exists; Retinexformer uses its official SDSD-indoor settings on SDSD. |
 | LR schedule | Compressed to `N`: every milestone, period or `T_max` is multiplied by `N / N_official`. The shape (cosine, restarts, steps) is unchanged. |
 | Warm-up | Kept at its **official absolute length**. It is a stability mechanism, not a schedule length: without it HVI-CIDNet collapsed to black outputs in the smoke test. |
-| Multi-stage models | The budget is split across stages in the official proportion (URetinex-Net++: 3 stages; R2RNet: 3 phases). |
+| Multi-stage models | Every stage gets the same fraction of its official length (URetinex-Net++: 4 trainings, decom-low 2000 / decom-high 300 / unfolding 2000 / adjustment 100 epochs; R2RNet: 3 phases × 20 epochs). |
+| Safeguards | Non-finite losses are counted in the log; a checkpoint with non-finite weights stops the run with an error. |
 | Seed | 42 everywhere (data split, crops, initialisation). |
 | Training code | Each model's **official** training step (network, loss, optimizer update) wrapped by one shared helper of ours (budget, schedule compression, checkpoints, validation, logging, resume) and one queue runner. No generic trainer framework: re-writing the official loops (SCI's alternating optimizers, URetinex-Net++'s 4 sequential trainings, R2RNet's phases, BasicSR for Retinexformer) would risk departing from the official methods. |
 | Speed settings (all models) | Data-loader workers 4 with `persistent_workers`, `pin_memory`, cuDNN autotune (except where the official code disables cuDNN: URetinex-Net++, kept). **No mixed precision**: it changes the arithmetic, and divisions by illumination (SCI, Retinex models) and HVI's `atan2`/`pow` risk fp16 overflow; applying it to only some models would break equal compute. |
 
 ## 2. Data
 
+Splits are made by `scripts/make_splits.py` (lists in `configs/splits/`). SDSD validation scenes: pair10, pair14, pair31 (150 frames).
+
+
 | Dataset | Train | Validation (held out from train) | Test | Training input |
 |---|---|---|---|---|
 | LOL-v2-Real | 639 | 50 random pairs (seed 42) | 100 (official) | official crops per model (600×400 images) |
-| SDSD-indoor | train folders minus val scenes | **3 whole scenes (both clips)**, seed 42: no frame of a val scene in training | 308 frames, 12 folders (Retinexformer split) | 960×512 frames |
+| SDSD-indoor | 1,505 | **3 whole scenes (both clips)**, seed 42: no frame of a val scene in training | 308 frames, 12 folders (Retinexformer split) | 960×512 frames |
 | UHD-LL | 1,900 | 100 random pairs (seed 42) | 150 (official) | official random crops from the 3840×2160 JPGs |
 
 * Validation on UHD-LL uses the **central 1024×1024 crop** of each val image (full 4K validation would eat the budget).
@@ -48,9 +52,9 @@ augmentation.
 
 | Model | Checkpoints per run (each one validated) |
 |---|---|
-| Retinexformer, SCI, HVI-CIDNet, LYT-Net | 20 (every 5 % of the run) |
-| URetinex-Net++ | 40 = 10 per training step (decom-low, decom-high, unfolding, adjustment + fusion) |
-| R2RNet | 30 = 10 per phase (Decom, Denoise, Relight) |
+| Retinexformer, SCI, HVI-CIDNet, LYT-Net | 20 (every 5 % of the run; validated when saved) |
+| URetinex-Net++ | 10 per training step (decom-low, decom-high, unfolding, adjustment + fusion). The 10 adjustment checkpoints are validated after training (see below). |
+| R2RNet | 10 per phase (Decom, Denoise, Relight); fewer if a phase has < 10 epochs (it saves once per epoch). The Relight checkpoints are validated **after** training, so a crash between saving and validating can never leave a checkpoint unvalidated. |
 
 ≈ 450 checkpoints in total (≈ 4 GB). Each run also keeps one **resume checkpoint** (weights + optimizer + scheduler +
 step, overwritten), so a crashed run continues where it stopped. Training loss is logged continuously and validation
@@ -58,7 +62,13 @@ PSNR/SSIM at every checkpoint (CSV) for the training curves.
 
 * Supervised models (Retinexformer, URetinex-Net++, HVI-CIDNet, R2RNet, LYT-Net): checkpoint with the **best validation PSNR**.
   Multi-stage models pass the **final** checkpoint of each earlier stage to the next one (as the official pipelines do);
-  selection is done in the last stage.
+  selection is done in the last stage. Validation PSNR is our `eval/metrics.py` on 8-bit outputs, except Retinexformer,
+  which is selected by BasicSR's own validation PSNR on the same held-out split.
+* **URetinex-Net++ illumination ratio.** The network needs a target brightness ratio. Its official validation and
+  `test.py` default (`ratio=None`) derive it from the **ground-truth** image, which is unavailable at test time. We use a
+  **fixed ratio chosen on our validation split**: first the best adjustment checkpoint at ratio 5 (Assignment 2's value
+  for URetinex-Net), then the ratio for that checkpoint from {2, 3, 4, 5, 6, 8, 10, 12, 15}. Training itself uses the
+  ground truth as the official code does (supervised training).
 * SCI is unsupervised (trained without ground truth), so its **final checkpoint** is used, as in Assignment 2.
 * The test set is never used for any choice.
 
@@ -83,8 +93,14 @@ PSNR/SSIM at every checkpoint (CSV) for the training curves.
 | R2RNet, LYT-Net, SCI | Hard-coded or placeholder data paths; R2RNet expects LSRW's `Huawei/Nikon/*.jpg` | Paths passed by our scripts |
 | URetinex-Net++ | Checkpoint names with `:` and > 260 characters (Windows) | `scripts/run_official.py` (names only) |
 | all | PyTorch ≥ 2.6 `torch.load` default | `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` |
+| URetinex-Net++ | Validation and `test.py` default derive the illumination ratio from the ground truth | Fixed ratio chosen on validation (section 3) |
+| URetinex-Net++ | Official adjustment-stage `reload` never triggers (looks for the file name without `.pth`) | Resume at stage level: finished stages are skipped |
+| R2RNet | `compute_vgg_loss` reloads the 59 MB VGG16 file from disk on every call (3× per step) | Loaded once and cached: same frozen weights and loss values, only faster |
+| R2RNet | `R2RNet.train()` shadows PyTorch's `train(mode)`, so `.eval()` fails | Not needed: its networks have no mode-dependent layers (no BatchNorm/Dropout) |
+| R2RNet | Each phase relies on earlier phases still being in memory; resume restores weights only | Earlier phases' final weights loaded before each phase (official limitation on optimizer state noted) |
+| R2RNet | `predict()` saves lossy JPG | PNG for every model |
 
-Kept as official behaviour, reported as notes: gradient clipping placed where it has no effect (HVI-CIDNet: before
+Kept as official behaviour, reported as notes: SCI trains without shuffling (`shuffle=False`); LYT-Net calls `criterion(outputs, targets)` with the loss defined as `(y_true, y_pred)`; gradient clipping placed where it has no effect (HVI-CIDNet: before
 `backward()`; SCI: after `step()`); R2RNet's shuffle works on a copy, so the order is fixed.
 
 ## 6. Time estimates

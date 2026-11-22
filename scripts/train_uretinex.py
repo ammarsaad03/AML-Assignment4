@@ -29,7 +29,7 @@ import time
 import torch
 
 from common import CKPT, LOGS, MODELS, ROOT, list_images, seed_everything, split_dir
-from train_common import Run, ValSet, write_bench
+from train_common import Run, ValSet, time_validation, write_bench
 
 NAME = "URetinex-Net++"
 REPO = MODELS / "URetinex-Net-PLUS"
@@ -134,7 +134,11 @@ def main():
             print(f"{stage}: {times[stage]:.3f} s/it")
         import shutil
         shutil.rmtree(CKPT / NAME / "_bench", ignore_errors=True)
+        from uretinex_infer import URetinexEnhancer
+        enh = URetinexEnhancer(inputs["unfolding"], pre / "fusion_enhance/fusion.pth", ratio=5,
+                               decom_paths=(inputs["decom_low"], inputs["decom_high"])).cuda().eval()
         write_bench(NAME, ds, {"unit": "epoch_per_stage", "s_per_iter_stage": times, "iters_per_epoch": ipe,
+                               "val_s": time_validation(ds, enh),
                                "official_epochs": {s: v[1] for s, v in STAGES.items()}})
         return
 

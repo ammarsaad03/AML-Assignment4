@@ -31,7 +31,7 @@ def _import_official():
 
 
 class URetinexEnhancer(nn.Module):
-    def __init__(self, unfolding_path, adjust_path, ratio=5.0):
+    def __init__(self, unfolding_path, adjust_path, ratio=5.0, decom_paths=None):
         super().__init__()
         T, load_unfolding, load_AdjustFusion, load_decom = _import_official()
         self.T = T
@@ -39,6 +39,8 @@ class URetinexEnhancer(nn.Module):
                                     fusion_model_A_path=str(adjust_path), ratio=float(ratio))
         self.unfolding_model_opts, self.model_R, self.model_L = load_unfolding(self.opts)
         self.fusion_opts, self.adjust_model, self.fusion_model = load_AdjustFusion(self.opts)
+        if decom_paths:  # only for the timing benchmark with the authors' weights (their paths are not on this PC)
+            self.fusion_opts.Decom_model_low_path, self.fusion_opts.Decom_model_high_path = map(str, decom_paths)
         self.model_Decom_low, self.model_Decom_high = load_decom(self.fusion_opts)
         self.P, self.Q = T.P(), T.Q()
 

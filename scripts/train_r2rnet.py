@@ -31,7 +31,7 @@ import numpy as np
 import torch
 
 from common import CKPT, MODELS, list_images, seed_everything, split_dir
-from train_common import Run, ValSet, checkpoint_steps, get_budget, write_bench
+from train_common import Run, ValSet, checkpoint_steps, get_budget, time_validation, write_bench
 
 REPO = MODELS / "R2RNet"
 NAME = "R2RNet"
@@ -102,6 +102,7 @@ def main():
             torch.cuda.synchronize()
             times[phase] = (time.perf_counter() - t) / args.bench
         write_bench(NAME, args.dataset, {"unit": "epoch_per_phase", "s_per_iter_phase": times,
+                                         "val_s": time_validation(args.dataset, enhance_fn(net)),
                                          "s_per_iter": float(np.mean(list(times.values()))), "iters_per_epoch": ipe,
                                          "official_epochs": OFFICIAL_EPOCHS})
         return

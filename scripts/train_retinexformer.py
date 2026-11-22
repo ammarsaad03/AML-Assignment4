@@ -29,7 +29,7 @@ from datetime import datetime
 import yaml
 
 from common import CKPT, CONFIGS, LOGS, MODELS, list_images, split_dir
-from train_common import Run, get_budget, write_bench
+from train_common import Run, get_budget, time_validation, write_bench
 
 NAME = "Retinexformer"
 RF = MODELS / "Retinexformer"
@@ -119,7 +119,12 @@ def main():
                   for l in lines if (m := re.search(r"^(\S+ \S+) INFO: \[.*iter:\s*(\d+),", l))]
         (i0, t0), (i1, t1) = stamps[len(stamps) // 3], stamps[-1]  # skip the first third (warm-up)
         n_train = len(list_images(split_dir(args.dataset, "train", "low")))
+        sys.path.insert(0, str(RF))
+        from basicsr.models.archs.RetinexFormer_arch import RetinexFormer
+        net_opt = {k: v for k, v in yaml.safe_load(open(cfg, encoding="utf-8"))["network_g"].items() if k != "type"}
+        net = RetinexFormer(**net_opt).cuda().eval()
         write_bench(NAME, args.dataset, {"unit": "iteration", "s_per_iter": (t1 - t0).total_seconds() / (i1 - i0),
+                                         "val_s": time_validation(args.dataset, net),
                                          "official_iters": official, "train_pairs": n_train})
         shutil.rmtree(CKPT / NAME / exp, ignore_errors=True)
         return

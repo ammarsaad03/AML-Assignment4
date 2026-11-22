@@ -50,6 +50,17 @@ def get_budget(model, dataset):
     return b
 
 
+def time_validation(dataset, enhance_fn, multiple=16):
+    """Seconds of one validation pass on our held-out split (used by the timing benchmark)."""
+    val = ValSet(dataset)
+    torch.cuda.synchronize()
+    t = time.perf_counter()
+    with torch.no_grad():
+        val.evaluate(enhance_fn, multiple=multiple)
+    torch.cuda.synchronize()
+    return time.perf_counter() - t
+
+
 def write_bench(model, dataset, record):
     """Result of a --bench run: configs/bench/<model>_<dataset>.json (read by scripts/benchmark.py)."""
     out = CONFIGS / "bench"
