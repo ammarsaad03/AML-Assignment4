@@ -1,0 +1,17 @@
+{
+  "model": "R2RNet",
+  "dataset": "SDSD-indoor",
+  "peak_gpu_gb": 7.65,
+  "unit": "epoch_per_phase",
+  "s_per_iter_phase": {
+    "Decom": 0.43287806666661105,
+    "Denoise": 0.47310105666662516,
+    "Relight": 0.529676326666716
+  },
+  "val_s": 222.8,
+  "s_per_iter": 0.4785518166666507,
+  "iters_per_epoch": 376,
+  "official_epochs": 20,
+  "val_s_bench_spilled": 2813.8717755,
+  "val_s_note": "bench pass ran next to the retained training graph (official forward keeps losses as attributes) and spilled to shared memory; fixed by free_training_graph(); val_s = clean LOL-v2 per-pixel rate x SDSD val pixels (probe: peak 5.84 GB at 960x512, fits)"
+}

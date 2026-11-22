@@ -66,6 +66,17 @@ def enhance_fn(net):
     return f
 
 
+def free_training_graph(net):
+    """The official forward() stores the last step's losses as attributes (self.loss_Decom, self.loss_Denoise, ...); the
+    losses of the phases not being trained are never backpropagated, so their whole autograd graphs (several GB of
+    activations) stay on the GPU. Validation in the same process then exceeds the 12 GB and Windows falls back to slow
+    shared memory (47 min instead of ~4 min for one SDSD validation pass). Dropping them changes no weights."""
+    for k, v in list(vars(net).items()):
+        if torch.is_tensor(v):
+            delattr(net, k)
+    torch.cuda.empty_cache()
+
+
 def final_ckpt(phase_dir):
     files = sorted((p for p in phase_dir.glob("*.tar")), key=lambda p: int(p.stem)) if phase_dir.exists() else []
     return files[-1] if files else None
@@ -101,6 +112,7 @@ def main():
                       vis_dir="", ckpt_dir=str(run_dir / "_bench"), eval_every_epoch=1, train_phase=phase)
             torch.cuda.synchronize()
             times[phase] = (time.perf_counter() - t) / args.bench
+        free_training_graph(net)
         write_bench(NAME, args.dataset, {"unit": "epoch_per_phase", "s_per_iter_phase": times,
                                          "val_s": time_validation(args.dataset, enhance_fn(net)),
                                          "s_per_iter": float(np.mean(list(times.values()))), "iters_per_epoch": ipe,
@@ -148,6 +160,7 @@ def main():
 
     # validation of every Relight checkpoint (full Decom -> Denoise -> Relight output), best PSNR selected
     best = None
+    free_training_graph(net)
     for ck in sorted((run_dir / "Relight").glob("*.tar"), key=lambda p: int(p.stem)):
         net.RelightNet.load_state_dict(torch.load(ck, map_location="cpu"))
         # no .eval(): R2RNet.train() shadows nn.Module.train(); its networks have no mode-dependent layers

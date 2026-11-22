@@ -1,0 +1,131 @@
+{
+  "HVI-CIDNet": {
+    "LOL-v2-Real": {
+      "epochs": 247,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 4.0
+    },
+    "SDSD-indoor": {
+      "epochs": 100,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 3.99
+    },
+    "UHD-LL": {
+      "epochs": 77,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 4.0
+    }
+  },
+  "LYT-Net": {
+    "LOL-v2-Real": {
+      "epochs": 254,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 4.0
+    },
+    "SDSD-indoor": {
+      "epochs": 98,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 3.99
+    },
+    "UHD-LL": {
+      "epochs": 59,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 3.94
+    }
+  },
+  "R2RNet": {
+    "LOL-v2-Real": {
+      "epochs": 20,
+      "unit": "epoch_per_phase",
+      "est_hours": 1.27
+    },
+    "SDSD-indoor": {
+      "epochs": 20,
+      "unit": "epoch_per_phase",
+      "est_hours": 3.68
+    },
+    "UHD-LL": {
+      "epochs": 1,
+      "unit": "epoch_per_phase",
+      "est_hours": 35.66
+    }
+  },
+  "Retinexformer": {
+    "LOL-v2-Real": {
+      "iters": 45280,
+      "unit": "iteration",
+      "est_hours": 4.0
+    },
+    "SDSD-indoor": {
+      "iters": 50000,
+      "unit": "iteration",
+      "est_hours": 1.52
+    },
+    "UHD-LL": {
+      "iters": 39456,
+      "unit": "iteration",
+      "est_hours": 4.0
+    }
+  },
+  "SCI": {
+    "LOL-v2-Real": {
+      "epochs": 245,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 4.0
+    },
+    "SDSD-indoor": {
+      "epochs": 71,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 3.99
+    },
+    "UHD-LL": {
+      "epochs": 71,
+      "unit": "epoch",
+      "iters": null,
+      "est_hours": 3.98
+    }
+  },
+  "URetinex-Net++": {
+    "LOL-v2-Real": {
+      "epochs": {
+        "decom_low": 816,
+        "decom_high": 122,
+        "unfolding": 816,
+        "adjust": 40
+      },
+      "unit": "epoch_per_stage",
+      "fraction_of_official": 0.4085,
+      "est_hours": 3.99
+    },
+    "SDSD-indoor": {
+      "epochs": {
+        "decom_low": 238,
+        "decom_high": 35,
+        "unfolding": 238,
+        "adjust": 11
+      },
+      "unit": "epoch_per_stage",
+      "fraction_of_official": 0.1194,
+      "est_hours": 3.98
+    },
+    "UHD-LL": {
+      "epochs": {
+        "decom_low": 17,
+        "decom_high": 2,
+        "unfolding": 17,
+        "adjust": 1
+      },
+      "unit": "epoch_per_stage",
+      "fraction_of_official": 0.0089,
+      "est_hours": 3.82
+    }
+  }
+}
