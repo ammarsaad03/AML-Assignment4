@@ -21,25 +21,18 @@ import time
 import numpy as np
 import torch
 
-from common import CKPT, CONFIGS, DATASETS, MODELS, RESULTS, ROOT, list_images, load_rgb01, save_rgb01, split_dir
+from common import (CKPT, CONFIGS, DATASETS, MODELS, RESULTS, list_images, load_rgb01, metrics_module, save_rgb01,
+                    split_dir, use_repo)
 from train_common import pad_to
 
-sys.path.insert(0, str(ROOT))
-from eval.metrics import evaluate_folder  # noqa: E402
+evaluate_folder = metrics_module().evaluate_folder
 
 TILE, OVERLAP = 1024, 128
 ALL = ["Retinexformer", "SCI", "URetinex-Net++", "HVI-CIDNet", "R2RNet", "LYT-Net"]
 
 
 def _path(sub):
-    """Put one official repo first on sys.path and forget modules with clashing names (several repos have a
-    top-level 'model' module)."""
-    p = str(MODELS / sub)
-    if p in sys.path:
-        sys.path.remove(p)
-    sys.path.insert(0, p)
-    for name in ("model", "losses", "dataloader", "loss", "net", "utils", "data"):
-        sys.modules.pop(name, None)
+    use_repo(MODELS / sub)
 
 
 def load_model(model, dataset, run):

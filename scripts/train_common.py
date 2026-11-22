@@ -21,10 +21,9 @@ import torch.nn.functional as F
 from PIL import Image
 
 from common import (BUDGET_HOURS, CKPT, CONFIGS, LOGS, ROOT, get_logger, list_images, load_budget, log_environment,
-                    split_dir)
+                    metrics_module, split_dir)
 
-sys.path.insert(0, str(ROOT))
-from eval.metrics import psnr, ssim  # noqa: E402
+psnr, ssim = metrics_module().psnr, metrics_module().ssim
 
 VAL_RESERVE = 0.10  # share of the 4 h budget kept for validation passes
 CSV_FIELDS = ["stage", "step", "epoch", "lr", "train_loss", "val_psnr", "val_ssim", "checkpoint", "elapsed_s"]

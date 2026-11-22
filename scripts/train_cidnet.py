@@ -23,7 +23,7 @@ import torch.optim as optim
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
-from common import MODELS, list_images, seed_everything, split_dir
+from common import MODELS, SEED, list_images, seed_everything, split_dir
 from train_common import Progress, Run, StepTimer, ValSet, checkpoint_steps, get_budget, time_validation, write_bench
 
 CID = MODELS / "HVI-CIDNet"
@@ -62,20 +62,17 @@ class PairedFolder(Dataset):
         return im1, im2
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", required=True)
-    ap.add_argument("--bench", type=int, default=0)
-    ap.add_argument("--trial", type=int, default=0)
-    args = ap.parse_args()
-    seed_everything()
-    torch.backends.cudnn.benchmark = True  # official train_init() also sets it
+COLLAPSE_SSIM = 0.05   # validation SSIM of an all-black output is ~0.01; a learning model is > 0.3 after 4 epochs
+PROBE_EPOCH = WARMUP_EPOCHS + 1
+MAX_ATTEMPTS = 5
 
-    os.chdir(CID)  # PerceptualLoss looks for an optional local VGG file relative to the repo
-    train_set = PairedFolder(args.dataset)
-    loader = DataLoader(train_set, batch_size=8, shuffle=True, num_workers=4, persistent_workers=True, pin_memory=True)
-    ipe = len(loader)
 
+class Collapsed(Exception):
+    pass
+
+
+def build(dataset):
+    """Model, optimizer and losses exactly as the official train.py (built fresh for every attempt)."""
     model = CIDNet().cuda()
     optimizer = optim.Adam(model.parameters(), lr=1e-4)
     L1_loss = L1Loss(loss_weight=1.0, reduction="mean").cuda()
@@ -101,43 +98,43 @@ def main():
         optimizer.step()
         return loss.item()
 
-    if args.bench:
-        timer, n = StepTimer(), 0
-        model.train()
-        while n < args.bench + timer.warmup:
-            for im1, im2 in loader:
-                train_step(im1.cuda(non_blocking=True), im2.cuda(non_blocking=True))
-                timer.tick()
-                n += 1
-                if n >= args.bench + timer.warmup:
-                    break
-        model.eval()
-        write_bench(NAME, args.dataset, {"unit": "epoch", "s_per_iter": timer.s_per_iter, "iters_per_epoch": ipe,
-                                         "val_s": time_validation(args.dataset, lambda x: model(x)),
-                                         "official_epochs": OFFICIAL_EPOCHS})
-        return
+    return model, optimizer, train_step
 
-    epochs = args.trial or get_budget(NAME, args.dataset)["epochs"]
+
+def make_loader(dataset):
+    train_set = PairedFolder(dataset)
+    return train_set, DataLoader(train_set, batch_size=8, shuffle=True, num_workers=4, persistent_workers=True,
+                                 pin_memory=True)
+
+
+def train_attempt(args, run, val, epochs, seed, res):
+    """One training run with `seed`. Raises Collapsed if the validation output is black after the warm-up."""
+    seed_everything(seed)
+    train_set, loader = make_loader(args.dataset)
+    ipe = len(loader)
+    model, optimizer, train_step = build(args.dataset)
     after = CosineAnnealingRestartLR(optimizer=optimizer, periods=[epochs - WARMUP_EPOCHS], restart_weights=[1],
                                      eta_min=1e-7)
     scheduler = GradualWarmupScheduler(optimizer, multiplier=1, total_epoch=WARMUP_EPOCHS, after_scheduler=after)
-    run = Run(NAME + ("_trial" if args.trial else ""), args.dataset)
-    val = ValSet(args.dataset)
     ckpt_epochs = set(checkpoint_steps(epochs, N_CKPT))
     start = 0
-    res = run.load_resume()
     if res:
         model.load_state_dict(res["model"]); optimizer.load_state_dict(res["optimizer"])
         scheduler.load_state_dict(res["scheduler"]); after.load_state_dict(res["after"])
         torch.set_rng_state(res["rng"]); torch.cuda.set_rng_state(res["cuda_rng"])
         start = res["epoch"]
-        run.info(f"resumed after epoch {start}")
-    run.info(f"{NAME} | {args.dataset} | {len(train_set)} train pairs | {ipe} it/epoch | {epochs} epochs "
+        run.info(f"resumed after epoch {start} (seed {seed})")
+    run.info(f"{NAME} | {args.dataset} | seed {seed} | {len(train_set)} train pairs | {ipe} it/epoch | {epochs} epochs "
              f"(official {OFFICIAL_EPOCHS}, warm-up {WARMUP_EPOCHS}) = {epochs * ipe} iterations | "
              f"checkpoints after epochs {sorted(ckpt_epochs)}")
 
     def enhance(x):
         return model(x)  # gated / gated2 stay False: no test-time scaling
+
+    def resume_payload(epoch):
+        return {"model": model.state_dict(), "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
+                "after": after.state_dict(), "epoch": epoch, "seed": seed, "rng": torch.get_rng_state(),
+                "cuda_rng": torch.cuda.get_rng_state()}
 
     prog = Progress(run, epochs * ipe, start * ipe, every=200)
     for epoch in range(start, epochs):
@@ -148,15 +145,71 @@ def main():
             losses.append(train_step(im1.cuda(non_blocking=True), im2.cuda(non_blocking=True)))
             prog.step(epoch * ipe + i + 1, losses[-1], lr)
         scheduler.step()  # official: once per epoch, after training
+        if epoch + 1 == PROBE_EPOCH and epoch + 1 < epochs:  # collapse check right after the warm-up
+            model.eval()
+            p, s_ = val.evaluate(enhance)
+            run.row(stage=f"collapse_check_seed{seed}", step=(epoch + 1) * ipe, epoch=epoch + 1, val_psnr=f"{p:.4f}",
+                    val_ssim=f"{s_:.4f}")
+            run.info(f"collapse check after warm-up (epoch {epoch + 1}, seed {seed}): val PSNR {p:.3f} SSIM {s_:.4f}")
+            if s_ < COLLAPSE_SSIM:
+                raise Collapsed(f"seed {seed}: validation SSIM {s_:.4f} < {COLLAPSE_SSIM} after the warm-up")
         if epoch + 1 in ckpt_epochs:
             model.eval()
             v = val.evaluate(enhance)
             run.checkpoint((epoch + 1) * ipe, model.state_dict(), v, epoch=epoch + 1, lr=f"{lr:.3e}",
                            train_loss=f"{sum(losses) / len(losses):.5f}")
-            run.save_resume({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
-                             "scheduler": scheduler.state_dict(), "after": after.state_dict(), "epoch": epoch + 1,
-                             "rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state()})
+            run.save_resume(resume_payload(epoch + 1))
             torch.cuda.empty_cache()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", required=True)
+    ap.add_argument("--bench", type=int, default=0)
+    ap.add_argument("--trial", type=int, default=0)
+    args = ap.parse_args()
+    torch.backends.cudnn.benchmark = True  # official train_init() also sets it
+    os.chdir(CID)  # PerceptualLoss looks for an optional local VGG file relative to the repo
+
+    if args.bench:
+        seed_everything()
+        train_set, loader = make_loader(args.dataset)
+        model, optimizer, train_step = build(args.dataset)
+        timer, n = StepTimer(), 0
+        model.train()
+        while n < args.bench + timer.warmup:
+            for im1, im2 in loader:
+                train_step(im1.cuda(non_blocking=True), im2.cuda(non_blocking=True))
+                timer.tick()
+                n += 1
+                if n >= args.bench + timer.warmup:
+                    break
+        model.eval()
+        write_bench(NAME, args.dataset, {"unit": "epoch", "s_per_iter": timer.s_per_iter, "iters_per_epoch": len(loader),
+                                         "val_s": time_validation(args.dataset, lambda x: model(x)),
+                                         "official_epochs": OFFICIAL_EPOCHS})
+        return
+
+    epochs = args.trial or get_budget(NAME, args.dataset)["epochs"]
+    run = Run(NAME + ("_trial" if args.trial else ""), args.dataset)
+    val = ValSet(args.dataset)
+    res = run.load_resume()
+    seed = res["seed"] if res else run.state.get("seed", SEED)
+    for attempt in range(MAX_ATTEMPTS):
+        run.state["seed"] = seed
+        run.save_state()
+        try:
+            train_attempt(args, run, val, epochs, seed, res)
+            break
+        except Collapsed as e:  # official recipe collapsed (black output): restart from scratch with the next seed
+            run.info(f"COLLAPSE: {e} -> restarting from scratch with seed {seed + 1}")
+            run.state.setdefault("collapsed_seeds", []).append(seed)
+            run.state["best"] = None
+            for f in list(run.dir.glob("ckpt_*.pth")) + [run.dir / "resume.pth"]:
+                f.unlink(missing_ok=True)
+            seed, res = seed + 1, None
+    else:
+        raise SystemExit(f"{NAME} / {args.dataset}: collapsed with {MAX_ATTEMPTS} seeds")
     run.finish()
 
 

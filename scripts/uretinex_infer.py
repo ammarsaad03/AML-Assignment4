@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import torch
 import torch.nn as nn
 
-from common import MODELS
+from common import MODELS, use_repo
 
 REPO = MODELS / "URetinex-Net-PLUS"
 
@@ -21,7 +21,7 @@ REPO = MODELS / "URetinex-Net-PLUS"
 def _import_official():
     cwd = os.getcwd()
     os.chdir(REPO)
-    sys.path.insert(0, str(REPO))
+    use_repo(REPO)
     try:
         import test as T  # official test.py (argparse only under __main__)
         from utils import load_AdjustFusion, load_decom, load_unfolding

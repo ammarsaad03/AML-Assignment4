@@ -82,6 +82,36 @@ def log_environment(logger):
                 f"GPU {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none'}")
 
 
+CLASHING_MODULES = ("model", "models", "losses", "loss", "dataloader", "net", "network", "utils", "data", "test",
+                    "eval", "measure", "multi_read_data", "operations", "genotypes")
+
+
+def use_repo(folder):
+    """Put one official repo first on sys.path and forget already-imported modules whose names several repos share
+    (e.g. SCI's loss.py vs URetinex-Net++'s loss/ package), so the next import loads this repo's module."""
+    # remove every other official repo from the path: some repos use folders without __init__.py (namespace packages,
+    # e.g. URetinex-Net++'s loss/), which lose against a plain module of the same name ANYWHERE on sys.path
+    p = str(folder)
+    models_root = str(MODELS)
+    sys.path[:] = [q for q in sys.path if q != p and not q.startswith(models_root)]
+    sys.path.insert(0, p)
+    for name in list(sys.modules):
+        if name.split(".")[0] in CLASHING_MODULES:
+            sys.modules.pop(name, None)
+
+
+def metrics_module():
+    """Our eval/metrics.py, loaded from its file under a unique name: several official repos have a top-level
+    module called 'eval' (e.g. HVI-CIDNet's eval.py), which would shadow our package."""
+    import importlib.util
+    if "a4_metrics" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("a4_metrics", ROOT / "eval" / "metrics.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["a4_metrics"] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules["a4_metrics"]
+
+
 def load_budget():
     """configs/budget.json: iteration counts fixed by scripts/benchmark.py before any training."""
     path = CONFIGS / "budget.json"
