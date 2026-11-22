@@ -1,0 +1,24 @@
+# Datasets (built by scripts/prepare_data.py from the official downloads; links in docs/sources.md)
+data/
+
+# Official model repos (cloned separately; URLs + commit hashes in docs/sources.md)
+models/
+
+# Training outputs and large result image folders (keep CSV/metric files directly in results/)
+checkpoints/
+results/*/
+runs/
+
+# Model weights: git cannot filter by size, so all weight files are ignored.
+*.pth
+*.pt
+*.tar
+*.ckpt
+*.weight
+*.safetensors
+
+# Python / editor / temporary
+__pycache__/
+*.pyc
+.vscode/
+_smoke/
