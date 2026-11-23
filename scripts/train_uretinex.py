@@ -16,7 +16,8 @@ All arguments are the official ones from the .sh files / README. Changed by the 
     ratio from the ground truth, so it is NOT used for selection. Instead every stage-4 checkpoint is validated on our
     held-out split with a fixed ratio (5), and the ratio of the selected checkpoint is then chosen on the same split
     from RATIOS (the official test.py has no fixed default: ratio=None means "ratio from the ground-truth image");
-  * run through scripts/run_official.py (Windows-safe names, torch.load default), so no repo file is edited.
+  * run through scripts/run_official.py (Windows-safe names, torch.load default), so no repo file is edited;
+  * UHD-LL: trained on the 960x540 sub-images of our training split (see train_dirs()).
 
 Usage: python scripts/train_uretinex.py --dataset LOL-v2-Real [--bench 150 | --trial 1]
 """
@@ -28,7 +29,7 @@ import time
 
 import torch
 
-from common import CKPT, LOGS, MODELS, ROOT, list_images, seed_everything, split_dir
+from common import CKPT, DATA, LOGS, MODELS, ROOT, list_images, seed_everything, split_dir
 from train_common import Run, ValSet, time_validation, write_bench
 
 NAME = "URetinex-Net++"
@@ -46,8 +47,18 @@ RATIOS = [2, 3, 4, 5, 6, 8, 10, 12, 15]
 N_CKPT = 10
 
 
+def train_dirs(ds):
+    """UHD-LL: the 960x540 sub-images of our training split (scripts/make_uhd_subimages.py). The official loader ships
+    whole images to the GPU for one random patch each, which on 4K JPGs made a step 0.69 s (0.9 % of the official
+    schedule in 4 h). Same pixels and pairs, smaller files. Other datasets: our training split as is."""
+    if ds == "UHD-LL":
+        sub = DATA / "UHD-LL" / "split_train_sub"
+        return sub / "low", sub / "high"
+    return split_dir(ds, "train", "low"), split_dir(ds, "train", "high")
+
+
 def stage_args(stage, ds, rd, epochs, eval_epoch, ipe, inputs):
-    tr_l, tr_h = split_dir(ds, "train", "low"), split_dir(ds, "train", "high")
+    tr_l, tr_h = train_dirs(ds)
     va_l, va_h = split_dir(ds, "val", "low"), split_dir(ds, "val", "high")
     common = ["--epoch", str(epochs), "--batch_size", "4", "--eval_epoch", str(eval_epoch), "--n_cpu", "4",
               "--patch_low", str(tr_l), "--patch_high", str(tr_h), "--eval_low", str(va_l), "--eval_high", str(va_h)]
@@ -117,7 +128,7 @@ def main():
     args = ap.parse_args()
     seed_everything()
     ds = args.dataset
-    n_train = len(list_images(split_dir(ds, "train", "low")))
+    n_train = len(list_images(train_dirs(ds)[0]))
     ipe = n_train // 4  # drop_last=True in the official loaders
 
     if args.bench:

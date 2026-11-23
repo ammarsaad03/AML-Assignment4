@@ -24,6 +24,8 @@ augmentation.
 | Shorter schedule | The iteration count `N` comes from the 4 h budget **including validation**: the benchmark also times one validation pass, and `N` = what fits in 4 h minus the run's validation passes (`scripts/benchmark.py`, `configs/budget.json`). `N` is **measured once by a timing benchmark before any training and then fixed**: the budget is a number of iterations, not a wall-clock limit, so other use of the PC during training only stretches the wall time and never changes how much a model is trained. |
 | Settings on datasets without an official config | No model has an official UHD-LL configuration, and only Retinexformer has one for SDSD. Each model uses its own **LOL-v2-Real settings** (or its only/default settings) wherever no dataset-specific official configuration exists; Retinexformer uses its official SDSD-indoor settings on SDSD. |
 | Retinexformer memory limit | The official LOL-v2-Real setting (batch 8, 256×256) needs 12.5 GB of GPU memory (> 12 GB RTX 3060; Windows then spills into system RAM: 1.6–2.7 s/it, ~3 % of the official iterations in 4 h). Decision (user, 2026-11-22): on LOL-v2-Real and UHD-LL Retinexformer keeps the official 256×256 patches with **batch 4** (9.7 GB, 0.31 s/it); learning rate and everything else unchanged. SDSD uses its official setting (batch 4, 128×128). |
+| R2RNet memory limit (UHD-LL) | Measured 2026-11-23 (fresh process): R2RNet's inference needs 2.9 GB at 600×400, 5.8 GB at 960×512 and **12.3 GB for one 1024×1024 tile** (> 12 GB; spills, ~43 s per tile, ~27 h to test UHD-LL). Decision (user, 2026-11-23): **R2RNet only** uses **768×768 tiles** on UHD-LL (test) and validates on the central 768×768 region of the validation crops; the other five models keep 1024 tiles. |
+| UHD-LL loading (URetinex-Net++) | The official loader returns **whole** images; the scripts move 4 whole images to the GPU per step and cut one random 48×48 (stage 4: 96×96) patch from each. On 4K JPGs a step took 0.69 s (LOL-v2 0.02–0.08 s; the other models run at the same speed on LOL-v2 and UHD-LL), i.e. 0.9 % of the official schedule in 4 h. Decision (user, 2026-11-23): **for URetinex-Net++ only**, each UHD-LL training image is cut once into a 4×4 grid of **960×540 sub-images** (lossless PNG, `scripts/make_uhd_subimages.py`): same pixels and pairs, same "one random patch per image per step" rule. Its step times are taken from its SDSD-indoor benchmark (same pipeline, 960×512 PNGs, ×540/512) instead of re-timing next to the running queue. Not applied to the other models: their speed is not limited by loading, and 16× longer epochs would distort epoch-based schedules (HVI-CIDNet's 3-epoch warm-up, R2RNet's lr drop at half of the epochs, LYT-Net's epoch-wise cosine and checkpoints). |
 | LR schedule | Compressed to `N`: every milestone, period or `T_max` is multiplied by `N / N_official`. The shape (cosine, restarts, steps) is unchanged. |
 | Warm-up | Kept at its **official absolute length**. It is a stability mechanism, not a schedule length: without it HVI-CIDNet collapsed to black outputs in the smoke test. |
 | Multi-stage models | Every stage gets the same fraction of its official length (URetinex-Net++: 4 trainings, decom-low 2000 / decom-high 300 / unfolding 2000 / adjustment 100 epochs; R2RNet: 3 phases × 20 epochs). |
@@ -42,7 +44,7 @@ Splits are made by `scripts/make_splits.py` (lists in `configs/splits/`). SDSD v
 |---|---|---|---|---|
 | LOL-v2-Real | 639 | 50 random pairs (seed 42) | 100 (official) | official crops per model (600×400 images) |
 | SDSD-indoor | 1,505 | **3 whole scenes (both clips)**, seed 42: no frame of a val scene in training | 308 frames, 12 folders (Retinexformer split) | 960×512 frames |
-| UHD-LL | 1,900 | 100 random pairs (seed 42) | 150 (official) | official random crops from the 3840×2160 JPGs |
+| UHD-LL | 1,900 | 100 random pairs (seed 42) | 150 (official) | official random crops from the 3840×2160 JPGs (URetinex-Net++: from 960×540 sub-images of them, section 1) |
 
 * Validation on UHD-LL uses the **central 1024×1024 crop** of each val image (full 4K validation would eat the budget).
 * Full-image models: SCI (TPAMI) trains on whole images. That is kept for LOL-v2 and SDSD. On UHD-LL a 4K image does not fit in 12 GB, so
@@ -80,7 +82,8 @@ PSNR/SSIM at every checkpoint (CSV) for the training curves.
 * **No GT-mean correction, no self-ensemble, no test-time tuning.** HVI-CIDNet's dataset-specific test-time scaling
   (LOL-v1 saturation ×1.3, LOL-v2 brightness ×0.8) is **switched off** for every dataset.
 * LOL-v2-Real (600×400) and SDSD (960×512): whole image in one pass.
-* UHD-LL (3840×2160): **the same tiled inference for all 6 models**: 1024×1024 tiles, 128 px overlap, averaged in the overlaps.
+* UHD-LL (3840×2160): **the same tiled inference for all 6 models**: 1024×1024 tiles, 128 px overlap, averaged in the overlaps
+  (R2RNet: 768×768 tiles, memory limit, section 1).
   Inputs are reflect-padded to each network's required multiple and cropped back.
 * Efficiency: parameters, FLOPs (256×256), runtime at 600×400 (as in Assignment 2) and at 4K (tiled).
 
@@ -101,6 +104,7 @@ PSNR/SSIM at every checkpoint (CSV) for the training curves.
 | R2RNet | `R2RNet.train()` shadows PyTorch's `train(mode)`, so `.eval()` fails | Not needed: its networks have no mode-dependent layers (no BatchNorm/Dropout) |
 | R2RNet | Each phase relies on earlier phases still being in memory; resume restores weights only | Earlier phases' final weights loaded before each phase (official limitation on optimizer state noted) |
 | R2RNet | `predict()` saves lossy JPG | PNG for every model |
+| R2RNet | `forward()` stores the last step's losses as attributes; the losses of the phases not being trained are never backpropagated, so their autograd graphs (5.2 GB) stay on the GPU. Validation in the same process then spilled into shared memory (timing benchmark: 47 min per SDSD validation pass, 3.2 h on UHD-LL) | `free_training_graph()` drops these tensors before validation (0.15 GB left); no weights change. The benchmark's spilled validation times were replaced by the clean LOL-v2 per-pixel rate (`val_s_note` in `configs/bench/`) |
 
 Kept as official behaviour, reported as notes: SCI trains without shuffling (`shuffle=False`); LYT-Net calls `criterion(outputs, targets)` with the loss defined as `(y_true, y_pred)`; gradient clipping placed where it has no effect (HVI-CIDNet: before
 `backward()`; SCI: after `step()`); R2RNet's shuffle works on a copy, so the order is fixed.

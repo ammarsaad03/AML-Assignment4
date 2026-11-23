@@ -8,8 +8,10 @@
     "Denoise": 1.065081529999952,
     "Relight": 1.1181288233333058
   },
-  "val_s": 11531.989678599995,
+  "val_s": 178.3,
   "s_per_iter": 1.070017993333325,
   "iters_per_epoch": 475,
-  "official_epochs": 20
+  "official_epochs": 20,
+  "val_s_bench_spilled": 11531.989678599995,
+  "val_s_note": "bench pass on 1024x1024 crops spilled (12.3 GB needed even without the retained training graph); validation now on the central 768x768 region (user decision 2026-11-23); val_s = clean LOL-v2 per-pixel rate x 100 x 768^2"
 }

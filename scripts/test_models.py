@@ -6,7 +6,7 @@ no GT-mean correction, no self-ensemble, no test-time tuning).
   * LOL-v2-Real (600x400), SDSD-indoor (960x512): the whole image in one pass (reflect-padded to a multiple of 16 and
     cropped back).
   * UHD-LL (3840x2160): the same tiled inference for every model: 1024x1024 tiles, 128 px overlap, outputs averaged
-    in the overlaps.
+    in the overlaps. Exception (memory, user decision 2026-11-23): R2RNet uses 768x768 tiles (1024 needs 12.3 GB).
 Also records the GPU time per image. Results: results/<model>_<dataset>_metrics.csv, results/test_summary.csv.
 
 Usage: python scripts/test_models.py [--models ...] [--datasets ...] [--trial]
@@ -97,8 +97,14 @@ def run_whole(fn, x):
     return fn(xp)[..., :h, :w]
 
 
+def tile_for(model):
+    """R2RNet does not fit a 1024x1024 tile in 12 GB (12.3 GB) -> 768 (user decision, train_r2rnet.UHD_TILE)."""
+    return 768 if model == "R2RNet" else TILE
+
+
 @torch.no_grad()
-def run_tiled(fn, x):
+def run_tiled(fn, x, tile=TILE):
+    TILE = tile
     _, _, H, W = x.shape
     step = TILE - OVERLAP
     ys = list(range(0, max(H - TILE, 0) + 1, step))
@@ -140,7 +146,7 @@ def main():
                 x = load_rgb01(p).cuda()
                 torch.cuda.synchronize()
                 t = time.perf_counter()
-                y = run_tiled(fn, x) if ds == "UHD-LL" else run_whole(fn, x)
+                y = run_tiled(fn, x, tile_for(model)) if ds == "UHD-LL" else run_whole(fn, x)
                 torch.cuda.synchronize()
                 times.append(time.perf_counter() - t)
                 save_rgb01(y, out_dir / f"{p.stem}.png")

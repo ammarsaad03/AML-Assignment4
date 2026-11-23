@@ -4,17 +4,25 @@
   "peak_gpu_gb": 2.52,
   "unit": "epoch_per_stage",
   "s_per_iter_stage": {
-    "decom_low": 0.6899065422818581,
-    "decom_high": 0.7387052395973316,
-    "unfolding": 0.6838127395972975,
-    "adjust": 0.6502858516778482
+    "decom_low": 0.04695542153419049,
+    "decom_high": 0.04771986469693381,
+    "unfolding": 0.09797073943476196,
+    "adjust": 0.08195889639261371
   },
-  "iters_per_epoch": 475,
+  "iters_per_epoch": 7600,
   "val_s": 81.87766449999981,
   "official_epochs": {
     "decom_low": 2000,
     "decom_high": 300,
     "unfolding": 2000,
     "adjust": 100
-  }
+  },
+  "s_per_iter_stage_4k_jpg": {
+    "decom_low": 0.6899065422818581,
+    "decom_high": 0.7387052395973316,
+    "unfolding": 0.6838127395972975,
+    "adjust": 0.6502858516778482
+  },
+  "iters_per_epoch_4k_jpg": 475,
+  "timing_note": "trained on 16 960x540 sub-images per training image (scripts/make_uhd_subimages.py, user decision 2026-11-23); per-step times = SDSD-indoor bench (same pipeline, 960x512 PNGs) x 540/512, not re-measured to avoid timing next to the running queue; val_s unchanged (same validation set)"
 }

@@ -39,6 +39,21 @@ PHASES = ["Decom", "Denoise", "Relight"]
 OFFICIAL_EPOCHS = 20
 N_CKPT = 10  # per phase
 BATCH, PATCH = 4, 96
+# UHD-LL: one 1024x1024 tile needs 12.3 GB in R2RNet's forward (> 12 GB RTX 3060; Windows spills into shared memory,
+# ~43 s per tile). Decision (user, 2026-11-23): R2RNet only uses 768x768 tiles at test time, and validates on the central
+# 768x768 region of our 1024x1024 validation crops. The other five models keep 1024 tiles.
+UHD_TILE = 768
+
+
+def central_crop(val, size):
+    """Central size x size region of every validation pair (in place)."""
+    def c(a):
+        h, w = a.shape[:2]
+        y, x = (h - size) // 2, (w - size) // 2
+        return a[y:y + size, x:x + size]
+    val.low = [c(a) for a in val.low]
+    val.high = [c(a) for a in val.high]
+    return val
 
 
 def import_r2rnet(workdir):
@@ -122,6 +137,8 @@ def main():
     epochs = args.trial or get_budget(NAME, args.dataset)["epochs"]
     run = Run(run_name, args.dataset)
     val = ValSet(args.dataset)
+    if args.dataset == "UHD-LL":
+        central_crop(val, UHD_TILE)
     every = max(1, epochs // N_CKPT)
     lr = 1e-4 * np.ones(epochs)
     lr[epochs // 2:] = lr[0] / 10.0  # official: lr[10:] = lr[0] / 10 for 20 epochs

@@ -17,7 +17,7 @@ import torch
 import torch.nn as nn
 
 from common import RESULTS
-from test_models import ALL, load_model, run_tiled, run_whole
+from test_models import ALL, load_model, run_tiled, run_whole, tile_for
 
 
 class Wrap(nn.Module):
@@ -67,7 +67,7 @@ def main():
         gflops = fca.total() / 1e9
         skipped = ";".join(sorted(fca.unsupported_ops()))
         t_small = timeit(lambda x: run_whole(fn, x), torch.rand(1, 3, 400, 600).cuda(), 10, 30)
-        t_4k = timeit(lambda x: run_tiled(fn, x), torch.rand(1, 3, 2160, 3840).cuda(), 1, 3)
+        t_4k = timeit(lambda x: run_tiled(fn, x, tile_for(model)), torch.rand(1, 3, 2160, 3840).cuda(), 1, 3)
         rows.append({"model": model, "params_M": f"{params / 1e6:.4f}", "GFLOPs_256": f"{gflops:.3f}",
                      "s_600x400": f"{t_small:.4f}", "s_4K_tiled": f"{t_4k:.3f}", "fvcore_skipped_ops": skipped})
         print(rows[-1], flush=True)

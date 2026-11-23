@@ -51,9 +51,9 @@
       "est_hours": 3.68
     },
     "UHD-LL": {
-      "epochs": 1,
+      "epochs": 8,
       "unit": "epoch_per_phase",
-      "est_hours": 35.66
+      "est_hours": 3.93
     }
   },
   "Retinexformer": {
@@ -118,14 +118,14 @@
     },
     "UHD-LL": {
       "epochs": {
-        "decom_low": 17,
-        "decom_high": 2,
-        "unfolding": 17,
+        "decom_low": 10,
+        "decom_high": 1,
+        "unfolding": 10,
         "adjust": 1
       },
       "unit": "epoch_per_stage",
-      "fraction_of_official": 0.0089,
-      "est_hours": 3.82
+      "fraction_of_official": 0.0054,
+      "est_hours": 3.79
     }
   }
 }
