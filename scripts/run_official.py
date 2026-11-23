@@ -15,6 +15,10 @@ What it does (no repository file is ever edited):
     Windows' 260-character path limit (LongPathsEnabled = 0 on this machine). Names longer than 60 characters are
     therefore shortened to "<first 40 characters>-<md5[:8]>"; the full official name is printed to the log.
     File names only: training is not affected.
+  * DataLoaders with workers get persistent_workers=True (our speed setting for every model, docs/protocol.md section 1).
+    The official URetinex-Net++ scripts create their loaders once but let PyTorch restart the 4 worker processes at
+    every epoch; on Windows (spawn) that costs ~20-37 s per epoch for ~3 s of training (LOL-v2), i.e. a 4 h run would
+    take ~20 h. Same data, same order rules, same steps: only the workers are kept alive between epochs.
 """
 import ast
 import hashlib
@@ -39,6 +43,18 @@ def windows_safe(x):
     return x
 
 
+def keep_workers_alive():
+    import torch.utils.data as tud
+
+    class PersistentDataLoader(tud.DataLoader):
+        def __init__(self, *args, **kwargs):
+            if kwargs.get('num_workers', 0) > 0:
+                kwargs.setdefault('persistent_workers', True)
+            super().__init__(*args, **kwargs)
+
+    tud.DataLoader = PersistentDataLoader  # official scripts import it afterwards: `from torch.utils.data import DataLoader`
+
+
 def is_main_guard(node):
     return (isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
             and isinstance(node.test.left, ast.Name) and node.test.left.id == '__name__')
@@ -52,6 +68,7 @@ def main():
     os.chdir(folder)
     sys.path.insert(0, folder)
     sys.argv = [script] + sys.argv[2:]
+    keep_workers_alive()
 
     with open(script, encoding='utf-8') as f:
         tree = ast.parse(f.read(), filename=script)
