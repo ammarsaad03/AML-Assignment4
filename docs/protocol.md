@@ -99,6 +99,7 @@ PSNR/SSIM at every checkpoint (CSV) for the training curves.
 | URetinex-Net++ | Checkpoint names with `:` and > 260 characters (Windows) | `scripts/run_official.py` (names only) |
 | all | PyTorch ≥ 2.6 `torch.load` default | `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` |
 | URetinex-Net++ | Validation and `test.py` default derive the illumination ratio from the ground truth | Fixed ratio chosen on validation (section 3) |
+| URetinex-Net++ | Loaders created once but PyTorch restarts the 4 worker processes at every epoch (Windows spawn: ~20 s alone, ~37 s next to training, vs ~3 s of training per LOL-v2 epoch). The timing benchmark (150 steps < 1 epoch) did not see it; the LOL-v2 decom-low stage ran at ~40 s/epoch | `run_official.py` sets `persistent_workers=True` (our speed setting for all models) from 2026-11-23 20:30. LOL-v2 run: decom-low finished with the slow loader (user decision: not restarted; same steps, only wall time longer), later stages and all later runs use the fix |
 | URetinex-Net++ | Official adjustment-stage `reload` never triggers (looks for the file name without `.pth`) | Resume at stage level: finished stages are skipped |
 | R2RNet | `compute_vgg_loss` reloads the 59 MB VGG16 file from disk on every call (3× per step) | Loaded once and cached: same frozen weights and loss values, only faster |
 | R2RNet | `R2RNet.train()` shadows PyTorch's `train(mode)`, so `.eval()` fails | Not needed: its networks have no mode-dependent layers (no BatchNorm/Dropout) |
