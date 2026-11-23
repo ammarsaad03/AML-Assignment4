@@ -28,7 +28,7 @@ from datetime import datetime
 
 import yaml
 
-from common import CKPT, CONFIGS, LOGS, MODELS, list_images, split_dir
+from common import CKPT, CONFIGS, LOGS, MODELS, ROOT, list_images, split_dir
 from train_common import Run, get_budget, time_validation, write_bench
 
 NAME = "Retinexformer"
@@ -90,7 +90,8 @@ def run_basicsr(cfg, log_path):
         subprocess.run(["cmd", "/c", "mklink", "/J", str(exp), str(target)], check=True, capture_output=True)
     env = dict(os.environ, PYTHONPATH=str(RF), TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD="1", PYTHONUNBUFFERED="1",
                OPENBLAS_NUM_THREADS="1")
-    cmd = [sys.executable, "basicsr/train.py", "--opt", str(cfg)]
+    # official train.py through our launcher: persistent loader workers (BasicSR restarts them every epoch)
+    cmd = [sys.executable, str(ROOT / "scripts" / "basicsr_launch.py"), "basicsr/train.py", "--opt", str(cfg)]
     lines = []
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_path, "a", encoding="utf-8") as log:
