@@ -45,6 +45,7 @@ UNFOLD_MILESTONES = [30000]
 ADJUST_MILESTONES = [12300, 25000, 60000]
 RATIOS = [2, 3, 4, 5, 6, 8, 10, 12, 15]
 N_CKPT = 10
+MAX_INIT_ATTEMPTS = 3  # unfolding stage: fresh random inits allowed when the illumination net is dead (run_stage)
 
 
 def train_dirs(ds):
@@ -98,10 +99,18 @@ def stage_output(stage, rd):
     return hits[0] if hits else None
 
 
-def run_stage(script, args, log_path, stop_after=None):
-    """Run an official script through run_official.py; returns (exit code, timestamps of its per-iteration lines)."""
+DEAD_L = re.compile(r"^Train: Epoch (\d+): (\d+)/(\d+) .*L_tv_loss : ([0-9.]+)")
+
+
+def run_stage(script, args, log_path, stop_after=None, dead_l_check=False):
+    """Run an official script through run_official.py; returns (exit code, timestamps of its per-iteration lines,
+    dead flag). dead_l_check (unfolding stage): the illumination net Illumination_Alone ends in a plain ReLU and the
+    official scripts set no seed, so a random init can leave its output at 0 for every pixel (dead ReLU: zero
+    gradient, L never recovers; seen on SDSD-indoor, 25 Nov). The printed losses are epoch running means, so an
+    L_tv_loss of exactly 0 at the last iteration of an epoch means L was 0 everywhere for the whole epoch; the
+    stage is then stopped and dead=True is returned."""
     cmd = [sys.executable, str(ROOT / "scripts" / "run_official.py"), str(REPO / script)] + args
-    stamps = []
+    stamps, dead = [], False
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_path, "a", encoding="utf-8") as log:
         log.write(f"\n===== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(cmd)} =====\n")
@@ -114,10 +123,17 @@ def run_stage(script, args, log_path, stop_after=None):
                 if stop_after and len(stamps) >= stop_after:
                     proc.kill()
                     break
+                m = DEAD_L.match(line) if dead_l_check else None
+                if m and int(m.group(2)) == int(m.group(3)) - 1 and float(m.group(4)) == 0.0:
+                    log.write(f"[train_uretinex] epoch {m.group(1)}: L_tv_loss = 0 over the whole epoch -> "
+                              f"illumination net dead (L = 0), stage stopped\n")
+                    proc.kill()
+                    dead = True
+                    break
             elif "Evaling" in line or "saving to" in line or "Error" in line or "Traceback" in line:
                 sys.stdout.write(line)
         code = proc.wait()
-    return code, stamps
+    return code, stamps, dead
 
 
 def main():
@@ -138,7 +154,7 @@ def main():
                   "unfolding": pre / "unfolding/unfolding_model.pth"}
         times = {}
         for stage, (script, off, _) in STAGES.items():
-            code, st = run_stage(script, stage_args(stage, ds, rd, 1, 10 ** 6, ipe, inputs),
+            code, st, _ = run_stage(script, stage_args(stage, ds, rd, 1, 10 ** 6, ipe, inputs),
                                  LOGS / "bench" / f"{NAME}_{ds}.log", stop_after=args.bench + 10)
             steady = st[10:]
             times[stage] = (steady[-1] - steady[0]) / (len(steady) - 1)
@@ -168,8 +184,20 @@ def main():
         else:
             e = epochs[stage]
             run.info(f"stage {stage}: {e} epochs = {e * ipe} iterations, checkpoint every {max(1, e // N_CKPT)} epoch(s)")
-            code, _ = run_stage(script, stage_args(stage, ds, rd, e, max(1, e // N_CKPT), ipe, inputs),
-                                LOGS / "train" / f"{run_name}_{ds}.official.log")
+            for attempt in range(1, MAX_INIT_ATTEMPTS + 1):
+                code, _, dead = run_stage(script, stage_args(stage, ds, rd, e, max(1, e // N_CKPT), ipe, inputs),
+                                          LOGS / "train" / f"{run_name}_{ds}.official.log",
+                                          dead_l_check=(stage == "unfolding"))
+                if not dead:
+                    break
+                bad = rd / f"_dead_L_{stage}_attempt{attempt}"
+                if (rd / stage).exists():
+                    (rd / stage).rename(bad)
+                run.info(f"stage {stage}: attempt {attempt} stopped, illumination net dead at init (L = 0, "
+                         f"L_tv = 0 over a whole epoch); restarted with a fresh random init"
+                         + (f" (partial outputs moved to {bad.name})" if bad.exists() else ""))
+            else:
+                raise SystemExit(f"stage {stage}: illumination net dead in all {MAX_INIT_ATTEMPTS} inits")
             done = stage_output(stage, rd)
             if code or done is None:
                 raise SystemExit(f"stage {stage} failed (exit code {code}), see logs/train/{run_name}_{ds}.official.log")
