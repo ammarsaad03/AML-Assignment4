@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -123,12 +124,33 @@ def run_tiled(fn, x, tile=TILE):
     return out / cnt
 
 
+def finish_training(models, datasets):
+    """Before testing, run the training queue for every requested run that is not done (e.g. a run reset for a
+    re-run while the queue was busy elsewhere: URetinex-Net++ / SDSD-indoor, 25 Nov). run_queue.py skips finished
+    runs, so this costs nothing when all are done; it runs on its own, so testing never shares the GPU."""
+    import subprocess
+
+    def done(m, d):
+        f = CKPT / m / d / "run_state.json"
+        return f.exists() and json.loads(f.read_text(encoding="utf-8")).get("done", False)
+
+    todo = [(m, d) for d in datasets for m in models if not done(m, d)]
+    if not todo:
+        return
+    print(f"unfinished training runs, finishing them first: {todo}", flush=True)
+    for m, d in todo:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("run_queue.py")), "--datasets", d, "--models", m])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="*", default=ALL)
     ap.add_argument("--datasets", nargs="*", default=DATASETS)
     ap.add_argument("--trial", action="store_true", help="test the *_trial runs")
+    ap.add_argument("--no-finish", action="store_true", help="do not first finish unfinished training runs")
     args = ap.parse_args()
+    if not args.trial and not args.no_finish:
+        finish_training(args.models, args.datasets)
     summary_path = RESULTS / ("test_summary_trial.csv" if args.trial else "test_summary.csv")
     rows = list(csv.DictReader(open(summary_path, encoding="utf-8"))) if summary_path.exists() else []
     for model in args.models:
