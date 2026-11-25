@@ -201,7 +201,7 @@ def main():
             done = stage_output(stage, rd)
             if code or done is None:
                 raise SystemExit(f"stage {stage} failed (exit code {code}), see logs/train/{run_name}_{ds}.official.log")
-            run.row(stage=stage, step=e * ipe, epoch=e, checkpoint=str(done.relative_to(rd)))
+            run.row(stage=stage, step=e * ipe, epoch=e, checkpoint=done.relative_to(rd).as_posix())
             run.state["stages_done"] = sorted(set(run.state.get("stages_done", [])) | {stage})
             run.save_state()
         inputs[stage] = done
@@ -217,10 +217,10 @@ def main():
         enh = URetinexEnhancer(inputs["unfolding"], ck, ratio=5).cuda().eval()
         p, s = val.evaluate(enh)
         run.row(stage="adjust_val_ratio5", step=ep * ipe, epoch=ep, val_psnr=f"{p:.4f}", val_ssim=f"{s:.4f}",
-                checkpoint=str(ck.relative_to(rd)))
+                checkpoint=ck.relative_to(rd).as_posix())
         run.info(f"adjust {ck.name}: val PSNR {p:.3f} SSIM {s:.4f} (ratio 5)")
         if best is None or p > best["val_psnr"]:
-            best = {"checkpoint": str(ck.relative_to(rd)), "unfolding": str(inputs["unfolding"].relative_to(rd)),
+            best = {"checkpoint": ck.relative_to(rd).as_posix(), "unfolding": inputs["unfolding"].relative_to(rd).as_posix(),
                     "stage": "adjust", "step": ep * ipe, "val_psnr": p, "val_ssim": s, "ratio": 5}
         del enh
         torch.cuda.empty_cache()

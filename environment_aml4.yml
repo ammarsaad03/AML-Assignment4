@@ -1,0 +1,10 @@
+# conda env create -f environment_aml4.yml   (Linux or Windows; then: conda activate aml4)
+# All Python packages are pinned in requirements_aml4.txt (installed with pip, incl. the CUDA 11.8 torch wheels).
+name: aml4
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.21
+  - pip
+  - pip:
+      - -r requirements_aml4.txt
