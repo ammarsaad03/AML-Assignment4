@@ -50,8 +50,8 @@ Retinexformer's `basicsr` is not pip-installed: it is used from `models/Retinexf
 6. Run: `bash run_all.sh` (Linux version of `run_all.ps1`; same steps, re-runnable).
 
 Notes for moving between Windows and Linux:
-* Checkpoints (`.pth`, `.tar`) load on either OS. `test_models.py` normalises Windows backslashes in older
-  `run_state.json` files (URetinex-Net++); new runs store forward slashes.
+* Checkpoints (`.pth`, `.tar`) load on either OS. The URetinex-Net++ `run_state.json` files store checkpoint paths
+  with Windows backslashes; testing on Linux would need these changed to `/` first.
 * The Retinexformer option files in `configs/retinexformer/` contain absolute paths, but `train_retinexformer.py`
   regenerates them on every run, so they adapt to the new location.
 * Timing and runtime numbers (benchmark, `measure_complexity.py`) depend on OS, driver and GPU. Measure every model

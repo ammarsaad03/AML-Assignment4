@@ -42,8 +42,7 @@ def load_model(model, dataset, run):
     state = json.loads((rd / "run_state.json").read_text(encoding="utf-8"))
     if not state.get("done"):
         raise SystemExit(f"{run} / {dataset} has not finished training")
-    # paths written on Windows may use backslashes; normalise so the states also load on Linux
-    best = {k: v.replace("\\", "/") if isinstance(v, str) else v for k, v in state["best"].items()}
+    best = state["best"]
     if model == "LYT-Net":
         _path("LYT-Net/PyTorch")
         from model import LYT
