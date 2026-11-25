@@ -101,7 +101,7 @@ def free_training_graph(net):
 # val pixels, or R_low is spatially constant (std < R_STD_MIN), the attempt is stopped and Decom restarts from a fresh
 # init with a new seed. Collapsed LOL-v2 run: Decom/318 sat 0 %, R std 0.32; Decom/636 sat 100 %, R std 0.000.
 DECOM_SAT_MAX = 0.5
-MAX_DECOM_ATTEMPTS = 4
+MAX_DECOM_ATTEMPTS = 8
 
 
 class DecomCollapsed(Exception):
@@ -110,7 +110,9 @@ class DecomCollapsed(Exception):
         self.epoch, self.sat, self.r_std = epoch, sat, r_std
 
 
-R_STD_MIN = 0.02  # a spatially constant R (e.g. the R = 0.5 start plateau) carries no reflectance either
+R_STD_MIN = 0.05  # a (nearly) constant R (e.g. the R = 0.5 start plateau) carries no reflectance -> grey output
+# CPU seed test 2026-11-25 (LOL-v2, 3 epochs): seed 1042 stayed flat (R std 0.038 -> 0.022), seed 2042 saturated at
+# epoch 3; healthy seed-42 Decom/318 had R std 0.31. A failed attempt only costs its Decom epochs, so more attempts.
 
 
 @torch.no_grad()
