@@ -30,7 +30,7 @@ import time
 import numpy as np
 import torch
 
-from common import CKPT, MODELS, list_images, seed_everything, split_dir
+from common import CKPT, MODELS, SEED, list_images, seed_everything, split_dir
 from train_common import Run, ValSet, checkpoint_steps, get_budget, time_validation, write_bench
 
 REPO = MODELS / "R2RNet"
@@ -90,6 +90,40 @@ def free_training_graph(net):
         if torch.is_tensor(v):
             delattr(net, k)
     torch.cuda.empty_cache()
+
+
+# Decom collapse (found 2026-11-25): the official Decom loss (reconstruction + mutual reconstruction + VGG) has no
+# reflectance-consistency or smoothness term (RetinexNet, whose code R2RNet builds on, has both), so for some random
+# inits the sigmoid reflectance of the LOW image saturates at R = 1 within 2-4 epochs: I (1 channel) then carries the
+# whole image, the sigmoid gradient vanishes, and every output is grey. Seed test on LOL-v2 (3 epochs): 2 of 4 seeds
+# collapsed (100 % of pixels saturated), 2 stayed healthy (0 %, mean R ~0.5). Both first LOL-v2/SDSD runs collapsed.
+# Rule (as for HVI-CIDNet's collapse): at every Decom checkpoint, if R_low > 0.99 on more than DECOM_SAT_MAX of the
+# val pixels, or R_low is spatially constant (std < R_STD_MIN), the attempt is stopped and Decom restarts from a fresh
+# init with a new seed. Collapsed LOL-v2 run: Decom/318 sat 0 %, R std 0.32; Decom/636 sat 100 %, R std 0.000.
+DECOM_SAT_MAX = 0.5
+MAX_DECOM_ATTEMPTS = 4
+
+
+class DecomCollapsed(Exception):
+    def __init__(self, epoch, sat, r_std):
+        super().__init__(f"Decom collapsed at epoch {epoch} ({sat:.0%} saturated, R std {r_std:.3f})")
+        self.epoch, self.sat, self.r_std = epoch, sat, r_std
+
+
+R_STD_MIN = 0.02  # a spatially constant R (e.g. the R = 0.5 start plateau) carries no reflectance either
+
+
+@torch.no_grad()
+def decom_saturation(net, val, n=8):
+    """(share of val pixels whose low-light reflectance is saturated (all channels > 0.99), mean std of R_low)."""
+    idx = np.linspace(0, len(val.low) - 1, min(n, len(val.low))).astype(int)
+    fracs, stds = [], []
+    for i in idx:
+        x = torch.from_numpy(val.low[i]).permute(2, 0, 1)[None].float().div(255).cuda()
+        R, _ = net.DecomNet(x)
+        fracs.append((R.min(1)[0] > 0.99).float().mean().item())
+        stds.append(R.std().item())
+    return float(np.mean(fracs)), float(np.mean(stds))
 
 
 def final_ckpt(phase_dir):
@@ -159,6 +193,12 @@ def main():
             run.row(stage=_phase, step=step, epoch=epoch_num, lr=f"{self.lr:.3e}", checkpoint=f"{_phase}/{step}.tar")
             run.save_state()
             run.info(f"{_phase} epoch {epoch_num}/{epochs} | checkpoint {_phase}/{step}.tar")
+            if _phase == "Decom":
+                sat, r_std = decom_saturation(self, val)
+                run.info(f"Decom epoch {epoch_num}: low-light reflectance saturated (R > 0.99) on {sat:.0%} of val "
+                         f"pixels, R std {r_std:.3f}")
+                if sat > DECOM_SAT_MAX or r_std < R_STD_MIN:
+                    raise DecomCollapsed(epoch_num, sat, r_std)
 
         M.R2RNet.evaluate = evaluate
         done = final_ckpt(run_dir / phase)
@@ -167,8 +207,28 @@ def main():
             run.info(f"--- phase {phase} already finished ({done.name}), skipped")
             continue
         run.info(f"--- phase {phase}")
-        net.train(low, high, [], [], batch_size=BATCH, patch_size=PATCH, epoch=epochs, lr=lr, vis_dir="",
-                  ckpt_dir=str(run_dir), eval_every_epoch=every, train_phase=phase)
+        attempt = run.state.get("decom_attempt", 1)
+        while True:
+            try:
+                net.train(low, high, [], [], batch_size=BATCH, patch_size=PATCH, epoch=epochs, lr=lr, vis_dir="",
+                          ckpt_dir=str(run_dir), eval_every_epoch=every, train_phase=phase)
+                break
+            except DecomCollapsed as e:
+                bad = run_dir / f"_collapsed_Decom_attempt{attempt}"
+                (run_dir / "Decom").rename(bad)
+                run.info(f"Decom attempt {attempt} (seed {SEED + 1000 * (attempt - 1)}) COLLAPSED at epoch {e.epoch}: "
+                         f"R_low saturated on {e.sat:.0%} of val pixels, R std {e.r_std:.3f} (no reflectance, "
+                         f"colour lost); moved to {bad.name}")
+                if attempt >= MAX_DECOM_ATTEMPTS:
+                    raise SystemExit(f"R2RNet Decom collapsed in all {MAX_DECOM_ATTEMPTS} attempts")
+                attempt += 1
+                run.state["decom_attempt"] = attempt
+                run.save_state()
+                del net
+                torch.cuda.empty_cache()
+                seed_everything(SEED + 1000 * (attempt - 1))
+                net = M.R2RNet().cuda()
+                run.info(f"Decom attempt {attempt}: fresh init with seed {SEED + 1000 * (attempt - 1)}")
         if epochs % every:  # make sure the last epoch is checkpointed and validated
             net.save(epochs * ipe, str(run_dir))
             evaluate(net, epochs, [], [], "", phase)
