@@ -112,11 +112,33 @@ DECOM_SAT_MAX = 0.5
 R_STD_MIN = 0.05
 MAX_DECOM_ATTEMPTS = 4
 
+# Dead Relight output (found 2026-11-26, user decision "check at start"): RelightNet ends in conv1x1 -> ReLU (out_act),
+# so its 1-channel illumination is exactly 0 wherever conv1 is negative, and the ReLU then passes no gradient. For
+# most random inits conv1 is negative on (almost) every pixel from step 0, the output stays 0 forever and every
+# checkpoint gives the same black image (LOL-v2 run 2, Decom try 2 seed 1042: 6.27 dB / SSIM 0.007 on all 10 Relight
+# checkpoints). CPU test on LOL-v2 inputs: the init used in the first runs (R2RNet() after seed 42) is alive (0 %
+# zeros); R2RNet() after seeds 1042/2042/3042 is dead (100 %); a stand-alone RelightNet() after seed 42 + 1000 k,
+# k = 0..11, is dead for 8 of 12 seeds (100 % zeros; seed 4042: 88 %), alive (0 %) for 4.
+# Rule: before the Relight phase, the share of val pixels where RelightNet outputs 0 is measured; above RELIGHT_ZERO_MAX
+# only RelightNet is re-drawn (stand-alone, seed 42 + 1000 k), up to MAX_RELIGHT_DRAWS draws (no training spent: ~70 %
+# of draws are dead, so 4 draws would all be dead 1 time in 4; 20 draws ~1 in 1000). The same share is checked at
+# every Relight checkpoint: a run whose output dies during training is archived (_dead_Relight_tryN) and Relight
+# restarts from a new checked draw, MAX_RELIGHT_ATTEMPTS attempts at most, the last one kept even if flagged.
+RELIGHT_ZERO_MAX = 0.5
+MAX_RELIGHT_DRAWS = 20
+MAX_RELIGHT_ATTEMPTS = 3
+
 
 class DecomCollapsed(Exception):
     def __init__(self, epoch, sat, r_std, kind):
         super().__init__(f"Decom {kind} at epoch {epoch} ({sat:.0%} saturated, R std {r_std:.3f})")
         self.epoch, self.sat, self.r_std, self.kind = epoch, sat, r_std, kind
+
+
+class RelightDead(Exception):
+    def __init__(self, epoch, zero):
+        super().__init__(f"Relight output 0 on {zero:.0%} of val pixels at epoch {epoch}")
+        self.epoch, self.zero = epoch, zero
 
 
 @torch.no_grad()
@@ -130,6 +152,43 @@ def decom_saturation(net, val, n=8):
         fracs.append((R.min(1)[0] > 0.99).float().mean().item())
         stds.append(R.std().item())
     return float(np.mean(fracs)), float(np.mean(stds))
+
+
+@torch.no_grad()
+def relight_zero_share(net, val, n=8):
+    """Share of val pixels where RelightNet's illumination output is exactly 0 (dead output ReLU)."""
+    idx = np.linspace(0, len(val.low) - 1, min(n, len(val.low))).astype(int)
+    zs = []
+    for i in idx:
+        x = torch.from_numpy(val.low[i]).permute(2, 0, 1)[None].float().div(255).cuda()
+        R, I = net.DecomNet(x)
+        zs.append((net.RelightNet(I, net.DenoiseNet(I, R)) == 0).float().mean().item())
+    torch.cuda.empty_cache()
+    return float(np.mean(zs))
+
+
+def draw_relight(net, M, val, run, next_draw=False):
+    """Check RelightNet's init; re-draw it (stand-alone, seed 42 + 1000 k) while its output is dead. Draw 0 is the
+    R2RNet() init of the process (as in the first runs); draw k > 0 is rebuilt from its seed (restart-safe)."""
+    k = run.state.get("relight_draw", 0) + (1 if next_draw else 0)
+    if k > 0:
+        seed_everything(SEED + 1000 * k)
+        net.RelightNet = M.RelightNet().cuda()
+    while True:
+        zero = relight_zero_share(net, val)
+        run.info(f"Relight init (draw {k}{', R2RNet() init' if k == 0 else f', seed {SEED + 1000 * k}'}): output 0 on "
+                 f"{zero:.0%} of val pixels (dead if > {RELIGHT_ZERO_MAX:.0%})")
+        if zero <= RELIGHT_ZERO_MAX:
+            break
+        if k + 1 >= MAX_RELIGHT_DRAWS:
+            run.info(f"Relight init: {MAX_RELIGHT_DRAWS} draws all dead -> last one kept, reported as a failure")
+            run.state.setdefault("relight_kept_despite", []).append({"epoch": 0, "zero": zero})
+            break
+        k += 1
+        seed_everything(SEED + 1000 * k)
+        net.RelightNet = M.RelightNet().cuda()
+    run.state["relight_draw"] = k
+    run.save_state()
 
 
 def final_ckpt(phase_dir):
@@ -210,12 +269,27 @@ def main():
             run.row(stage=_phase, step=step, epoch=epoch_num, lr=f"{self.lr:.3e}", checkpoint=f"{_phase}/{step}.tar")
             run.save_state()
             run.info(f"{_phase} epoch {epoch_num}/{epochs} | checkpoint {_phase}/{step}.tar")
+            if _phase in ("Decom", "Relight"):
+                # drop the stored loss graphs first (see free_training_graph; the next step rebuilds them): the check
+                # in the same process otherwise pushes the 12 GB GPU into shared memory (SDSD Decom try 2,
+                # 2026-11-26: 15 min per epoch instead of 2.7)
+                free_training_graph(self)
             if _phase == "Decom":
                 sat, r_std = decom_saturation(self, val)
                 run.info(f"Decom epoch {epoch_num}: low-light reflectance saturated (R > 0.99) on {sat:.0%} of val "
                          f"pixels, R std {r_std:.3f}")
                 if sat > DECOM_SAT_MAX:
                     flag(epoch_num, sat, r_std, "saturated")
+            if _phase == "Relight":
+                zero = relight_zero_share(self, val)
+                run.info(f"Relight epoch {epoch_num}: output 0 on {zero:.0%} of val pixels")
+                if zero > RELIGHT_ZERO_MAX:
+                    if ctl["strict"]:
+                        raise RelightDead(epoch_num, zero)
+                    run.info(f"Relight epoch {epoch_num}: dead output on the last allowed attempt -> kept, reported "
+                             f"as a failure of the method")
+                    run.state.setdefault("relight_kept_despite", []).append({"epoch": epoch_num, "zero": zero})
+                    run.save_state()
 
         M.R2RNet.evaluate = evaluate
         done = final_ckpt(run_dir / phase)
@@ -224,9 +298,15 @@ def main():
             run.info(f"--- phase {phase} already finished ({done.name}), skipped")
             continue
         run.info(f"--- phase {phase}")
-        attempt = run.state.get("decom_try", 1)  # rule v2 counter (rule v1 used "decom_attempt")
+        # attempt counters: Decom rule v2 ("decom_try"; rule v1 used "decom_attempt"), Relight dead-output rule
+        tries_key, max_tries = (("relight_try", MAX_RELIGHT_ATTEMPTS) if phase == "Relight"
+                                else ("decom_try", MAX_DECOM_ATTEMPTS))
+        attempt = run.state.get(tries_key, 1)
+        if phase == "Relight" and final_ckpt(run_dir / "Relight") is None:  # fresh Relight start (not a resume)
+            free_training_graph(net)
+            draw_relight(net, M, val, run)
         while True:
-            ctl["strict"] = attempt < MAX_DECOM_ATTEMPTS
+            ctl["strict"] = attempt < max_tries
             try:
                 net.train(low, high, [], [], batch_size=BATCH, patch_size=PATCH, epoch=epochs, lr=lr, vis_dir="",
                           ckpt_dir=str(run_dir), eval_every_epoch=every, train_phase=phase)
@@ -254,6 +334,18 @@ def main():
                 net = M.R2RNet().cuda()
                 run.info(f"Decom try {attempt}: fresh init with seed {SEED + 1000 * (attempt - 1)}"
                          + (" (last allowed: kept even if flagged)" if attempt >= MAX_DECOM_ATTEMPTS else ""))
+            except RelightDead as e:
+                bad = run_dir / f"_dead_Relight_try{attempt}"
+                (run_dir / "Relight").rename(bad)
+                run.info(f"Relight try {attempt} FAILED at epoch {e.epoch}: output 0 on {e.zero:.0%} of val pixels "
+                         f"(dead output ReLU); moved to {bad.name}")
+                attempt += 1
+                run.state["relight_try"] = attempt
+                run.save_state()
+                free_training_graph(net)
+                draw_relight(net, M, val, run, next_draw=True)
+                run.info(f"Relight try {attempt}" + (" (last allowed: kept even if flagged)"
+                                                     if attempt >= MAX_RELIGHT_ATTEMPTS else ""))
         run.state["stages_done"] = sorted(set(run.state.get("stages_done", [])) | {phase})
         run.save_state()
 
