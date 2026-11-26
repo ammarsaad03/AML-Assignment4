@@ -19,6 +19,8 @@ What it does (no repository file is ever edited):
     The official URetinex-Net++ scripts create their loaders once but let PyTorch restart the 4 worker processes at
     every epoch; on Windows (spawn) that costs ~20-37 s per epoch for ~3 s of training (LOL-v2), i.e. a 4 h run would
     take ~20 h. Same data, same order rules, same steps: only the workers are kept alive between epochs.
+  * if URETINEX_MAX_RATIO is set (train_uretinex.py, adjustment stage): the training ratio of URetinex-Net++'s
+    AdjustModel.get_ratio is capped (see cap_adjust_ratio). A training change, not only compatibility: protocol 5.
 """
 import ast
 import hashlib
@@ -55,6 +57,27 @@ def keep_workers_alive():
     tud.DataLoader = PersistentDataLoader  # official scripts import it afterwards: `from torch.utils.data import DataLoader`
 
 
+def cap_adjust_ratio(cap):
+    """URetinex-Net++ adjustment stage (user decision 2026-11-26): the official AdjustModel.get_ratio uses the patch
+    mean of L_high / (L_low + 0.0001) as the training ratio. On near-black patches L_low ~ 0 and the ratio reaches
+    thousands; the UHD-LL run diverged to NaN that way (loss ~5e2 at step 6087, ~4e8 at 6280). The ratio is capped
+    at `cap` (realistic ratios: 3-9 on LOL-v2; test-time ratio chosen from 2-15). Every capped patch is logged."""
+    import model as M  # the official model.py (cwd / sys.path = repo folder); later `import model` reuses this module
+    official = M.AdjustModel.get_ratio
+    state = {"n": 0}
+
+    def get_ratio(self, high_l, low_l):
+        r = official(self, high_l, low_l)
+        over = r.flatten(1).max(1)[0] > cap
+        if over.any():
+            state["n"] += int(over.sum())
+            print(f"[run_official] ratio cap: {[round(v, 1) for v in r.flatten(1).max(1)[0][over].tolist()]} -> {cap} "
+                  f"(capped patches so far: {state['n']})", flush=True)
+        return r.clamp(max=cap)
+
+    M.AdjustModel.get_ratio = get_ratio
+
+
 def is_main_guard(node):
     return (isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
             and isinstance(node.test.left, ast.Name) and node.test.left.id == '__name__')
@@ -69,6 +92,8 @@ def main():
     sys.path.insert(0, folder)
     sys.argv = [script] + sys.argv[2:]
     keep_workers_alive()
+    if os.environ.get('URETINEX_MAX_RATIO'):
+        cap_adjust_ratio(float(os.environ['URETINEX_MAX_RATIO']))
 
     with open(script, encoding='utf-8') as f:
         tree = ast.parse(f.read(), filename=script)

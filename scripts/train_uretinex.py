@@ -45,6 +45,8 @@ UNFOLD_MILESTONES = [30000]
 ADJUST_MILESTONES = [12300, 25000, 60000]
 RATIOS = [2, 3, 4, 5, 6, 8, 10, 12, 15]
 N_CKPT = 10
+MAX_RATIO = 20  # adjustment stage: training ratio capped (run_official.cap_adjust_ratio; UHD-LL diverged to NaN on
+# near-black patches, 26 Nov; user decision). LOL-v2 was trained before the cap (no divergence there).
 MAX_INIT_ATTEMPTS = 3  # unfolding stage: fresh random inits allowed when the illumination net is dead (run_stage)
 
 
@@ -115,7 +117,8 @@ def run_stage(script, args, log_path, stop_after=None, dead_l_check=False):
     with open(log_path, "a", encoding="utf-8") as log:
         log.write(f"\n===== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(cmd)} =====\n")
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
-                                errors="replace", bufsize=1, env={**__import__("os").environ, "PYTHONUNBUFFERED": "1"})
+                                errors="replace", bufsize=1, env={**__import__("os").environ, "PYTHONUNBUFFERED": "1",
+                                     **({"URETINEX_MAX_RATIO": str(MAX_RATIO)} if script == "adjust_L_training.py" else {})})
         for line in proc.stdout:
             log.write(line)
             if line.startswith("Train: Epoch"):
@@ -130,7 +133,7 @@ def run_stage(script, args, log_path, stop_after=None, dead_l_check=False):
                     proc.kill()
                     dead = True
                     break
-            elif "Evaling" in line or "saving to" in line or "Error" in line or "Traceback" in line:
+            elif "Evaling" in line or "saving to" in line or "Error" in line or "Traceback" in line or "ratio cap" in line:
                 sys.stdout.write(line)
         code = proc.wait()
     return code, stamps, dead
