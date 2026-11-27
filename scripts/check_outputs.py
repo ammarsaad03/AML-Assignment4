@@ -2,7 +2,8 @@
 
 1. Colour cast: for each output vs. its ground truth, the mean gain per RGB channel (mean(out_c) / mean(gt_c)) and the
    shift of the mean CIELAB a* (green-red) and b* (blue-yellow): da, db and their length cast = sqrt(da^2 + db^2). A
-   cast of ~5 or more is clearly visible. UHD-LL images are reduced 4x for this (the means do not need 4K).
+   cast of ~5 or more is clearly visible. chroma_ratio = mean CIELAB chroma of the output / of the GT (saturation:
+   < 1 washed-out, e.g. R2RNet's near-grey outputs, which a mean shift alone understates). UHD-LL images are reduced 4x for this (the means do not need 4K).
 2. Tile seams (UHD-LL, tiled inference of test_models.run_tiled): at every column / row where the tile coverage
    changes, the mean absolute step between the two neighbouring columns (rows), divided by the median step of the
    8 columns (rows) on either side. ~1 = no seam. The same ratio on the ground truth, at the same positions, is the
@@ -39,7 +40,8 @@ def colour(out, gt):
     gain = out.reshape(-1, 3).mean(0) / np.maximum(gt.reshape(-1, 3).mean(0), 1e-6)
     lo, lg = rgb2lab(out), rgb2lab(gt)
     dL, da, db = (lo.reshape(-1, 3).mean(0) - lg.reshape(-1, 3).mean(0)).tolist()
-    return gain.tolist(), dL, da, db
+    chroma = float(np.hypot(lo[..., 1], lo[..., 2]).mean() / max(np.hypot(lg[..., 1], lg[..., 2]).mean(), 1e-6))
+    return gain.tolist(), dL, da, db, chroma
 
 
 def edges(n, tile):
@@ -87,9 +89,9 @@ def main():
             for p in outs:
                 gt_path = gts[p.stem]
                 out, gt = load(p, 4 if uhd else 1), load(gt_path, 4 if uhd else 1)
-                gain, dL, da, db = colour(out, gt)
+                gain, dL, da, db, chroma = colour(out, gt)
                 r = {"model": model, "dataset": ds, "image": p.stem, "gain_R": gain[0], "gain_G": gain[1],
-                     "gain_B": gain[2], "dL": dL, "da": da, "db": db, "cast": float(np.hypot(da, db))}
+                     "gain_B": gain[2], "dL": dL, "da": da, "db": db, "cast": float(np.hypot(da, db)), "chroma_ratio": chroma}
                 if uhd and model != "input":
                     out, gt = load(p), load(gt_path)
                     t = tile_for(model)
@@ -104,7 +106,7 @@ def main():
             per_img += rows
             m = lambda k: float(np.mean([r[k] for r in rows]))
             s = {"model": model, "dataset": ds, "n": len(rows),
-                 **{k: round(m(k), 4) for k in ("gain_R", "gain_G", "gain_B", "dL", "da", "db", "cast")},
+                 **{k: round(m(k), 4) for k in ("gain_R", "gain_G", "gain_B", "dL", "da", "db", "cast", "chroma_ratio")},
                  "cast_ge5_share": round(float(np.mean([r["cast"] >= 5 for r in rows])), 3)}
             if uhd and model != "input":
                 s.update(seam_out=round(m("seam_out"), 3), seam_ctrl=round(m("seam_ctrl"), 3), seam_gt=round(m("seam_gt"), 3),
