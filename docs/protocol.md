@@ -146,7 +146,7 @@ over 1,000 h (6+ weeks).
 | Sat 29 Nov | Finish the report. |
 | Sun 30 Nov | Submit. |
 
-The queue is started from the Claude Code session as a background job (decision 2026-11-22), so VS Code must stay
+The queue runs as a background job started by `run_all.ps1` (decision 2026-11-22), so its console window must stay
 open. Every run is resumable from its resume checkpoint, and finished runs are skipped on restart. During the queue:
 **disable sleep/hibernate and pause Windows Update** (either stops training); other use of the PC is allowed (iteration
 counts are fixed, see section 1).

@@ -883,6 +883,12 @@ def main():
     conclusion()
     references()
     appendices()
+    cp = doc.core_properties
+    cp.author = cp.last_modified_by = "Ammar Saad"
+    cp.title = "Retinex-Centred Low-Light Image Enhancement under an Equal Compute Budget"
+    cp.subject = "Advanced Machine Learning - Assignment 4"
+    cp.comments = ""
+    cp.keywords = "low-light image enhancement; Retinex; benchmark"
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
     print("wrote", OUT)
