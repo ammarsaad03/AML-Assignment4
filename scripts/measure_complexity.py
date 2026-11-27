@@ -59,6 +59,18 @@ def main():
     for model in ALL:
         fn, _ = load_model(model, "LOL-v2-Real", model)
         mods = test_modules(model, fn)
+        if model == "SCI":
+            # the test output (rlist[0] = clamp(x / Ha(x), 0, 1)) uses only Ha: the tester's net(x) also runs the
+            # calibration/Hb stages, which do not change it. Measured as the official inference (Ha only).
+            ha = mods[0]
+            fn = lambda x, ha=ha: torch.clamp(x / ha(x), 0, 1)
+        for m in mods:
+            m.requires_grad_(False)  # jit tracing (fvcore) rejects captured tensors that require grad
+            for sub in m.modules():
+                # R2RNet model.py:226 `nn.LeakyReLU(True)` sets negative_slope=True (= 1.0, an identity activation;
+                # probably meant inplace=True). Eager PyTorch accepts the bool, jit tracing does not: same value as float
+                if isinstance(sub, nn.LeakyReLU) and isinstance(sub.negative_slope, bool):
+                    sub.negative_slope = float(sub.negative_slope)
         params = sum(p.numel() for m in mods for p in m.parameters())
         w = Wrap(fn, mods).eval()
         fca = FlopCountAnalysis(w, torch.rand(1, 3, 256, 256).cuda())
