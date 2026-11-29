@@ -11,24 +11,41 @@ efficiency.
 (Word version: [report/AML_Assignment4_Report.docx](report/AML_Assignment4_Report.docx)) ·
 **Protocol and every deviation:** [docs/protocol.md](docs/protocol.md)
 
+## Assignment deliverables
+
+| Requirement (Option 1) | Where |
+|---|---|
+| 6 recent models: paper, year, method, dataset, main result, strength, limitation, reason for selection | Report, Section 3 |
+| 3 recent datasets: source, size, classes/tasks, characteristics, advantages, limitations | Report, Section 4 |
+| Model–dataset comparison table | Report, Section 6.1 (Table 3) and [Results](#results-test-sets-best-per-column-in-bold) below |
+| Critical analysis | Report, Section 7 |
+| Verified references (DOI) | Report, References; [docs/references.bib](docs/references.bib); tables below |
+| Code, logs and results of our own experiments | this repository |
+
 ## Models
 
-| Model | Paper | Official code (commit used) |
-|---|---|---|
-| Retinexformer | ICCV 2023, doi:10.1109/ICCV51070.2023.01149 | [caiyuanhao1998/Retinexformer](https://github.com/caiyuanhao1998/Retinexformer) @ 1e9a0ef |
-| SCI | IEEE TPAMI 2025, doi:10.1109/TPAMI.2025.3586712 | [vis-opt-group/SCI](https://github.com/vis-opt-group/SCI) @ f6f88fd (TPAMI version) |
-| URetinex-Net++ | IEEE TPAMI 2025, doi:10.1109/TPAMI.2024.3524538 | [AndersonYong/URetinex-Net-PLUS](https://github.com/AndersonYong/URetinex-Net-PLUS) @ 94926c2 |
-| HVI-CIDNet | CVPR 2025, doi:10.1109/CVPR52734.2025.00533 | [Fediory/HVI-CIDNet](https://github.com/Fediory/HVI-CIDNet) @ eb43d7d |
-| R2RNet | JVCIR 2023, doi:10.1016/j.jvcir.2022.103712 | [JianghaiSCU/R2RNet](https://github.com/JianghaiSCU/R2RNet) @ cf59012 |
-| LYT-Net | IEEE SPL 2025, doi:10.1109/LSP.2025.3563125 | [albrateanu/LYT-Net](https://github.com/albrateanu/LYT-Net) @ cf9037f (PyTorch version) |
+| Model | Paper | DOI | Official code (commit used) |
+|---|---|---|---|
+| Retinexformer | Y. Cai, H. Bian, J. Lin, H. Wang, R. Timofte, Y. Zhang, “Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement”, *ICCV 2023*, pp. 12470–12479 | [10.1109/ICCV51070.2023.01149](https://doi.org/10.1109/ICCV51070.2023.01149) | [caiyuanhao1998/Retinexformer](https://github.com/caiyuanhao1998/Retinexformer) @ 1e9a0ef |
+| SCI | L. Ma, T. Ma, C. Xu, J. Liu, X. Fan, Z. Luo, R. Liu, “Learning With Self-Calibrator for Fast and Robust Low-Light Image Enhancement”, *IEEE TPAMI* 47(10), pp. 9095–9112, 2025 | [10.1109/TPAMI.2025.3586712](https://doi.org/10.1109/TPAMI.2025.3586712) | [vis-opt-group/SCI](https://github.com/vis-opt-group/SCI) @ f6f88fd (TPAMI version) |
+| URetinex-Net++ | W. Wu, J. Weng, P. Zhang, X. Wang, W. Yang, J. Jiang, “Interpretable Optimization-Inspired Unfolding Network for Low-Light Image Enhancement”, *IEEE TPAMI* 47(4), pp. 2545–2562, 2025 | [10.1109/TPAMI.2024.3524538](https://doi.org/10.1109/TPAMI.2024.3524538) | [AndersonYong/URetinex-Net-PLUS](https://github.com/AndersonYong/URetinex-Net-PLUS) @ 94926c2 |
+| HVI-CIDNet | Q. Yan, Y. Feng, C. Zhang, G. Pang, K. Shi, P. Wu, W. Dong, J. Sun, Y. Zhang, “HVI: A New Color Space for Low-light Image Enhancement”, *CVPR 2025*, pp. 5678–5687 | [10.1109/CVPR52734.2025.00533](https://doi.org/10.1109/CVPR52734.2025.00533) | [Fediory/HVI-CIDNet](https://github.com/Fediory/HVI-CIDNet) @ eb43d7d |
+| R2RNet | J. Hai, Z. Xuan, R. Yang, Y. Hao, F. Zou, F. Lin, S. Han, “R2RNet: Low-light image enhancement via Real-low to Real-normal Network”, *J. Visual Communication and Image Representation* 90, 103712, 2023 | [10.1016/j.jvcir.2022.103712](https://doi.org/10.1016/j.jvcir.2022.103712) | [JianghaiSCU/R2RNet](https://github.com/JianghaiSCU/R2RNet) @ cf59012 |
+| LYT-Net | A. Brateanu, R. Balmez, A. Avram, C. Orhei, C. Ancuti, “LYT-NET: Lightweight YUV Transformer-Based Network for Low-Light Image Enhancement”, *IEEE Signal Processing Letters* 32, pp. 2065–2069, 2025 | [10.1109/LSP.2025.3563125](https://doi.org/10.1109/LSP.2025.3563125) | [albrateanu/LYT-Net](https://github.com/albrateanu/LYT-Net) @ cf9037f (PyTorch version) |
 
 ## Datasets
 
-| Dataset | Source | Pairs (train / test) | Resolution | Our split (train / val / test) |
-|---|---|---|---|---|
-| LOL-v2-Real | IEEE TIP 2021, doi:10.1109/TIP.2021.3050850 | 689 / 100 | 600×400 | 639 / 50 / 100 |
-| SDSD-indoor | ICCV 2021, doi:10.1109/ICCV48922.2021.00956 (static version of SNR-Aware, CVPR 2022) | 1,655 / 308 frames | 1920×1080 → 960×512 | 1,505 / 150 (3 whole scenes) / 308 |
-| UHD-LL | ICLR 2023, arXiv:2302.11831 | 2,000 / 150 | 3840×2160 | 1,900 / 100 / 150 |
+The datasets are not stored in this repository; download them from the links below.
+
+| Dataset | Paper | DOI | Download | Pairs (train / test) | Resolution | Our split (train / val / test) |
+|---|---|---|---|---|---|---|
+| LOL-v2-Real | W. Yang, W. Wang, H. Huang, S. Wang, J. Liu, “Sparse Gradient Regularized Deep Retinex Network for Robust Low-Light Image Enhancement”, *IEEE TIP* 30, pp. 2072–2086, 2021 | [10.1109/TIP.2021.3050850](https://doi.org/10.1109/TIP.2021.3050850) | [Google Drive](https://drive.google.com/file/d/1Ou9EljYZW8o5dbDCf9R34FS8Pd8kEp2U/view?usp=sharing) · [Baidu](https://pan.baidu.com/s/1X4HykuVL_1WyB3LWJJhBQg?pwd=cyh2) (code `cyh2`); `Real_captured` subset | 689 / 100 | 600×400 | 639 / 50 / 100 |
+| SDSD-indoor | R. Wang, X. Xu, C.-W. Fu, J. Lu, B. Yu, J. Jia, “Seeing Dynamic Scene in the Dark: A High-Quality Video Dataset with Mechatronic Alignment”, *ICCV 2021*, pp. 9680–9689; static-frame version from X. Xu, R. Wang, C.-W. Fu, J. Jia, “SNR-Aware Low-light Image Enhancement”, *CVPR 2022*, pp. 17693–17703 | [10.1109/ICCV48922.2021.00956](https://doi.org/10.1109/ICCV48922.2021.00956) · [10.1109/CVPR52688.2022.01719](https://doi.org/10.1109/CVPR52688.2022.01719) | [Google Drive](https://drive.google.com/drive/folders/14TF0f9YQwZEntry06M93AMd70WH00Mg6) (`indoor_static_np`) | 1,655 / 308 frames | 1920×1080 → 960×512 | 1,505 / 150 (3 whole scenes) / 308 |
+| UHD-LL | C. Li, C.-L. Guo, M. Zhou, Z. Liang, S. Zhou, R. Feng, C. C. Loy, “Embedding Fourier for Ultra-High-Definition Low-Light Image Enhancement”, *ICLR 2023* | no DOI (ICLR); [arXiv:2302.11831](https://arxiv.org/abs/2302.11831) | [Google Drive](https://drive.google.com/drive/folders/1IneTwBsSiSSVXGoXQ9_hE1cO2d4Fd4DN) · [project page](https://li-chongyi.github.io/UHDFour/) · [code](https://github.com/Li-Chongyi/UHDFour_code) | 2,000 / 150 | 3840×2160 | 1,900 / 100 / 150 |
+
+The LOL-v2 and SDSD-indoor links are the distributions referenced by the Retinexformer repository, from which our
+copies were downloaded. Metrics: SSIM ([10.1109/TIP.2003.819861](https://doi.org/10.1109/TIP.2003.819861)),
+LPIPS ([10.1109/CVPR.2018.00068](https://doi.org/10.1109/CVPR.2018.00068)).
 
 ## Results (test sets, best per column in bold)
 
@@ -86,8 +103,7 @@ run_all.ps1     the full pipeline: benchmark -> 18 trainings -> testing -> compl
    see [docs/environment.md](docs/environment.md).
 2. Clone the six official repositories into `models/` at the commits listed above (folder names as in the table;
    URetinex-Net++ in `models/URetinex-Net-PLUS`). R2RNet's VGG-16 weights come from the link in its README.
-3. Datasets into `data/_downloads/`: LOL-v2 and SDSD-indoor from the links in the Retinexformer README, UHD-LL from its
-   [project page](https://li-chongyi.github.io/UHDFour/). Then `python scripts/prepare_data.py` and
+3. Datasets into `data/_downloads/` from the [download links above](#datasets). Then `python scripts/prepare_data.py` and
    `python scripts/make_splits.py` (and `python scripts/make_uhd_subimages.py` for URetinex-Net++ on UHD-LL).
 4. `powershell -ExecutionPolicy Bypass -File run_all.ps1` (Linux: `run_all.sh`) — about three days on one RTX 3060.
 5. `python scripts/check_outputs.py`, `python scripts/make_figures.py`, `python scripts/make_report.py`, then
