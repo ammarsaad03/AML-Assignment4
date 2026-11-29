@@ -1,0 +1,49 @@
+2026-11-24 18:25:05 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-24 18:25:08 | R2RNet | SDSD-indoor | 1505 train pairs | 376 it/epoch | 20 epochs per phase (official 20) | lr drop after epoch 10 | checkpoint every 2 epoch(s)
+2026-11-24 18:25:08 | --- phase Decom
+2026-11-24 18:30:45 | Decom epoch 2/20 | checkpoint Decom/752.tar
+2026-11-24 18:36:13 | Decom epoch 4/20 | checkpoint Decom/1504.tar
+2026-11-24 18:41:47 | Decom epoch 6/20 | checkpoint Decom/2256.tar
+2026-11-24 18:47:17 | Decom epoch 8/20 | checkpoint Decom/3008.tar
+2026-11-24 18:52:50 | Decom epoch 10/20 | checkpoint Decom/3760.tar
+2026-11-24 18:58:28 | Decom epoch 12/20 | checkpoint Decom/4512.tar
+2026-11-24 19:04:01 | Decom epoch 14/20 | checkpoint Decom/5264.tar
+2026-11-24 19:09:34 | Decom epoch 16/20 | checkpoint Decom/6016.tar
+2026-11-24 19:15:14 | Decom epoch 18/20 | checkpoint Decom/6768.tar
+2026-11-24 19:20:48 | Decom epoch 20/20 | checkpoint Decom/7520.tar
+2026-11-24 19:20:48 | Denoise: loaded Decom weights 7520.tar
+2026-11-24 19:20:48 | --- phase Denoise
+2026-11-24 19:26:50 | Denoise epoch 2/20 | checkpoint Denoise/752.tar
+2026-11-24 19:33:00 | Denoise epoch 4/20 | checkpoint Denoise/1504.tar
+2026-11-24 19:39:03 | Denoise epoch 6/20 | checkpoint Denoise/2256.tar
+2026-11-24 19:45:10 | Denoise epoch 8/20 | checkpoint Denoise/3008.tar
+2026-11-24 19:51:11 | Denoise epoch 10/20 | checkpoint Denoise/3760.tar
+2026-11-24 19:57:19 | Denoise epoch 12/20 | checkpoint Denoise/4512.tar
+2026-11-24 20:03:17 | Denoise epoch 14/20 | checkpoint Denoise/5264.tar
+2026-11-24 20:09:24 | Denoise epoch 16/20 | checkpoint Denoise/6016.tar
+2026-11-24 20:15:22 | Denoise epoch 18/20 | checkpoint Denoise/6768.tar
+2026-11-24 20:21:20 | Denoise epoch 20/20 | checkpoint Denoise/7520.tar
+2026-11-24 20:21:20 | Relight: loaded Decom weights 7520.tar
+2026-11-24 20:21:20 | Relight: loaded Denoise weights 7520.tar
+2026-11-24 20:21:20 | --- phase Relight
+2026-11-24 20:28:00 | Relight epoch 2/20 | checkpoint Relight/752.tar
+2026-11-24 20:34:39 | Relight epoch 4/20 | checkpoint Relight/1504.tar
+2026-11-24 20:41:19 | Relight epoch 6/20 | checkpoint Relight/2256.tar
+2026-11-24 20:47:59 | Relight epoch 8/20 | checkpoint Relight/3008.tar
+2026-11-24 20:54:39 | Relight epoch 10/20 | checkpoint Relight/3760.tar
+2026-11-24 21:01:18 | Relight epoch 12/20 | checkpoint Relight/4512.tar
+2026-11-24 21:07:58 | Relight epoch 14/20 | checkpoint Relight/5264.tar
+2026-11-24 21:14:38 | Relight epoch 16/20 | checkpoint Relight/6016.tar
+2026-11-24 21:21:18 | Relight epoch 18/20 | checkpoint Relight/6768.tar
+2026-11-24 21:27:58 | Relight epoch 20/20 | checkpoint Relight/7520.tar
+2026-11-24 21:31:47 | Relight/752.tar: val PSNR 21.860 SSIM 0.8372
+2026-11-24 21:35:31 | Relight/1504.tar: val PSNR 23.280 SSIM 0.8552
+2026-11-24 21:39:15 | Relight/2256.tar: val PSNR 22.875 SSIM 0.8525
+2026-11-24 21:42:59 | Relight/3008.tar: val PSNR 22.439 SSIM 0.8571
+2026-11-24 21:46:44 | Relight/3760.tar: val PSNR 22.123 SSIM 0.8417
+2026-11-24 21:50:30 | Relight/4512.tar: val PSNR 20.549 SSIM 0.8504
+2026-11-24 21:54:16 | Relight/5264.tar: val PSNR 20.216 SSIM 0.8498
+2026-11-24 21:58:00 | Relight/6016.tar: val PSNR 19.839 SSIM 0.8409
+2026-11-24 22:01:44 | Relight/6768.tar: val PSNR 18.946 SSIM 0.8376
+2026-11-24 22:05:28 | Relight/7520.tar: val PSNR 19.678 SSIM 0.8452
+2026-11-24 22:05:28 | DONE R2RNet / SDSD-indoor | elapsed 3.67 h | best {'checkpoint': 'Relight/1504.tar', 'decom': 'Decom/7520.tar', 'denoise': 'Denoise/7520.tar', 'stage': 'Relight', 'step': 1504, 'val_psnr': 23.280471942610195, 'val_ssim': 0.8552327178604919}

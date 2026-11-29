@@ -1,0 +1,7 @@
+model,params_M,GFLOPs_256,s_600x400,s_4K_tiled,fvcore_skipped_ops
+Retinexformer,1.6057,16.716,0.1043,6.817,aten::add;aten::clamp_min;aten::div;aten::expand_as;aten::gelu;aten::linalg_vector_norm;aten::mean;aten::mul;aten::softmax
+SCI,0.0003,0.016,0.0056,0.361,aten::add;aten::div;aten::sigmoid
+URetinex-Net++,0.3724,57.779,0.0884,5.641,aten::add;aten::div;aten::expand_as;aten::leaky_relu;aten::leaky_relu_;aten::max_pool2d;aten::mul;aten::sigmoid;aten::softmax
+HVI-CIDNet,1.9756,7.912,0.0903,5.309,aten::add;aten::atan2;aten::clamp_min;aten::cos;aten::div;aten::expand_as;aten::linalg_vector_norm;aten::mean;aten::min;aten::mul;aten::mul_;aten::pad;aten::pow;aten::prelu;aten::rsub;aten::sin;aten::softmax;aten::sqrt;aten::sub;aten::tanh
+R2RNet,21.0287,611.567,0.6529,37.732,aten::add;aten::fft_irfftn;aten::fft_rfftn;aten::imag;aten::leaky_relu;aten::mul;aten::pad;aten::real;aten::sigmoid;aten::sub
+LYT-Net,0.0449,1.837,0.0318,18.372,aten::add;aten::div;aten::max_pool2d;aten::mul;aten::sigmoid;aten::softmax;aten::sub;aten::tanh

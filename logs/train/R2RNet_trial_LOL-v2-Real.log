@@ -1,0 +1,40 @@
+2026-11-22 20:36:09 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 20:36:10 | R2RNet | LOL-v2-Real | 639 train pairs | 159 it/epoch | 2 epochs per phase (official 20) | lr drop after epoch 1 | checkpoint every 1 epoch(s)
+2026-11-22 20:36:10 | --- phase Decom
+2026-11-22 20:37:18 | Decom epoch 1/2 | checkpoint Decom/159.tar
+2026-11-22 20:38:22 | Decom epoch 2/2 | checkpoint Decom/318.tar
+2026-11-22 20:38:22 | Denoise: loaded Decom weights 318.tar
+2026-11-22 20:38:22 | --- phase Denoise
+2026-11-22 20:39:33 | Denoise epoch 1/2 | checkpoint Denoise/159.tar
+2026-11-22 20:40:45 | Denoise epoch 2/2 | checkpoint Denoise/318.tar
+2026-11-22 20:40:45 | Relight: loaded Decom weights 318.tar
+2026-11-22 20:40:45 | Relight: loaded Denoise weights 318.tar
+2026-11-22 20:40:45 | --- phase Relight
+2026-11-22 20:42:15 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 20:42:15 | R2RNet | LOL-v2-Real | 639 train pairs | 159 it/epoch | 2 epochs per phase (official 20) | lr drop after epoch 1 | checkpoint every 1 epoch(s)
+2026-11-22 20:42:15 | --- phase Decom already finished (318.tar), skipped
+2026-11-22 20:42:15 | Denoise: loaded Decom weights 318.tar
+2026-11-22 20:42:16 | --- phase Denoise already finished (318.tar), skipped
+2026-11-22 20:42:16 | Relight: loaded Decom weights 318.tar
+2026-11-22 20:42:16 | Relight: loaded Denoise weights 318.tar
+2026-11-22 20:42:16 | --- phase Relight
+2026-11-22 20:43:56 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 20:43:57 | R2RNet | LOL-v2-Real | 639 train pairs | 159 it/epoch | 2 epochs per phase (official 20) | lr drop after epoch 1 | checkpoint every 1 epoch(s)
+2026-11-22 20:43:57 | --- phase Decom already finished (318.tar), skipped
+2026-11-22 20:43:57 | Denoise: loaded Decom weights 318.tar
+2026-11-22 20:43:57 | --- phase Denoise already finished (318.tar), skipped
+2026-11-22 20:43:57 | Relight: loaded Decom weights 318.tar
+2026-11-22 20:43:57 | Relight: loaded Denoise weights 318.tar
+2026-11-22 20:43:57 | --- phase Relight already finished (318.tar), skipped
+2026-11-22 20:43:57 | DONE R2RNet_trial / LOL-v2-Real | elapsed 0.08 h | best None
+2026-11-22 20:44:21 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 20:44:21 | R2RNet | LOL-v2-Real | 639 train pairs | 159 it/epoch | 2 epochs per phase (official 20) | lr drop after epoch 1 | checkpoint every 1 epoch(s)
+2026-11-22 20:44:21 | --- phase Decom already finished (318.tar), skipped
+2026-11-22 20:44:21 | Denoise: loaded Decom weights 318.tar
+2026-11-22 20:44:22 | --- phase Denoise already finished (318.tar), skipped
+2026-11-22 20:44:22 | Relight: loaded Decom weights 318.tar
+2026-11-22 20:44:22 | Relight: loaded Denoise weights 318.tar
+2026-11-22 20:44:22 | --- phase Relight already finished (318.tar), skipped
+2026-11-22 20:45:00 | Relight/159.tar: val PSNR 9.159 SSIM 0.3720
+2026-11-22 20:45:37 | Relight/318.tar: val PSNR 9.176 SSIM 0.3701
+2026-11-22 20:45:37 | DONE R2RNet_trial / LOL-v2-Real | elapsed 0.10 h | best {'checkpoint': 'Relight/318.tar', 'decom': 'Decom/318.tar', 'denoise': 'Denoise/318.tar', 'stage': 'Relight', 'step': 318, 'val_psnr': 9.175710224930935, 'val_ssim': 0.37005488051006963}

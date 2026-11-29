@@ -1,0 +1,161 @@
+2026-11-24 18:25:05 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-24 18:25:08 | R2RNet | SDSD-indoor | 1505 train pairs | 376 it/epoch | 20 epochs per phase (official 20) | lr drop after epoch 10 | checkpoint every 2 epoch(s)
+2026-11-24 18:25:08 | --- phase Decom
+2026-11-24 18:30:45 | Decom epoch 2/20 | checkpoint Decom/752.tar
+2026-11-24 18:36:13 | Decom epoch 4/20 | checkpoint Decom/1504.tar
+2026-11-24 18:41:47 | Decom epoch 6/20 | checkpoint Decom/2256.tar
+2026-11-24 18:47:17 | Decom epoch 8/20 | checkpoint Decom/3008.tar
+2026-11-24 18:52:50 | Decom epoch 10/20 | checkpoint Decom/3760.tar
+2026-11-24 18:58:28 | Decom epoch 12/20 | checkpoint Decom/4512.tar
+2026-11-24 19:04:01 | Decom epoch 14/20 | checkpoint Decom/5264.tar
+2026-11-24 19:09:34 | Decom epoch 16/20 | checkpoint Decom/6016.tar
+2026-11-24 19:15:14 | Decom epoch 18/20 | checkpoint Decom/6768.tar
+2026-11-24 19:20:48 | Decom epoch 20/20 | checkpoint Decom/7520.tar
+2026-11-24 19:20:48 | Denoise: loaded Decom weights 7520.tar
+2026-11-24 19:20:48 | --- phase Denoise
+2026-11-24 19:26:50 | Denoise epoch 2/20 | checkpoint Denoise/752.tar
+2026-11-24 19:33:00 | Denoise epoch 4/20 | checkpoint Denoise/1504.tar
+2026-11-24 19:39:03 | Denoise epoch 6/20 | checkpoint Denoise/2256.tar
+2026-11-24 19:45:10 | Denoise epoch 8/20 | checkpoint Denoise/3008.tar
+2026-11-24 19:51:11 | Denoise epoch 10/20 | checkpoint Denoise/3760.tar
+2026-11-24 19:57:19 | Denoise epoch 12/20 | checkpoint Denoise/4512.tar
+2026-11-24 20:03:17 | Denoise epoch 14/20 | checkpoint Denoise/5264.tar
+2026-11-24 20:09:24 | Denoise epoch 16/20 | checkpoint Denoise/6016.tar
+2026-11-24 20:15:22 | Denoise epoch 18/20 | checkpoint Denoise/6768.tar
+2026-11-24 20:21:20 | Denoise epoch 20/20 | checkpoint Denoise/7520.tar
+2026-11-24 20:21:20 | Relight: loaded Decom weights 7520.tar
+2026-11-24 20:21:20 | Relight: loaded Denoise weights 7520.tar
+2026-11-24 20:21:20 | --- phase Relight
+2026-11-24 20:28:00 | Relight epoch 2/20 | checkpoint Relight/752.tar
+2026-11-24 20:34:39 | Relight epoch 4/20 | checkpoint Relight/1504.tar
+2026-11-24 20:41:19 | Relight epoch 6/20 | checkpoint Relight/2256.tar
+2026-11-24 20:47:59 | Relight epoch 8/20 | checkpoint Relight/3008.tar
+2026-11-24 20:54:39 | Relight epoch 10/20 | checkpoint Relight/3760.tar
+2026-11-24 21:01:18 | Relight epoch 12/20 | checkpoint Relight/4512.tar
+2026-11-24 21:07:58 | Relight epoch 14/20 | checkpoint Relight/5264.tar
+2026-11-24 21:14:38 | Relight epoch 16/20 | checkpoint Relight/6016.tar
+2026-11-24 21:21:18 | Relight epoch 18/20 | checkpoint Relight/6768.tar
+2026-11-24 21:27:58 | Relight epoch 20/20 | checkpoint Relight/7520.tar
+2026-11-24 21:31:47 | Relight/752.tar: val PSNR 21.860 SSIM 0.8372
+2026-11-24 21:35:31 | Relight/1504.tar: val PSNR 23.280 SSIM 0.8552
+2026-11-24 21:39:15 | Relight/2256.tar: val PSNR 22.875 SSIM 0.8525
+2026-11-24 21:42:59 | Relight/3008.tar: val PSNR 22.439 SSIM 0.8571
+2026-11-24 21:46:44 | Relight/3760.tar: val PSNR 22.123 SSIM 0.8417
+2026-11-24 21:50:30 | Relight/4512.tar: val PSNR 20.549 SSIM 0.8504
+2026-11-24 21:54:16 | Relight/5264.tar: val PSNR 20.216 SSIM 0.8498
+2026-11-24 21:58:00 | Relight/6016.tar: val PSNR 19.839 SSIM 0.8409
+2026-11-24 22:01:44 | Relight/6768.tar: val PSNR 18.946 SSIM 0.8376
+2026-11-24 22:05:28 | Relight/7520.tar: val PSNR 19.678 SSIM 0.8452
+2026-11-24 22:05:28 | DONE R2RNet / SDSD-indoor | elapsed 3.67 h | best {'checkpoint': 'Relight/1504.tar', 'decom': 'Decom/7520.tar', 'denoise': 'Denoise/7520.tar', 'stage': 'Relight', 'step': 1504, 'val_psnr': 23.280471942610195, 'val_ssim': 0.8552327178604919}
+2026-11-26 19:40:18 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-26 19:40:22 | R2RNet | SDSD-indoor | 1505 train pairs | 376 it/epoch | 20 epochs per phase (official 20) | lr drop after epoch 10 | checkpoint every 2 epoch(s)
+2026-11-26 19:40:22 | --- phase Decom
+2026-11-26 19:46:17 | Decom epoch 2/20 | checkpoint Decom/752.tar
+2026-11-26 19:46:49 | Decom epoch 2: low-light reflectance saturated (R > 0.99) on 100% of val pixels, R std 0.001
+2026-11-26 19:46:49 | Decom try 1 (seed 42) FAILED at epoch 2: saturated, R_low saturated on 100% of val pixels, R std 0.001 (no reflectance, colour lost); moved to _collapsed_Decom_try1
+2026-11-26 19:46:49 | Decom try 2: fresh init with seed 1042
+2026-11-26 19:52:06 | Decom epoch 2/20 | checkpoint Decom/752.tar
+2026-11-26 19:52:10 | Decom epoch 2: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.023
+2026-11-26 20:21:59 | Decom epoch 4/20 | checkpoint Decom/1504.tar
+2026-11-26 20:22:02 | Decom epoch 4: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.017
+2026-11-26 20:50:37 | Decom epoch 6/20 | checkpoint Decom/2256.tar
+2026-11-26 20:50:40 | Decom epoch 6: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.014
+2026-11-26 21:18:20 | Decom epoch 8/20 | checkpoint Decom/3008.tar
+2026-11-26 21:18:23 | Decom epoch 8: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.019
+2026-11-26 21:51:03 | Decom epoch 10/20 | checkpoint Decom/3760.tar
+2026-11-26 21:51:06 | Decom epoch 10: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.011
+2026-11-26 22:22:36 | Decom epoch 12/20 | checkpoint Decom/4512.tar
+2026-11-26 22:22:39 | Decom epoch 12: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.009
+2026-11-26 22:56:36 | Decom epoch 14/20 | checkpoint Decom/5264.tar
+2026-11-26 22:56:39 | Decom epoch 14: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.054
+2026-11-26 22:58:33 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-26 22:58:35 | R2RNet | SDSD-indoor | 1505 train pairs | 376 it/epoch | 20 epochs per phase (official 20) | lr drop after epoch 10 | checkpoint every 2 epoch(s)
+2026-11-26 22:58:35 | --- phase Decom
+2026-11-26 23:04:08 | Decom epoch 16/20 | checkpoint Decom/6016.tar
+2026-11-26 23:04:11 | Decom epoch 16: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.082
+2026-11-26 23:09:38 | Decom epoch 18/20 | checkpoint Decom/6768.tar
+2026-11-26 23:09:41 | Decom epoch 18: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.069
+2026-11-26 23:15:09 | Decom epoch 20/20 | checkpoint Decom/7520.tar
+2026-11-26 23:15:12 | Decom epoch 20: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.008
+2026-11-26 23:15:15 | Decom end: sat 0%, R std 0.008 (flat if < 0.05)
+2026-11-26 23:15:15 | Decom try 2 (seed 1042) FAILED at epoch 20: flat, R_low saturated on 0% of val pixels, R std 0.008 (no reflectance, colour lost); moved to _collapsed_Decom_try2
+2026-11-26 23:15:15 | Decom try 3: fresh init with seed 2042
+2026-11-26 23:20:29 | Decom epoch 2/20 | checkpoint Decom/752.tar
+2026-11-26 23:20:32 | Decom epoch 2: low-light reflectance saturated (R > 0.99) on 99% of val pixels, R std 0.004
+2026-11-26 23:20:32 | Decom try 3 (seed 2042) FAILED at epoch 2: saturated, R_low saturated on 99% of val pixels, R std 0.004 (no reflectance, colour lost); moved to _collapsed_Decom_try3
+2026-11-26 23:20:33 | Decom try 4: fresh init with seed 3042 (last allowed: kept even if flagged)
+2026-11-26 23:25:47 | Decom epoch 2/20 | checkpoint Decom/752.tar
+2026-11-26 23:25:50 | Decom epoch 2: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.017
+2026-11-26 23:31:04 | Decom epoch 4/20 | checkpoint Decom/1504.tar
+2026-11-26 23:31:07 | Decom epoch 4: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.014
+2026-11-26 23:36:21 | Decom epoch 6/20 | checkpoint Decom/2256.tar
+2026-11-26 23:36:24 | Decom epoch 6: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.014
+2026-11-26 23:41:38 | Decom epoch 8/20 | checkpoint Decom/3008.tar
+2026-11-26 23:41:41 | Decom epoch 8: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.026
+2026-11-26 23:46:55 | Decom epoch 10/20 | checkpoint Decom/3760.tar
+2026-11-26 23:46:58 | Decom epoch 10: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.015
+2026-11-26 23:52:14 | Decom epoch 12/20 | checkpoint Decom/4512.tar
+2026-11-26 23:52:17 | Decom epoch 12: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.014
+2026-11-26 23:57:31 | Decom epoch 14/20 | checkpoint Decom/5264.tar
+2026-11-26 23:57:34 | Decom epoch 14: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.017
+2026-11-27 00:02:48 | Decom epoch 16/20 | checkpoint Decom/6016.tar
+2026-11-27 00:02:51 | Decom epoch 16: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.087
+2026-11-27 00:08:05 | Decom epoch 18/20 | checkpoint Decom/6768.tar
+2026-11-27 00:08:08 | Decom epoch 18: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.127
+2026-11-27 00:13:22 | Decom epoch 20/20 | checkpoint Decom/7520.tar
+2026-11-27 00:13:25 | Decom epoch 20: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.086
+2026-11-27 00:13:28 | Decom end: sat 0%, R std 0.086 (flat if < 0.05)
+2026-11-27 00:13:28 | Denoise: loaded Decom weights 7520.tar
+2026-11-27 00:13:28 | --- phase Denoise
+2026-11-27 00:19:13 | Denoise epoch 2/20 | checkpoint Denoise/752.tar
+2026-11-27 00:24:57 | Denoise epoch 4/20 | checkpoint Denoise/1504.tar
+2026-11-27 00:30:41 | Denoise epoch 6/20 | checkpoint Denoise/2256.tar
+2026-11-27 00:36:25 | Denoise epoch 8/20 | checkpoint Denoise/3008.tar
+2026-11-27 00:42:09 | Denoise epoch 10/20 | checkpoint Denoise/3760.tar
+2026-11-27 00:47:53 | Denoise epoch 12/20 | checkpoint Denoise/4512.tar
+2026-11-27 00:53:38 | Denoise epoch 14/20 | checkpoint Denoise/5264.tar
+2026-11-27 00:59:22 | Denoise epoch 16/20 | checkpoint Denoise/6016.tar
+2026-11-27 01:05:06 | Denoise epoch 18/20 | checkpoint Denoise/6768.tar
+2026-11-27 01:10:49 | Denoise epoch 20/20 | checkpoint Denoise/7520.tar
+2026-11-27 01:10:49 | Relight: loaded Decom weights 7520.tar
+2026-11-27 01:10:49 | Relight: loaded Denoise weights 7520.tar
+2026-11-27 01:10:49 | --- phase Relight
+2026-11-27 01:11:00 | Relight init (draw 0, R2RNet() init): output 0 on 100% of val pixels (dead if > 50%)
+2026-11-27 01:11:11 | Relight init (draw 1, seed 1042): output 0 on 100% of val pixels (dead if > 50%)
+2026-11-27 01:11:21 | Relight init (draw 2, seed 2042): output 0 on 100% of val pixels (dead if > 50%)
+2026-11-27 01:11:32 | Relight init (draw 3, seed 3042): output 0 on 100% of val pixels (dead if > 50%)
+2026-11-27 01:11:43 | Relight init (draw 4, seed 4042): output 0 on 84% of val pixels (dead if > 50%)
+2026-11-27 01:11:53 | Relight init (draw 5, seed 5042): output 0 on 100% of val pixels (dead if > 50%)
+2026-11-27 01:12:04 | Relight init (draw 6, seed 6042): output 0 on 100% of val pixels (dead if > 50%)
+2026-11-27 01:12:14 | Relight init (draw 7, seed 7042): output 0 on 0% of val pixels (dead if > 50%)
+2026-11-27 01:18:55 | Relight epoch 2/20 | checkpoint Relight/752.tar
+2026-11-27 01:19:05 | Relight epoch 2: output 0 on 0% of val pixels
+2026-11-27 01:25:45 | Relight epoch 4/20 | checkpoint Relight/1504.tar
+2026-11-27 01:25:56 | Relight epoch 4: output 0 on 0% of val pixels
+2026-11-27 01:32:36 | Relight epoch 6/20 | checkpoint Relight/2256.tar
+2026-11-27 01:32:47 | Relight epoch 6: output 0 on 8% of val pixels
+2026-11-27 01:39:28 | Relight epoch 8/20 | checkpoint Relight/3008.tar
+2026-11-27 01:39:38 | Relight epoch 8: output 0 on 11% of val pixels
+2026-11-27 01:46:19 | Relight epoch 10/20 | checkpoint Relight/3760.tar
+2026-11-27 01:46:29 | Relight epoch 10: output 0 on 15% of val pixels
+2026-11-27 01:53:11 | Relight epoch 12/20 | checkpoint Relight/4512.tar
+2026-11-27 01:53:21 | Relight epoch 12: output 0 on 0% of val pixels
+2026-11-27 02:00:02 | Relight epoch 14/20 | checkpoint Relight/5264.tar
+2026-11-27 02:00:13 | Relight epoch 14: output 0 on 0% of val pixels
+2026-11-27 02:06:54 | Relight epoch 16/20 | checkpoint Relight/6016.tar
+2026-11-27 02:07:05 | Relight epoch 16: output 0 on 0% of val pixels
+2026-11-27 02:13:46 | Relight epoch 18/20 | checkpoint Relight/6768.tar
+2026-11-27 02:13:56 | Relight epoch 18: output 0 on 0% of val pixels
+2026-11-27 02:20:37 | Relight epoch 20/20 | checkpoint Relight/7520.tar
+2026-11-27 02:20:47 | Relight epoch 20: output 0 on 0% of val pixels
+2026-11-27 02:24:32 | Relight/752.tar: val PSNR 21.446 SSIM 0.8359
+2026-11-27 02:28:16 | Relight/1504.tar: val PSNR 22.333 SSIM 0.8441
+2026-11-27 02:32:00 | Relight/2256.tar: val PSNR 21.210 SSIM 0.7526
+2026-11-27 02:35:44 | Relight/3008.tar: val PSNR 19.897 SSIM 0.7221
+2026-11-27 02:39:28 | Relight/3760.tar: val PSNR 19.512 SSIM 0.7018
+2026-11-27 02:43:12 | Relight/4512.tar: val PSNR 21.606 SSIM 0.8499
+2026-11-27 02:46:56 | Relight/5264.tar: val PSNR 21.330 SSIM 0.8469
+2026-11-27 02:50:40 | Relight/6016.tar: val PSNR 21.377 SSIM 0.8508
+2026-11-27 02:54:25 | Relight/6768.tar: val PSNR 21.194 SSIM 0.8495
+2026-11-27 02:58:09 | Relight/7520.tar: val PSNR 21.058 SSIM 0.8476
+2026-11-27 02:58:09 | DONE R2RNet / SDSD-indoor | elapsed 7.26 h | best {'checkpoint': 'Relight/1504.tar', 'decom': 'Decom/7520.tar', 'denoise': 'Denoise/7520.tar', 'stage': 'Relight', 'step': 1504, 'val_psnr': 22.33272056493519, 'val_ssim': 0.8441459449791209}

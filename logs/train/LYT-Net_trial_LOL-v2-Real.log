@@ -1,0 +1,8 @@
+2026-11-22 19:58:38 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 19:58:39 | LYT-Net | LOL-v2-Real | 639 train pairs | 639 it/epoch | 2 epochs (official 1500) = 1278 iterations | checkpoints after epochs [1, 2]
+2026-11-22 19:59:46 | step 500/1278 | loss 0.60080 | lr 2.000e-04 | 0.135 s/it | ETA 0.03 h
+2026-11-22 20:00:06 | checkpoint ckpt_0000639.pth | val PSNR 15.424 SSIM 0.6523 | best ckpt_0000639.pth (15.424)
+2026-11-22 20:00:39 | step 1000/1278 | loss 0.50936 | lr 1.000e-04 | 0.121 s/it | ETA 0.01 h
+2026-11-22 20:01:04 | step 1278/1278 | loss 0.47574 | lr 1.000e-04 | 0.114 s/it | ETA 0.00 h
+2026-11-22 20:01:10 | checkpoint ckpt_0001278.pth | val PSNR 17.449 SSIM 0.6787 | best ckpt_0001278.pth (17.449)
+2026-11-22 20:01:10 | DONE LYT-Net_trial / LOL-v2-Real | elapsed 0.04 h | best {'checkpoint': 'ckpt_0001278.pth', 'stage': '', 'step': 1278, 'val_psnr': 17.44888194149524, 'val_ssim': 0.678688918366305}

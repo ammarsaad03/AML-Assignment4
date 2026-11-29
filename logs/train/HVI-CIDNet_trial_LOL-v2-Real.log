@@ -1,0 +1,13 @@
+2026-11-22 22:14:43 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 22:14:45 | HVI-CIDNet | LOL-v2-Real | seed 42 | 639 train pairs | 80 it/epoch | 6 epochs (official 1000, warm-up 3) = 480 iterations | checkpoints after epochs [1, 2, 3, 4, 5, 6]
+2026-11-22 22:16:20 | checkpoint ckpt_0000080.pth | val PSNR 7.756 SSIM 0.1481 | best ckpt_0000080.pth (7.756)
+2026-11-22 22:17:25 | checkpoint ckpt_0000160.pth | val PSNR 7.129 SSIM 0.0849 | best ckpt_0000080.pth (7.756)
+2026-11-22 22:17:54 | step 200/480 | loss 4.18229 | lr 6.667e-05 | 0.943 s/it | ETA 0.07 h
+2026-11-22 22:18:32 | checkpoint ckpt_0000240.pth | val PSNR 6.761 SSIM 0.0504 | best ckpt_0000080.pth (7.756)
+2026-11-22 22:19:38 | collapse check after warm-up (epoch 4, seed 42): val PSNR 7.591 SSIM 0.1455
+2026-11-22 22:19:47 | checkpoint ckpt_0000320.pth | val PSNR 7.591 SSIM 0.1455 | best ckpt_0000080.pth (7.756)
+2026-11-22 22:20:44 | step 400/480 | loss 3.54690 | lr 1.000e-04 | 0.897 s/it | ETA 0.02 h
+2026-11-22 22:20:53 | checkpoint ckpt_0000400.pth | val PSNR 9.584 SSIM 0.3703 | best ckpt_0000400.pth (9.584)
+2026-11-22 22:21:50 | step 480/480 | loss 2.80818 | lr 7.503e-05 | 0.885 s/it | ETA 0.00 h
+2026-11-22 22:21:59 | checkpoint ckpt_0000480.pth | val PSNR 12.918 SSIM 0.4483 | best ckpt_0000480.pth (12.918)
+2026-11-22 22:22:00 | DONE HVI-CIDNet_trial / LOL-v2-Real | elapsed 0.12 h | best {'checkpoint': 'ckpt_0000480.pth', 'stage': '', 'step': 480, 'val_psnr': 12.918223226514733, 'val_ssim': 0.4482862218157158}

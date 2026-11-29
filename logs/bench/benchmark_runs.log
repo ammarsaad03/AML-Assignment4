@@ -1,0 +1,1744 @@
+Disable distributed.
+iter (20261122_214926),psnr
+2026-11-22 21:49:26,020 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+cc63400
+	PyTorch: 2.7.1+cu118
+	TorchVision: 0.22.1+cu118
+2026-11-22 21:49:26,020 INFO: 
+  name: RetinexFormer_LOL-v2-Real_bench
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 42
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_train/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_train/low
+      geometric_augs: True
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 8
+      mini_batch_sizes: [8]
+      iters: [300000]
+      gt_size: 256
+      gt_sizes: [256]
+      dataset_enlarge_ratio: 13
+      prefetch_mode: None
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_val/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_val/low
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: D:\AML_assignment4\models\Retinexformer
+    experiments_root: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    models: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\models
+    training_states: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\training_states
+    log: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    visualization: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\visualization
+  ]
+  train:[
+    total_iter: 400
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [123, 277]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 1000000000
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 10
+    save_checkpoint_freq: 1000000000
+    use_tb_logger: False
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-11-22 21:49:26,072 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-11-22 21:49:26,073 INFO: Training statistics:
+	Number of train images: 639
+	Dataset enlarge ratio: 13
+	Batch size per gpu: 8
+	World size (gpu number): 1
+	Require iter number per epoch: 1039
+	Total epochs: 1; iters: 400.
+2026-11-22 21:49:26,077 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-11-22 21:49:26,077 INFO: Number of val images/folders in ValSet: 50
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:69: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+Not using Automatic Mixed Precision
+2026-11-22 21:49:26,219 INFO: Model [ImageCleanModel] is created.
+2026-11-22 21:49:44,330 INFO: Start training from epoch: 0, iter: 0
+2026-11-22 21:50:03,509 INFO: 
+ Updating Patch_Size to 256 and Batch_Size to 8 
+
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:174: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+2026-11-22 21:50:36,487 INFO: [Retin..][epoch:  0, iter:      10, lr:(2.013e-04,)] [eta: 0:41:24, time (data): 1.382 (0.000)] l_pix: 1.9812e-01 
+2026-11-22 21:50:50,416 INFO: [Retin..][epoch:  0, iter:      20, lr:(2.058e-04,)] [eta: 0:25:19, time (data): 1.399 (0.000)] l_pix: 1.7136e-01 
+2026-11-22 21:51:04,472 INFO: [Retin..][epoch:  0, iter:      30, lr:(2.131e-04,)] [eta: 0:19:29, time (data): 1.418 (0.000)] l_pix: 1.1979e-01 
+2026-11-22 21:51:18,479 INFO: [Retin..][epoch:  0, iter:      40, lr:(2.228e-04,)] [eta: 0:16:22, time (data): 1.403 (0.001)] l_pix: 1.5309e-01 
+2026-11-22 21:51:35,687 INFO: [Retin..][epoch:  0, iter:      50, lr:(2.343e-04,)] [eta: 0:14:45, time (data): 1.547 (0.000)] l_pix: 1.2281e-01 
+2026-11-22 21:51:51,958 INFO: [Retin..][epoch:  0, iter:      60, lr:(2.468e-04,)] [eta: 0:13:29, time (data): 1.811 (0.000)] l_pix: 1.3471e-01 
+2026-11-22 21:52:10,381 INFO: [Retin..][epoch:  0, iter:      70, lr:(2.595e-04,)] [eta: 0:12:40, time (data): 1.738 (0.000)] l_pix: 1.2209e-01 
+2026-11-22 21:52:26,199 INFO: [Retin..][epoch:  0, iter:      80, lr:(2.716e-04,)] [eta: 0:11:48, time (data): 1.561 (0.000)] l_pix: 1.3591e-01 
+2026-11-22 21:52:44,491 INFO: [Retin..][epoch:  0, iter:      90, lr:(2.823e-04,)] [eta: 0:11:13, time (data): 2.047 (0.001)] l_pix: 1.1304e-01 
+2026-11-22 21:53:01,363 INFO: [Retin..][epoch:  0, iter:     100, lr:(2.909e-04,)] [eta: 0:10:36, time (data): 1.709 (0.000)] l_pix: 1.0984e-01 
+2026-11-22 21:53:17,855 INFO: [Retin..][epoch:  0, iter:     110, lr:(2.968e-04,)] [eta: 0:10:03, time (data): 1.838 (0.001)] l_pix: 1.1577e-01 
+2026-11-22 21:53:34,978 INFO: [Retin..][epoch:  0, iter:     120, lr:(2.997e-04,)] [eta: 0:09:33, time (data): 1.581 (0.000)] l_pix: 1.4974e-01 
+2026-11-22 21:53:55,988 INFO: [Retin..][epoch:  0, iter:     130, lr:(1.998e-04,)] [eta: 0:09:13, time (data): 2.888 (0.000)] l_pix: 9.0709e-02 
+2026-11-22 21:54:26,088 INFO: [Retin..][epoch:  0, iter:     140, lr:(1.984e-04,)] [eta: 0:09:10, time (data): 3.826 (0.000)] l_pix: 1.2444e-01 
+2026-11-22 21:54:53,627 INFO: [Retin..][epoch:  0, iter:     150, lr:(1.957e-04,)] [eta: 0:08:59, time (data): 2.414 (0.000)] l_pix: 9.0083e-02 
+2026-11-22 21:55:17,645 INFO: [Retin..][epoch:  0, iter:     160, lr:(1.918e-04,)] [eta: 0:08:41, time (data): 2.390 (0.000)] l_pix: 8.5936e-02 
+2026-11-22 21:55:46,326 INFO: [Retin..][epoch:  0, iter:     170, lr:(1.868e-04,)] [eta: 0:08:29, time (data): 2.906 (0.001)] l_pix: 1.0850e-01 
+2026-11-22 21:56:13,327 INFO: [Retin..][epoch:  0, iter:     180, lr:(1.806e-04,)] [eta: 0:08:12, time (data): 2.599 (0.001)] l_pix: 7.8167e-02 
+2026-11-22 21:56:40,922 INFO: [Retin..][epoch:  0, iter:     190, lr:(1.734e-04,)] [eta: 0:07:55, time (data): 2.751 (0.000)] l_pix: 7.8709e-02 
+2026-11-22 21:57:07,024 INFO: [Retin..][epoch:  0, iter:     200, lr:(1.653e-04,)] [eta: 0:07:36, time (data): 2.938 (0.001)] l_pix: 1.1894e-01 
+2026-11-22 21:57:33,521 INFO: [Retin..][epoch:  0, iter:     210, lr:(1.563e-04,)] [eta: 0:07:16, time (data): 2.498 (0.001)] l_pix: 9.9218e-02 
+2026-11-22 21:57:59,635 INFO: [Retin..][epoch:  0, iter:     220, lr:(1.466e-04,)] [eta: 0:06:55, time (data): 2.521 (0.000)] l_pix: 8.3557e-02 
+2026-11-22 21:58:27,140 INFO: [Retin..][epoch:  0, iter:     230, lr:(1.364e-04,)] [eta: 0:06:35, time (data): 2.916 (0.000)] l_pix: 7.9601e-02 
+2026-11-22 21:58:54,382 INFO: [Retin..][epoch:  0, iter:     240, lr:(1.256e-04,)] [eta: 0:06:14, time (data): 2.585 (0.000)] l_pix: 1.0051e-01 
+2026-11-22 21:59:20,507 INFO: [Retin..][epoch:  0, iter:     250, lr:(1.146e-04,)] [eta: 0:05:52, time (data): 2.520 (0.001)] l_pix: 1.0867e-01 
+2026-11-22 21:59:46,076 INFO: [Retin..][epoch:  0, iter:     260, lr:(1.033e-04,)] [eta: 0:05:30, time (data): 2.980 (0.000)] l_pix: 1.0548e-01 
+2026-11-22 22:00:12,413 INFO: [Retin..][epoch:  0, iter:     270, lr:(9.205e-05,)] [eta: 0:05:07, time (data): 2.445 (0.001)] l_pix: 1.0889e-01 
+2026-11-22 22:00:39,617 INFO: [Retin..][epoch:  0, iter:     280, lr:(8.088e-05,)] [eta: 0:04:45, time (data): 2.595 (0.000)] l_pix: 1.3023e-01 
+2026-11-22 22:01:06,165 INFO: [Retin..][epoch:  0, iter:     290, lr:(6.997e-05,)] [eta: 0:04:22, time (data): 2.434 (0.000)] l_pix: 1.1020e-01 
+2026-11-22 22:01:32,321 INFO: [Retin..][epoch:  0, iter:     300, lr:(5.945e-05,)] [eta: 0:03:58, time (data): 2.427 (0.001)] l_pix: 1.1477e-01 
+2026-11-22 22:01:56,754 INFO: [Retin..][epoch:  0, iter:     310, lr:(4.945e-05,)] [eta: 0:03:34, time (data): 2.503 (0.000)] l_pix: 1.2298e-01 
+2026-11-22 22:02:22,828 INFO: [Retin..][epoch:  0, iter:     320, lr:(4.011e-05,)] [eta: 0:03:11, time (data): 2.836 (0.000)] l_pix: 8.7448e-02 
+2026-11-22 22:02:47,806 INFO: [Retin..][epoch:  0, iter:     330, lr:(3.155e-05,)] [eta: 0:02:47, time (data): 2.486 (0.001)] l_pix: 9.6086e-02 
+2026-11-22 22:03:13,953 INFO: [Retin..][epoch:  0, iter:     340, lr:(2.388e-05,)] [eta: 0:02:23, time (data): 2.754 (0.000)] l_pix: 7.6910e-02 
+2026-11-22 22:03:39,976 INFO: [Retin..][epoch:  0, iter:     350, lr:(1.719e-05,)] [eta: 0:01:59, time (data): 2.432 (0.001)] l_pix: 9.7787e-02 
+2026-11-22 22:04:04,858 INFO: [Retin..][epoch:  0, iter:     360, lr:(1.156e-05,)] [eta: 0:01:34, time (data): 2.433 (0.001)] l_pix: 1.2520e-01 
+2026-11-22 22:04:29,791 INFO: [Retin..][epoch:  0, iter:     370, lr:(7.087e-06,)] [eta: 0:01:10, time (data): 2.609 (0.001)] l_pix: 1.1192e-01 
+2026-11-22 22:04:54,098 INFO: [Retin..][epoch:  0, iter:     380, lr:(3.809e-06,)] [eta: 0:00:46, time (data): 2.436 (0.000)] l_pix: 8.4014e-02 
+2026-11-22 22:05:22,746 INFO: [Retin..][epoch:  0, iter:     390, lr:(1.773e-06,)] [eta: 0:00:22, time (data): 3.485 (0.001)] l_pix: 1.1955e-01 
+2026-11-22 22:05:54,698 INFO: [Retin..][epoch:  0, iter:     400, lr:(1.006e-06,)] [eta: -1 day, 23:59:58, time (data): 3.128 (0.000)] l_pix: 1.2131e-01 
+2026-11-22 22:05:54,699 INFO: End of training. Time consumed: 0:16:10
+2026-11-22 22:05:54,699 INFO: Save the latest model.
+2026-11-22 22:06:05,175 INFO: Validation ValSet,		 # psnr: 19.2604
+BENCH {"model": "Retinexformer", "dataset": "LOL-v2-Real", "peak_gpu_gb": 0.62, "unit": "iteration", "s_per_iter": 2.6485, "val_s": 10.358119000000443, "official_iters": 150000, "train_pairs": 639}
+Disable distributed.
+iter (20261122_220629),psnr
+2026-11-22 22:06:29,182 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+cc63400
+	PyTorch: 2.7.1+cu118
+	TorchVision: 0.22.1+cu118
+2026-11-22 22:06:29,182 INFO: 
+  name: RetinexFormer_SDSD-indoor_bench
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 42
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      random_reverse: False
+      border_mode: False
+      dataroot_gt: D:/AML_assignment4/data/SDSD-indoor/split_train/high
+      dataroot_lq: D:/AML_assignment4/data/SDSD-indoor/split_train/low
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 4
+      mini_batch_sizes: [8]
+      iters: [300000]
+      gt_size: 128
+      gt_sizes: [128]
+      dataset_enlarge_ratio: 3
+      prefetch_mode: None
+      geometric_augs: True
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/SDSD-indoor/split_val/high
+      dataroot_lq: D:/AML_assignment4/data/SDSD-indoor/split_val/low
+      io_backend:[
+        type: disk
+      ]
+      filename_tmpl: {}
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: D:\AML_assignment4\models\Retinexformer
+    experiments_root: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench
+    models: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench\models
+    training_states: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench\training_states
+    log: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench
+    visualization: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench\visualization
+  ]
+  train:[
+    total_iter: 400
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [120, 280]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 1000000000
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 10
+    save_checkpoint_freq: 1000000000
+    use_tb_logger: False
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-11-22 22:06:29,311 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-11-22 22:06:29,311 INFO: Training statistics:
+	Number of train images: 1505
+	Dataset enlarge ratio: 3
+	Batch size per gpu: 4
+	World size (gpu number): 1
+	Require iter number per epoch: 1129
+	Total epochs: 1; iters: 400.
+2026-11-22 22:06:29,322 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-11-22 22:06:29,322 INFO: Number of val images/folders in ValSet: 150
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:69: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+Not using Automatic Mixed Precision
+2026-11-22 22:06:29,461 INFO: Model [ImageCleanModel] is created.
+2026-11-22 22:06:47,318 INFO: Start training from epoch: 0, iter: 0
+2026-11-22 22:07:06,262 INFO: 
+ Updating Patch_Size to 128 and Batch_Size to 8 
+
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:174: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+2026-11-22 22:07:09,389 INFO: [Retin..][epoch:  0, iter:      10, lr:(2.014e-04,)] [eta: 0:23:31, time (data): 0.084 (0.001)] l_pix: 1.4889e-01 
+2026-11-22 22:07:10,227 INFO: [Retin..][epoch:  0, iter:      20, lr:(2.061e-04,)] [eta: 0:12:15, time (data): 0.083 (0.000)] l_pix: 8.8962e-02 
+2026-11-22 22:07:11,057 INFO: [Retin..][epoch:  0, iter:      30, lr:(2.137e-04,)] [eta: 0:08:15, time (data): 0.083 (0.000)] l_pix: 6.2318e-02 
+2026-11-22 22:07:11,885 INFO: [Retin..][epoch:  0, iter:      40, lr:(2.239e-04,)] [eta: 0:06:11, time (data): 0.083 (0.000)] l_pix: 5.9075e-02 
+2026-11-22 22:07:12,715 INFO: [Retin..][epoch:  0, iter:      50, lr:(2.358e-04,)] [eta: 0:04:55, time (data): 0.083 (0.001)] l_pix: 2.0414e-01 
+2026-11-22 22:07:13,543 INFO: [Retin..][epoch:  0, iter:      60, lr:(2.487e-04,)] [eta: 0:04:04, time (data): 0.083 (0.000)] l_pix: 5.6305e-02 
+2026-11-22 22:07:14,375 INFO: [Retin..][epoch:  0, iter:      70, lr:(2.617e-04,)] [eta: 0:03:28, time (data): 0.084 (0.001)] l_pix: 1.0262e-01 
+2026-11-22 22:07:15,210 INFO: [Retin..][epoch:  0, iter:      80, lr:(2.739e-04,)] [eta: 0:03:00, time (data): 0.082 (0.000)] l_pix: 1.0494e-01 
+2026-11-22 22:07:16,041 INFO: [Retin..][epoch:  0, iter:      90, lr:(2.844e-04,)] [eta: 0:02:38, time (data): 0.084 (0.001)] l_pix: 9.6054e-02 
+2026-11-22 22:07:16,875 INFO: [Retin..][epoch:  0, iter:     100, lr:(2.926e-04,)] [eta: 0:02:20, time (data): 0.085 (0.001)] l_pix: 5.5953e-02 
+2026-11-22 22:07:17,707 INFO: [Retin..][epoch:  0, iter:     110, lr:(2.979e-04,)] [eta: 0:02:05, time (data): 0.083 (0.001)] l_pix: 7.0598e-02 
+2026-11-22 22:07:18,542 INFO: [Retin..][epoch:  0, iter:     120, lr:(3.000e-04,)] [eta: 0:01:53, time (data): 0.083 (0.000)] l_pix: 1.0373e-01 
+2026-11-22 22:07:19,375 INFO: [Retin..][epoch:  0, iter:     130, lr:(1.995e-04,)] [eta: 0:01:42, time (data): 0.083 (0.001)] l_pix: 6.9908e-02 
+2026-11-22 22:07:20,208 INFO: [Retin..][epoch:  0, iter:     140, lr:(1.977e-04,)] [eta: 0:01:33, time (data): 0.084 (0.000)] l_pix: 1.0859e-01 
+2026-11-22 22:07:21,038 INFO: [Retin..][epoch:  0, iter:     150, lr:(1.948e-04,)] [eta: 0:01:25, time (data): 0.083 (0.001)] l_pix: 8.4674e-02 
+2026-11-22 22:07:21,874 INFO: [Retin..][epoch:  0, iter:     160, lr:(1.906e-04,)] [eta: 0:01:17, time (data): 0.084 (0.001)] l_pix: 7.4808e-02 
+2026-11-22 22:07:22,710 INFO: [Retin..][epoch:  0, iter:     170, lr:(1.853e-04,)] [eta: 0:01:11, time (data): 0.084 (0.001)] l_pix: 4.3213e-02 
+2026-11-22 22:07:23,545 INFO: [Retin..][epoch:  0, iter:     180, lr:(1.790e-04,)] [eta: 0:01:05, time (data): 0.082 (0.000)] l_pix: 8.5965e-02 
+2026-11-22 22:07:24,379 INFO: [Retin..][epoch:  0, iter:     190, lr:(1.716e-04,)] [eta: 0:01:00, time (data): 0.084 (0.001)] l_pix: 8.3924e-02 
+2026-11-22 22:07:25,218 INFO: [Retin..][epoch:  0, iter:     200, lr:(1.634e-04,)] [eta: 0:00:55, time (data): 0.083 (0.000)] l_pix: 4.8060e-02 
+2026-11-22 22:07:26,066 INFO: [Retin..][epoch:  0, iter:     210, lr:(1.544e-04,)] [eta: 0:00:50, time (data): 0.084 (0.001)] l_pix: 9.3475e-02 
+2026-11-22 22:07:26,907 INFO: [Retin..][epoch:  0, iter:     220, lr:(1.447e-04,)] [eta: 0:00:46, time (data): 0.084 (0.001)] l_pix: 1.0514e-01 
+2026-11-22 22:07:27,741 INFO: [Retin..][epoch:  0, iter:     230, lr:(1.344e-04,)] [eta: 0:00:42, time (data): 0.083 (0.001)] l_pix: 8.9937e-02 
+2026-11-22 22:07:28,579 INFO: [Retin..][epoch:  0, iter:     240, lr:(1.237e-04,)] [eta: 0:00:39, time (data): 0.085 (0.001)] l_pix: 3.6132e-02 
+2026-11-22 22:07:29,418 INFO: [Retin..][epoch:  0, iter:     250, lr:(1.127e-04,)] [eta: 0:00:35, time (data): 0.086 (0.001)] l_pix: 3.3446e-02 
+2026-11-22 22:07:30,254 INFO: [Retin..][epoch:  0, iter:     260, lr:(1.016e-04,)] [eta: 0:00:32, time (data): 0.084 (0.001)] l_pix: 6.5928e-02 
+2026-11-22 22:07:31,088 INFO: [Retin..][epoch:  0, iter:     270, lr:(9.047e-05,)] [eta: 0:00:29, time (data): 0.083 (0.000)] l_pix: 9.4131e-02 
+2026-11-22 22:07:31,922 INFO: [Retin..][epoch:  0, iter:     280, lr:(7.945e-05,)] [eta: 0:00:26, time (data): 0.083 (0.000)] l_pix: 1.3327e-01 
+2026-11-22 22:07:32,755 INFO: [Retin..][epoch:  0, iter:     290, lr:(6.869e-05,)] [eta: 0:00:23, time (data): 0.083 (0.001)] l_pix: 1.4191e-01 
+2026-11-22 22:07:33,591 INFO: [Retin..][epoch:  0, iter:     300, lr:(5.834e-05,)] [eta: 0:00:21, time (data): 0.084 (0.000)] l_pix: 8.3861e-02 
+2026-11-22 22:07:34,429 INFO: [Retin..][epoch:  0, iter:     310, lr:(4.851e-05,)] [eta: 0:00:18, time (data): 0.084 (0.001)] l_pix: 7.4066e-02 
+2026-11-22 22:07:35,268 INFO: [Retin..][epoch:  0, iter:     320, lr:(3.934e-05,)] [eta: 0:00:16, time (data): 0.084 (0.001)] l_pix: 7.9630e-02 
+2026-11-22 22:07:36,115 INFO: [Retin..][epoch:  0, iter:     330, lr:(3.094e-05,)] [eta: 0:00:13, time (data): 0.085 (0.001)] l_pix: 9.8326e-02 
+2026-11-22 22:07:36,951 INFO: [Retin..][epoch:  0, iter:     340, lr:(2.341e-05,)] [eta: 0:00:11, time (data): 0.084 (0.000)] l_pix: 5.7396e-02 
+2026-11-22 22:07:37,783 INFO: [Retin..][epoch:  0, iter:     350, lr:(1.685e-05,)] [eta: 0:00:09, time (data): 0.083 (0.000)] l_pix: 2.8730e-02 
+2026-11-22 22:07:38,622 INFO: [Retin..][epoch:  0, iter:     360, lr:(1.134e-05,)] [eta: 0:00:07, time (data): 0.083 (0.000)] l_pix: 4.3612e-02 
+2026-11-22 22:07:39,459 INFO: [Retin..][epoch:  0, iter:     370, lr:(6.958e-06,)] [eta: 0:00:05, time (data): 0.084 (0.001)] l_pix: 3.6814e-02 
+2026-11-22 22:07:40,290 INFO: [Retin..][epoch:  0, iter:     380, lr:(3.749e-06,)] [eta: 0:00:03, time (data): 0.083 (0.000)] l_pix: 7.5104e-02 
+2026-11-22 22:07:41,122 INFO: [Retin..][epoch:  0, iter:     390, lr:(1.757e-06,)] [eta: 0:00:01, time (data): 0.083 (0.000)] l_pix: 9.0215e-02 
+2026-11-22 22:07:41,957 INFO: [Retin..][epoch:  0, iter:     400, lr:(1.006e-06,)] [eta: 0:00:00, time (data): 0.084 (0.000)] l_pix: 1.0821e-01 
+2026-11-22 22:07:41,957 INFO: End of training. Time consumed: 0:00:54
+2026-11-22 22:07:41,957 INFO: Save the latest model.
+Disable distributed.
+iter (20261122_222544),psnr
+2026-11-22 22:25:44,267 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+cc63400
+	PyTorch: 2.7.1+cu118
+	TorchVision: 0.22.1+cu118
+2026-11-22 22:25:44,267 INFO: 
+  name: RetinexFormer_LOL-v2-Real_bench
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 42
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_train/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_train/low
+      geometric_augs: True
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 4
+      mini_batch_sizes: [4]
+      iters: [300000]
+      gt_size: 256
+      gt_sizes: [256]
+      dataset_enlarge_ratio: 7
+      prefetch_mode: None
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_val/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_val/low
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: D:\AML_assignment4\models\Retinexformer
+    experiments_root: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    models: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\models
+    training_states: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\training_states
+    log: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    visualization: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\visualization
+  ]
+  train:[
+    total_iter: 400
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [123, 277]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 1000000000
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 10
+    save_checkpoint_freq: 1000000000
+    use_tb_logger: False
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-11-22 22:25:44,317 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-11-22 22:25:44,317 INFO: Training statistics:
+	Number of train images: 639
+	Dataset enlarge ratio: 7
+	Batch size per gpu: 4
+	World size (gpu number): 1
+	Require iter number per epoch: 1119
+	Total epochs: 1; iters: 400.
+2026-11-22 22:25:44,321 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-11-22 22:25:44,321 INFO: Number of val images/folders in ValSet: 50
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:69: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+Not using Automatic Mixed Precision
+2026-11-22 22:25:44,457 INFO: Model [ImageCleanModel] is created.
+2026-11-22 22:26:02,868 INFO: Start training from epoch: 0, iter: 0
+2026-11-22 22:26:22,173 INFO: 
+ Updating Patch_Size to 256 and Batch_Size to 4 
+
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:174: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+2026-11-22 22:26:30,611 INFO: [Retin..][epoch:  0, iter:      10, lr:(2.013e-04,)] [eta: 0:27:12, time (data): 0.313 (0.000)] l_pix: 1.9684e-01 
+2026-11-22 22:26:33,729 INFO: [Retin..][epoch:  0, iter:      20, lr:(2.058e-04,)] [eta: 0:14:49, time (data): 0.312 (0.001)] l_pix: 1.4617e-01 
+2026-11-22 22:26:36,850 INFO: [Retin..][epoch:  0, iter:      30, lr:(2.131e-04,)] [eta: 0:10:23, time (data): 0.311 (0.000)] l_pix: 1.4461e-01 
+2026-11-22 22:26:39,962 INFO: [Retin..][epoch:  0, iter:      40, lr:(2.228e-04,)] [eta: 0:08:05, time (data): 0.311 (0.000)] l_pix: 2.4847e-01 
+2026-11-22 22:26:43,074 INFO: [Retin..][epoch:  0, iter:      50, lr:(2.343e-04,)] [eta: 0:06:41, time (data): 0.312 (0.000)] l_pix: 1.9341e-01 
+2026-11-22 22:26:46,186 INFO: [Retin..][epoch:  0, iter:      60, lr:(2.468e-04,)] [eta: 0:05:43, time (data): 0.313 (0.000)] l_pix: 1.0969e-01 
+2026-11-22 22:26:49,300 INFO: [Retin..][epoch:  0, iter:      70, lr:(2.595e-04,)] [eta: 0:05:00, time (data): 0.312 (0.000)] l_pix: 1.0490e-01 
+2026-11-22 22:26:52,410 INFO: [Retin..][epoch:  0, iter:      80, lr:(2.716e-04,)] [eta: 0:04:27, time (data): 0.311 (0.001)] l_pix: 9.8016e-02 
+2026-11-22 22:26:55,523 INFO: [Retin..][epoch:  0, iter:      90, lr:(2.823e-04,)] [eta: 0:04:01, time (data): 0.311 (0.000)] l_pix: 1.0014e-01 
+2026-11-22 22:26:58,635 INFO: [Retin..][epoch:  0, iter:     100, lr:(2.909e-04,)] [eta: 0:03:39, time (data): 0.312 (0.001)] l_pix: 1.1980e-01 
+2026-11-22 22:27:01,813 INFO: [Retin..][epoch:  0, iter:     110, lr:(2.968e-04,)] [eta: 0:03:21, time (data): 0.310 (0.000)] l_pix: 1.3811e-01 
+2026-11-22 22:27:04,946 INFO: [Retin..][epoch:  0, iter:     120, lr:(2.997e-04,)] [eta: 0:03:05, time (data): 0.312 (0.000)] l_pix: 1.2961e-01 
+2026-11-22 22:27:08,073 INFO: [Retin..][epoch:  0, iter:     130, lr:(1.998e-04,)] [eta: 0:02:51, time (data): 0.312 (0.000)] l_pix: 1.0639e-01 
+2026-11-22 22:27:11,200 INFO: [Retin..][epoch:  0, iter:     140, lr:(1.984e-04,)] [eta: 0:02:39, time (data): 0.314 (0.000)] l_pix: 1.0495e-01 
+2026-11-22 22:27:14,332 INFO: [Retin..][epoch:  0, iter:     150, lr:(1.957e-04,)] [eta: 0:02:28, time (data): 0.312 (0.001)] l_pix: 1.8288e-01 
+2026-11-22 22:27:17,460 INFO: [Retin..][epoch:  0, iter:     160, lr:(1.918e-04,)] [eta: 0:02:18, time (data): 0.313 (0.000)] l_pix: 8.7970e-02 
+2026-11-22 22:27:20,586 INFO: [Retin..][epoch:  0, iter:     170, lr:(1.868e-04,)] [eta: 0:02:08, time (data): 0.313 (0.001)] l_pix: 1.0093e-01 
+2026-11-22 22:27:23,713 INFO: [Retin..][epoch:  0, iter:     180, lr:(1.806e-04,)] [eta: 0:02:00, time (data): 0.313 (0.001)] l_pix: 7.6366e-02 
+2026-11-22 22:27:26,843 INFO: [Retin..][epoch:  0, iter:     190, lr:(1.734e-04,)] [eta: 0:01:52, time (data): 0.313 (0.000)] l_pix: 7.0245e-02 
+2026-11-22 22:27:29,972 INFO: [Retin..][epoch:  0, iter:     200, lr:(1.653e-04,)] [eta: 0:01:44, time (data): 0.314 (0.000)] l_pix: 8.8700e-02 
+2026-11-22 22:27:33,098 INFO: [Retin..][epoch:  0, iter:     210, lr:(1.563e-04,)] [eta: 0:01:37, time (data): 0.312 (0.001)] l_pix: 9.8985e-02 
+2026-11-22 22:27:36,224 INFO: [Retin..][epoch:  0, iter:     220, lr:(1.466e-04,)] [eta: 0:01:30, time (data): 0.313 (0.001)] l_pix: 1.1021e-01 
+2026-11-22 22:27:39,350 INFO: [Retin..][epoch:  0, iter:     230, lr:(1.364e-04,)] [eta: 0:01:24, time (data): 0.312 (0.000)] l_pix: 8.8644e-02 
+2026-11-22 22:27:42,478 INFO: [Retin..][epoch:  0, iter:     240, lr:(1.256e-04,)] [eta: 0:01:17, time (data): 0.314 (0.000)] l_pix: 8.9368e-02 
+2026-11-22 22:27:45,603 INFO: [Retin..][epoch:  0, iter:     250, lr:(1.146e-04,)] [eta: 0:01:11, time (data): 0.313 (0.001)] l_pix: 1.0314e-01 
+2026-11-22 22:27:48,756 INFO: [Retin..][epoch:  0, iter:     260, lr:(1.033e-04,)] [eta: 0:01:06, time (data): 0.312 (0.001)] l_pix: 7.2209e-02 
+2026-11-22 22:27:51,900 INFO: [Retin..][epoch:  0, iter:     270, lr:(9.205e-05,)] [eta: 0:01:00, time (data): 0.313 (0.001)] l_pix: 1.1549e-01 
+2026-11-22 22:27:55,085 INFO: [Retin..][epoch:  0, iter:     280, lr:(8.088e-05,)] [eta: 0:00:55, time (data): 0.312 (0.001)] l_pix: 7.8272e-02 
+2026-11-22 22:27:58,237 INFO: [Retin..][epoch:  0, iter:     290, lr:(6.997e-05,)] [eta: 0:00:50, time (data): 0.317 (0.001)] l_pix: 5.7050e-02 
+2026-11-22 22:28:01,386 INFO: [Retin..][epoch:  0, iter:     300, lr:(5.945e-05,)] [eta: 0:00:45, time (data): 0.314 (0.001)] l_pix: 1.7452e-01 
+2026-11-22 22:28:04,541 INFO: [Retin..][epoch:  0, iter:     310, lr:(4.945e-05,)] [eta: 0:00:40, time (data): 0.312 (0.000)] l_pix: 1.1425e-01 
+2026-11-22 22:28:07,683 INFO: [Retin..][epoch:  0, iter:     320, lr:(4.011e-05,)] [eta: 0:00:35, time (data): 0.325 (0.001)] l_pix: 1.0453e-01 
+2026-11-22 22:28:10,820 INFO: [Retin..][epoch:  0, iter:     330, lr:(3.155e-05,)] [eta: 0:00:30, time (data): 0.312 (0.000)] l_pix: 8.1497e-02 
+2026-11-22 22:28:13,951 INFO: [Retin..][epoch:  0, iter:     340, lr:(2.388e-05,)] [eta: 0:00:25, time (data): 0.312 (0.000)] l_pix: 9.0307e-02 
+2026-11-22 22:28:17,083 INFO: [Retin..][epoch:  0, iter:     350, lr:(1.719e-05,)] [eta: 0:00:21, time (data): 0.312 (0.001)] l_pix: 1.3018e-01 
+2026-11-22 22:28:20,220 INFO: [Retin..][epoch:  0, iter:     360, lr:(1.156e-05,)] [eta: 0:00:16, time (data): 0.311 (0.000)] l_pix: 9.0362e-02 
+2026-11-22 22:28:23,351 INFO: [Retin..][epoch:  0, iter:     370, lr:(7.087e-06,)] [eta: 0:00:12, time (data): 0.312 (0.001)] l_pix: 8.3137e-02 
+2026-11-22 22:28:26,473 INFO: [Retin..][epoch:  0, iter:     380, lr:(3.809e-06,)] [eta: 0:00:08, time (data): 0.312 (0.001)] l_pix: 1.2895e-01 
+2026-11-22 22:28:29,618 INFO: [Retin..][epoch:  0, iter:     390, lr:(1.773e-06,)] [eta: 0:00:03, time (data): 0.312 (0.000)] l_pix: 1.1400e-01 
+2026-11-22 22:28:32,754 INFO: [Retin..][epoch:  0, iter:     400, lr:(1.006e-06,)] [eta: 0:00:00, time (data): 0.312 (0.000)] l_pix: 7.9529e-02 
+2026-11-22 22:28:32,754 INFO: End of training. Time consumed: 0:02:29
+2026-11-22 22:28:32,755 INFO: Save the latest model.
+2026-11-22 22:28:41,484 INFO: Validation ValSet,		 # psnr: 19.1035
+BENCH {"model": "Retinexformer", "dataset": "LOL-v2-Real", "peak_gpu_gb": 0.62, "unit": "iteration", "s_per_iter": 0.31366923076923076, "val_s": 9.846260800000891, "official_iters": 150000, "train_pairs": 639}
+Disable distributed.
+iter (20261122_222903),psnr
+2026-11-22 22:29:03,294 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+cc63400
+	PyTorch: 2.7.1+cu118
+	TorchVision: 0.22.1+cu118
+2026-11-22 22:29:03,294 INFO: 
+  name: RetinexFormer_SDSD-indoor_bench
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 42
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      random_reverse: False
+      border_mode: False
+      dataroot_gt: D:/AML_assignment4/data/SDSD-indoor/split_train/high
+      dataroot_lq: D:/AML_assignment4/data/SDSD-indoor/split_train/low
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 4
+      mini_batch_sizes: [8]
+      iters: [300000]
+      gt_size: 128
+      gt_sizes: [128]
+      dataset_enlarge_ratio: 3
+      prefetch_mode: None
+      geometric_augs: True
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/SDSD-indoor/split_val/high
+      dataroot_lq: D:/AML_assignment4/data/SDSD-indoor/split_val/low
+      io_backend:[
+        type: disk
+      ]
+      filename_tmpl: {}
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: D:\AML_assignment4\models\Retinexformer
+    experiments_root: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench
+    models: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench\models
+    training_states: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench\training_states
+    log: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench
+    visualization: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_SDSD-indoor_bench\visualization
+  ]
+  train:[
+    total_iter: 400
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [120, 280]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 1000000000
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 10
+    save_checkpoint_freq: 1000000000
+    use_tb_logger: False
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-11-22 22:29:03,419 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-11-22 22:29:03,419 INFO: Training statistics:
+	Number of train images: 1505
+	Dataset enlarge ratio: 3
+	Batch size per gpu: 4
+	World size (gpu number): 1
+	Require iter number per epoch: 1129
+	Total epochs: 1; iters: 400.
+2026-11-22 22:29:03,430 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-11-22 22:29:03,430 INFO: Number of val images/folders in ValSet: 150
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:69: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+Not using Automatic Mixed Precision
+2026-11-22 22:29:03,557 INFO: Model [ImageCleanModel] is created.
+2026-11-22 22:29:21,209 INFO: Start training from epoch: 0, iter: 0
+2026-11-22 22:29:39,559 INFO: 
+ Updating Patch_Size to 128 and Batch_Size to 8 
+
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:174: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+2026-11-22 22:29:42,782 INFO: [Retin..][epoch:  0, iter:      10, lr:(2.014e-04,)] [eta: 0:23:07, time (data): 0.084 (0.001)] l_pix: 1.4889e-01 
+2026-11-22 22:29:43,625 INFO: [Retin..][epoch:  0, iter:      20, lr:(2.061e-04,)] [eta: 0:12:03, time (data): 0.084 (0.000)] l_pix: 8.8963e-02 
+2026-11-22 22:29:44,470 INFO: [Retin..][epoch:  0, iter:      30, lr:(2.137e-04,)] [eta: 0:08:06, time (data): 0.084 (0.000)] l_pix: 6.2301e-02 
+2026-11-22 22:29:45,311 INFO: [Retin..][epoch:  0, iter:      40, lr:(2.239e-04,)] [eta: 0:06:05, time (data): 0.084 (0.000)] l_pix: 5.9099e-02 
+2026-11-22 22:29:46,155 INFO: [Retin..][epoch:  0, iter:      50, lr:(2.358e-04,)] [eta: 0:04:51, time (data): 0.085 (0.001)] l_pix: 2.0416e-01 
+2026-11-22 22:29:46,999 INFO: [Retin..][epoch:  0, iter:      60, lr:(2.487e-04,)] [eta: 0:04:01, time (data): 0.084 (0.001)] l_pix: 5.6303e-02 
+2026-11-22 22:29:47,843 INFO: [Retin..][epoch:  0, iter:      70, lr:(2.617e-04,)] [eta: 0:03:25, time (data): 0.085 (0.001)] l_pix: 1.0263e-01 
+2026-11-22 22:29:48,685 INFO: [Retin..][epoch:  0, iter:      80, lr:(2.739e-04,)] [eta: 0:02:57, time (data): 0.083 (0.000)] l_pix: 1.0493e-01 
+2026-11-22 22:29:49,520 INFO: [Retin..][epoch:  0, iter:      90, lr:(2.844e-04,)] [eta: 0:02:36, time (data): 0.084 (0.000)] l_pix: 9.6049e-02 
+2026-11-22 22:29:50,358 INFO: [Retin..][epoch:  0, iter:     100, lr:(2.926e-04,)] [eta: 0:02:18, time (data): 0.083 (0.000)] l_pix: 5.5970e-02 
+2026-11-22 22:29:51,193 INFO: [Retin..][epoch:  0, iter:     110, lr:(2.979e-04,)] [eta: 0:02:04, time (data): 0.083 (0.001)] l_pix: 7.0648e-02 
+2026-11-22 22:29:52,029 INFO: [Retin..][epoch:  0, iter:     120, lr:(3.000e-04,)] [eta: 0:01:51, time (data): 0.083 (0.000)] l_pix: 1.0369e-01 
+2026-11-22 22:29:52,890 INFO: [Retin..][epoch:  0, iter:     130, lr:(1.995e-04,)] [eta: 0:01:41, time (data): 0.089 (0.001)] l_pix: 6.9908e-02 
+2026-11-22 22:29:53,753 INFO: [Retin..][epoch:  0, iter:     140, lr:(1.977e-04,)] [eta: 0:01:32, time (data): 0.087 (0.000)] l_pix: 1.0856e-01 
+2026-11-22 22:29:54,603 INFO: [Retin..][epoch:  0, iter:     150, lr:(1.948e-04,)] [eta: 0:01:24, time (data): 0.085 (0.000)] l_pix: 8.4625e-02 
+2026-11-22 22:29:55,468 INFO: [Retin..][epoch:  0, iter:     160, lr:(1.906e-04,)] [eta: 0:01:17, time (data): 0.086 (0.000)] l_pix: 7.4768e-02 
+2026-11-22 22:29:56,313 INFO: [Retin..][epoch:  0, iter:     170, lr:(1.853e-04,)] [eta: 0:01:10, time (data): 0.084 (0.000)] l_pix: 4.3212e-02 
+2026-11-22 22:29:57,151 INFO: [Retin..][epoch:  0, iter:     180, lr:(1.790e-04,)] [eta: 0:01:04, time (data): 0.083 (0.000)] l_pix: 8.5945e-02 
+2026-11-22 22:29:58,007 INFO: [Retin..][epoch:  0, iter:     190, lr:(1.716e-04,)] [eta: 0:00:59, time (data): 0.089 (0.001)] l_pix: 8.3905e-02 
+2026-11-22 22:29:58,858 INFO: [Retin..][epoch:  0, iter:     200, lr:(1.634e-04,)] [eta: 0:00:54, time (data): 0.084 (0.001)] l_pix: 4.8096e-02 
+2026-11-22 22:29:59,708 INFO: [Retin..][epoch:  0, iter:     210, lr:(1.544e-04,)] [eta: 0:00:50, time (data): 0.084 (0.001)] l_pix: 9.3486e-02 
+2026-11-22 22:30:00,559 INFO: [Retin..][epoch:  0, iter:     220, lr:(1.447e-04,)] [eta: 0:00:46, time (data): 0.084 (0.001)] l_pix: 1.0514e-01 
+2026-11-22 22:30:01,405 INFO: [Retin..][epoch:  0, iter:     230, lr:(1.344e-04,)] [eta: 0:00:42, time (data): 0.083 (0.001)] l_pix: 8.9923e-02 
+2026-11-22 22:30:02,251 INFO: [Retin..][epoch:  0, iter:     240, lr:(1.237e-04,)] [eta: 0:00:38, time (data): 0.085 (0.001)] l_pix: 3.6128e-02 
+2026-11-22 22:30:03,100 INFO: [Retin..][epoch:  0, iter:     250, lr:(1.127e-04,)] [eta: 0:00:35, time (data): 0.084 (0.000)] l_pix: 3.3447e-02 
+2026-11-22 22:30:03,951 INFO: [Retin..][epoch:  0, iter:     260, lr:(1.016e-04,)] [eta: 0:00:32, time (data): 0.084 (0.000)] l_pix: 6.5931e-02 
+2026-11-22 22:30:04,793 INFO: [Retin..][epoch:  0, iter:     270, lr:(9.047e-05,)] [eta: 0:00:29, time (data): 0.084 (0.001)] l_pix: 9.4128e-02 
+2026-11-22 22:30:05,642 INFO: [Retin..][epoch:  0, iter:     280, lr:(7.945e-05,)] [eta: 0:00:26, time (data): 0.085 (0.000)] l_pix: 1.3331e-01 
+2026-11-22 22:30:06,501 INFO: [Retin..][epoch:  0, iter:     290, lr:(6.869e-05,)] [eta: 0:00:23, time (data): 0.088 (0.000)] l_pix: 1.4190e-01 
+2026-11-22 22:30:07,362 INFO: [Retin..][epoch:  0, iter:     300, lr:(5.834e-05,)] [eta: 0:00:20, time (data): 0.087 (0.001)] l_pix: 8.3804e-02 
+2026-11-22 22:30:08,202 INFO: [Retin..][epoch:  0, iter:     310, lr:(4.851e-05,)] [eta: 0:00:18, time (data): 0.083 (0.001)] l_pix: 7.4080e-02 
+2026-11-22 22:30:09,052 INFO: [Retin..][epoch:  0, iter:     320, lr:(3.934e-05,)] [eta: 0:00:16, time (data): 0.086 (0.001)] l_pix: 7.9598e-02 
+2026-11-22 22:30:09,905 INFO: [Retin..][epoch:  0, iter:     330, lr:(3.094e-05,)] [eta: 0:00:13, time (data): 0.089 (0.001)] l_pix: 9.8312e-02 
+2026-11-22 22:30:10,750 INFO: [Retin..][epoch:  0, iter:     340, lr:(2.341e-05,)] [eta: 0:00:11, time (data): 0.087 (0.001)] l_pix: 5.7394e-02 
+2026-11-22 22:30:11,599 INFO: [Retin..][epoch:  0, iter:     350, lr:(1.685e-05,)] [eta: 0:00:09, time (data): 0.085 (0.000)] l_pix: 2.8731e-02 
+2026-11-22 22:30:12,457 INFO: [Retin..][epoch:  0, iter:     360, lr:(1.134e-05,)] [eta: 0:00:07, time (data): 0.089 (0.001)] l_pix: 4.3608e-02 
+2026-11-22 22:30:13,294 INFO: [Retin..][epoch:  0, iter:     370, lr:(6.958e-06,)] [eta: 0:00:05, time (data): 0.083 (0.001)] l_pix: 3.6811e-02 
+2026-11-22 22:30:14,139 INFO: [Retin..][epoch:  0, iter:     380, lr:(3.749e-06,)] [eta: 0:00:03, time (data): 0.083 (0.001)] l_pix: 7.5104e-02 
+2026-11-22 22:30:14,976 INFO: [Retin..][epoch:  0, iter:     390, lr:(1.757e-06,)] [eta: 0:00:01, time (data): 0.083 (0.000)] l_pix: 9.0218e-02 
+2026-11-22 22:30:15,819 INFO: [Retin..][epoch:  0, iter:     400, lr:(1.006e-06,)] [eta: 0:00:00, time (data): 0.084 (0.001)] l_pix: 1.0824e-01 
+2026-11-22 22:30:15,819 INFO: End of training. Time consumed: 0:00:54
+2026-11-22 22:30:15,820 INFO: Save the latest model.
+2026-11-22 22:31:07,667 INFO: Validation ValSet,		 # psnr: 23.5097
+BENCH {"model": "Retinexformer", "dataset": "SDSD-indoor", "peak_gpu_gb": 1.22, "unit": "iteration", "s_per_iter": 0.08486923076923077, "val_s": 60.61090509999849, "official_iters": 50000, "train_pairs": 1505}
+Disable distributed.
+iter (20261122_223222),psnr
+2026-11-22 22:32:22,847 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+cc63400
+	PyTorch: 2.7.1+cu118
+	TorchVision: 0.22.1+cu118
+2026-11-22 22:32:22,847 INFO: 
+  name: RetinexFormer_UHD-LL_bench
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 42
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/UHD-LL/split_train/high
+      dataroot_lq: D:/AML_assignment4/data/UHD-LL/split_train/low
+      geometric_augs: True
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 4
+      mini_batch_sizes: [4]
+      iters: [300000]
+      gt_size: 256
+      gt_sizes: [256]
+      dataset_enlarge_ratio: 3
+      prefetch_mode: None
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/UHD-LL/split_val/high
+      dataroot_lq: D:/AML_assignment4/data/UHD-LL/split_val/low
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: D:\AML_assignment4\models\Retinexformer
+    experiments_root: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_UHD-LL_bench
+    models: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_UHD-LL_bench\models
+    training_states: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_UHD-LL_bench\training_states
+    log: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_UHD-LL_bench
+    visualization: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_UHD-LL_bench\visualization
+  ]
+  train:[
+    total_iter: 400
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [123, 277]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 1000000000
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 10
+    save_checkpoint_freq: 1000000000
+    use_tb_logger: False
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-11-22 22:32:23,015 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-11-22 22:32:23,016 INFO: Training statistics:
+	Number of train images: 1900
+	Dataset enlarge ratio: 3
+	Batch size per gpu: 4
+	World size (gpu number): 1
+	Require iter number per epoch: 1425
+	Total epochs: 1; iters: 400.
+2026-11-22 22:32:23,024 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-11-22 22:32:23,024 INFO: Number of val images/folders in ValSet: 100
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:69: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+Not using Automatic Mixed Precision
+2026-11-22 22:32:23,154 INFO: Model [ImageCleanModel] is created.
+2026-11-22 22:32:41,058 INFO: Start training from epoch: 0, iter: 0
+2026-11-22 22:33:01,560 INFO: 
+ Updating Patch_Size to 256 and Batch_Size to 4 
+
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:174: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+2026-11-22 22:33:10,494 INFO: [Retin..][epoch:  0, iter:      10, lr:(2.013e-04,)] [eta: 0:27:54, time (data): 0.318 (0.001)] l_pix: 1.3425e-01 
+2026-11-22 22:33:13,660 INFO: [Retin..][epoch:  0, iter:      20, lr:(2.058e-04,)] [eta: 0:15:11, time (data): 0.316 (0.000)] l_pix: 1.7146e-01 
+2026-11-22 22:33:16,814 INFO: [Retin..][epoch:  0, iter:      30, lr:(2.131e-04,)] [eta: 0:10:38, time (data): 0.316 (0.001)] l_pix: 8.4849e-02 
+2026-11-22 22:33:19,969 INFO: [Retin..][epoch:  0, iter:      40, lr:(2.228e-04,)] [eta: 0:08:17, time (data): 0.314 (0.000)] l_pix: 7.1300e-02 
+2026-11-22 22:33:23,116 INFO: [Retin..][epoch:  0, iter:      50, lr:(2.343e-04,)] [eta: 0:06:50, time (data): 0.316 (0.000)] l_pix: 1.1757e-01 
+2026-11-22 22:33:26,260 INFO: [Retin..][epoch:  0, iter:      60, lr:(2.468e-04,)] [eta: 0:05:50, time (data): 0.313 (0.001)] l_pix: 7.5650e-02 
+2026-11-22 22:33:29,424 INFO: [Retin..][epoch:  0, iter:      70, lr:(2.595e-04,)] [eta: 0:05:07, time (data): 0.314 (0.000)] l_pix: 1.1198e-01 
+2026-11-22 22:33:32,570 INFO: [Retin..][epoch:  0, iter:      80, lr:(2.716e-04,)] [eta: 0:04:33, time (data): 0.312 (0.001)] l_pix: 1.3074e-01 
+2026-11-22 22:33:35,710 INFO: [Retin..][epoch:  0, iter:      90, lr:(2.823e-04,)] [eta: 0:04:06, time (data): 0.312 (0.001)] l_pix: 8.9449e-02 
+2026-11-22 22:33:38,867 INFO: [Retin..][epoch:  0, iter:     100, lr:(2.909e-04,)] [eta: 0:03:44, time (data): 0.316 (0.000)] l_pix: 7.9995e-02 
+2026-11-22 22:33:42,023 INFO: [Retin..][epoch:  0, iter:     110, lr:(2.968e-04,)] [eta: 0:03:25, time (data): 0.317 (0.001)] l_pix: 1.4348e-01 
+2026-11-22 22:33:45,192 INFO: [Retin..][epoch:  0, iter:     120, lr:(2.997e-04,)] [eta: 0:03:09, time (data): 0.316 (0.000)] l_pix: 1.0384e-01 
+2026-11-22 22:33:48,346 INFO: [Retin..][epoch:  0, iter:     130, lr:(1.998e-04,)] [eta: 0:02:54, time (data): 0.320 (0.001)] l_pix: 5.2480e-02 
+2026-11-22 22:33:51,511 INFO: [Retin..][epoch:  0, iter:     140, lr:(1.984e-04,)] [eta: 0:02:42, time (data): 0.312 (0.001)] l_pix: 9.3521e-02 
+2026-11-22 22:33:54,712 INFO: [Retin..][epoch:  0, iter:     150, lr:(1.957e-04,)] [eta: 0:02:30, time (data): 0.323 (0.001)] l_pix: 1.3129e-01 
+2026-11-22 22:33:57,924 INFO: [Retin..][epoch:  0, iter:     160, lr:(1.918e-04,)] [eta: 0:02:20, time (data): 0.315 (0.001)] l_pix: 5.2319e-02 
+2026-11-22 22:34:01,139 INFO: [Retin..][epoch:  0, iter:     170, lr:(1.868e-04,)] [eta: 0:02:11, time (data): 0.318 (0.001)] l_pix: 1.2350e-01 
+2026-11-22 22:34:04,295 INFO: [Retin..][epoch:  0, iter:     180, lr:(1.806e-04,)] [eta: 0:02:02, time (data): 0.314 (0.000)] l_pix: 8.0569e-02 
+2026-11-22 22:34:07,465 INFO: [Retin..][epoch:  0, iter:     190, lr:(1.734e-04,)] [eta: 0:01:54, time (data): 0.317 (0.000)] l_pix: 6.9158e-02 
+2026-11-22 22:34:10,609 INFO: [Retin..][epoch:  0, iter:     200, lr:(1.653e-04,)] [eta: 0:01:46, time (data): 0.315 (0.000)] l_pix: 9.3542e-02 
+2026-11-22 22:34:13,758 INFO: [Retin..][epoch:  0, iter:     210, lr:(1.563e-04,)] [eta: 0:01:39, time (data): 0.316 (0.001)] l_pix: 7.2518e-02 
+2026-11-22 22:34:16,907 INFO: [Retin..][epoch:  0, iter:     220, lr:(1.466e-04,)] [eta: 0:01:32, time (data): 0.322 (0.001)] l_pix: 1.6723e-01 
+2026-11-22 22:34:20,061 INFO: [Retin..][epoch:  0, iter:     230, lr:(1.364e-04,)] [eta: 0:01:25, time (data): 0.314 (0.002)] l_pix: 1.3789e-01 
+2026-11-22 22:34:23,221 INFO: [Retin..][epoch:  0, iter:     240, lr:(1.256e-04,)] [eta: 0:01:19, time (data): 0.320 (0.001)] l_pix: 8.1150e-02 
+2026-11-22 22:34:26,382 INFO: [Retin..][epoch:  0, iter:     250, lr:(1.146e-04,)] [eta: 0:01:13, time (data): 0.316 (0.001)] l_pix: 1.2652e-01 
+2026-11-22 22:34:29,541 INFO: [Retin..][epoch:  0, iter:     260, lr:(1.033e-04,)] [eta: 0:01:07, time (data): 0.324 (0.000)] l_pix: 9.1840e-02 
+2026-11-22 22:34:32,803 INFO: [Retin..][epoch:  0, iter:     270, lr:(9.205e-05,)] [eta: 0:01:01, time (data): 0.324 (0.000)] l_pix: 1.2549e-01 
+2026-11-22 22:34:36,018 INFO: [Retin..][epoch:  0, iter:     280, lr:(8.088e-05,)] [eta: 0:00:56, time (data): 0.313 (0.001)] l_pix: 1.3297e-01 
+2026-11-22 22:34:39,246 INFO: [Retin..][epoch:  0, iter:     290, lr:(6.997e-05,)] [eta: 0:00:50, time (data): 0.315 (0.001)] l_pix: 7.4229e-02 
+2026-11-22 22:34:42,408 INFO: [Retin..][epoch:  0, iter:     300, lr:(5.945e-05,)] [eta: 0:00:45, time (data): 0.319 (0.001)] l_pix: 9.4434e-02 
+2026-11-22 22:34:45,588 INFO: [Retin..][epoch:  0, iter:     310, lr:(4.945e-05,)] [eta: 0:00:40, time (data): 0.323 (0.000)] l_pix: 8.5732e-02 
+2026-11-22 22:34:48,801 INFO: [Retin..][epoch:  0, iter:     320, lr:(4.011e-05,)] [eta: 0:00:35, time (data): 0.326 (0.001)] l_pix: 9.7036e-02 
+2026-11-22 22:34:52,028 INFO: [Retin..][epoch:  0, iter:     330, lr:(3.155e-05,)] [eta: 0:00:31, time (data): 0.324 (0.000)] l_pix: 1.0479e-01 
+2026-11-22 22:34:55,262 INFO: [Retin..][epoch:  0, iter:     340, lr:(2.388e-05,)] [eta: 0:00:26, time (data): 0.317 (0.001)] l_pix: 9.2873e-02 
+2026-11-22 22:34:58,434 INFO: [Retin..][epoch:  0, iter:     350, lr:(1.719e-05,)] [eta: 0:00:21, time (data): 0.315 (0.001)] l_pix: 1.1462e-01 
+2026-11-22 22:35:01,644 INFO: [Retin..][epoch:  0, iter:     360, lr:(1.156e-05,)] [eta: 0:00:17, time (data): 0.321 (0.000)] l_pix: 6.4040e-02 
+2026-11-22 22:35:04,809 INFO: [Retin..][epoch:  0, iter:     370, lr:(7.087e-06,)] [eta: 0:00:12, time (data): 0.326 (0.000)] l_pix: 8.7926e-02 
+2026-11-22 22:35:08,042 INFO: [Retin..][epoch:  0, iter:     380, lr:(3.809e-06,)] [eta: 0:00:08, time (data): 0.318 (0.001)] l_pix: 7.1902e-02 
+2026-11-22 22:35:11,221 INFO: [Retin..][epoch:  0, iter:     390, lr:(1.773e-06,)] [eta: 0:00:03, time (data): 0.313 (0.000)] l_pix: 8.8275e-02 
+2026-11-22 22:35:14,399 INFO: [Retin..][epoch:  0, iter:     400, lr:(1.006e-06,)] [eta: 0:00:00, time (data): 0.313 (0.000)] l_pix: 9.4739e-02 
+2026-11-22 22:35:14,399 INFO: End of training. Time consumed: 0:02:33
+2026-11-22 22:35:14,400 INFO: Save the latest model.
+2026-11-22 22:36:26,213 INFO: Validation ValSet,		 # psnr: 19.6443
+BENCH {"model": "Retinexformer", "dataset": "UHD-LL", "peak_gpu_gb": 2.57, "unit": "iteration", "s_per_iter": 0.31880000000000003, "val_s": 91.05749260000084, "official_iters": 150000, "train_pairs": 1900}
+BENCH {"model": "SCI", "dataset": "LOL-v2-Real", "peak_gpu_gb": 1.91, "unit": "epoch", "s_per_iter": 0.09119389966554842, "iters_per_epoch": 639, "val_s": 5.433032699998876, "official_epochs": 3000}
+BENCH {"model": "SCI", "dataset": "SDSD-indoor", "peak_gpu_gb": 3.89, "unit": "epoch", "s_per_iter": 0.12687380066889573, "iters_per_epoch": 1505, "val_s": 39.58085589999973, "official_epochs": 3000}
+BENCH {"model": "SCI", "dataset": "UHD-LL", "peak_gpu_gb": 1.93, "unit": "epoch", "s_per_iter": 0.09831619096989637, "iters_per_epoch": 1900, "val_s": 52.56331879999925, "official_epochs": 3000}
+decom_low: 0.020 s/it
+decom_high: 0.019 s/it
+saving to:  D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\LOL-v2-Real\unfolding/IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e--pami---one_step_model.pth
+unfolding: 0.083 s/it
+adjust: 0.071 s/it
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:280: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.pretrain_unfolding_model_path)
+[*]------------------------normal initialization for model
+[*]------------------------normal initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.fusion_model_A_path)
+[*]------------------------xavier initialization for model
+[*]------------------------xavier initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:262: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(path)
+ ******============>  loading pretrained Decomposition Model from: D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth 
+BENCH {"model": "URetinex-Net++", "dataset": "LOL-v2-Real", "peak_gpu_gb": 0.6, "unit": "epoch_per_stage", "s_per_iter_stage": {"decom_low": 0.019943903378368082, "decom_high": 0.01906716081081155, "unfolding": 0.08308618378378997, "adjust": 0.07055763851351642}, "iters_per_epoch": 159, "val_s": 9.317490700002963, "official_epochs": {"decom_low": 2000, "decom_high": 300, "unfolding": 2000, "adjust": 100}}
+decom_low: 0.045 s/it
+decom_high: 0.045 s/it
+unfolding: 0.093 s/it
+adjust: 0.078 s/it
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:280: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.pretrain_unfolding_model_path)
+[*]------------------------normal initialization for model
+[*]------------------------normal initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.fusion_model_A_path)
+[*]------------------------xavier initialization for model
+[*]------------------------xavier initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:262: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(path)
+ ******============>  loading pretrained Decomposition Model from: D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth 
+BENCH {"model": "URetinex-Net++", "dataset": "SDSD-indoor", "peak_gpu_gb": 1.19, "unit": "epoch_per_stage", "s_per_iter_stage": {"decom_low": 0.044520695973158386, "decom_high": 0.045245501342277984, "unfolding": 0.0928907751677743, "adjust": 0.07770917583892263}, "iters_per_epoch": 376, "val_s": 55.34991169999921, "official_epochs": {"decom_low": 2000, "decom_high": 300, "unfolding": 2000, "adjust": 100}}
+decom_low: 0.690 s/it
+decom_high: 0.739 s/it
+unfolding: 0.684 s/it
+adjust: 0.650 s/it
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:280: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.pretrain_unfolding_model_path)
+[*]------------------------normal initialization for model
+[*]------------------------normal initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.fusion_model_A_path)
+[*]------------------------xavier initialization for model
+[*]------------------------xavier initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:262: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(path)
+ ******============>  loading pretrained Decomposition Model from: D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth 
+BENCH {"model": "URetinex-Net++", "dataset": "UHD-LL", "peak_gpu_gb": 2.52, "unit": "epoch_per_stage", "s_per_iter_stage": {"decom_low": 0.6899065422818581, "decom_high": 0.7387052395973316, "unfolding": 0.6838127395972975, "adjust": 0.6502858516778482}, "iters_per_epoch": 475, "val_s": 81.87766449999981, "official_epochs": {"decom_low": 2000, "decom_high": 300, "unfolding": 2000, "adjust": 100}}
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+BENCH {"model": "HVI-CIDNet", "dataset": "LOL-v2-Real", "peak_gpu_gb": 10.27, "unit": "epoch", "s_per_iter": 0.7189561391959747, "iters_per_epoch": 80, "val_s": 9.61551899999904, "official_epochs": 1000}
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+BENCH {"model": "HVI-CIDNet", "dataset": "SDSD-indoor", "peak_gpu_gb": 10.27, "unit": "epoch", "s_per_iter": 0.7019752562814049, "iters_per_epoch": 189, "val_s": 54.53865399999995, "official_epochs": 1000}
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+BENCH {"model": "HVI-CIDNet", "dataset": "UHD-LL", "peak_gpu_gb": 10.27, "unit": "epoch", "s_per_iter": 0.697164839195996, "iters_per_epoch": 238, "val_s": 80.65327350000007, "official_epochs": 1000}
+D:\AML_assignment4\models\R2RNet\model.py:93: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  vgg.load_state_dict(torch.load(os.path.join(model_dir, 'vgg16.weight')))
+No pretrained model to restore!
+Start training for phase Decom, with start epoch 0 start iter 0 : 
+Decom Epoch: [ 1] [   1/   5] time: 0.9447, loss: 0.492164
+Decom Epoch: [ 1] [   2/   5] time: 1.3513, loss: 0.659798
+Decom Epoch: [ 1] [   3/   5] time: 1.7425, loss: 0.704574
+Decom Epoch: [ 1] [   4/   5] time: 2.1301, loss: 0.797895
+Decom Epoch: [ 1] [   5/   5] time: 2.5183, loss: 0.673721
+Finished training for phase Decom.
+No pretrained model to restore!
+Start training for phase Decom, with start epoch 0 start iter 0 : 
+Decom Epoch: [ 1] [   1/  60] time: 0.3950, loss: 0.682369
+Decom Epoch: [ 1] [   2/  60] time: 0.7876, loss: 0.592844
+Decom Epoch: [ 1] [   3/  60] time: 1.1759, loss: 0.735372
+Decom Epoch: [ 1] [   4/  60] time: 1.5682, loss: 0.768406
+Decom Epoch: [ 1] [   5/  60] time: 1.9627, loss: 0.738467
+Decom Epoch: [ 1] [   6/  60] time: 2.3533, loss: 0.668952
+Decom Epoch: [ 1] [   7/  60] time: 2.7467, loss: 0.589143
+Decom Epoch: [ 1] [   8/  60] time: 3.1444, loss: 0.711267
+Decom Epoch: [ 1] [   9/  60] time: 3.5359, loss: 0.667338
+Decom Epoch: [ 1] [  10/  60] time: 3.9303, loss: 0.882586
+Decom Epoch: [ 1] [  11/  60] time: 4.3561, loss: 0.612704
+Decom Epoch: [ 1] [  12/  60] time: 4.7464, loss: 0.686782
+Decom Epoch: [ 1] [  13/  60] time: 5.1374, loss: 0.651061
+Decom Epoch: [ 1] [  14/  60] time: 5.5261, loss: 0.695179
+Decom Epoch: [ 1] [  15/  60] time: 5.9210, loss: 0.726035
+Decom Epoch: [ 1] [  16/  60] time: 6.3134, loss: 0.606009
+Decom Epoch: [ 1] [  17/  60] time: 6.7076, loss: 0.654740
+Decom Epoch: [ 1] [  18/  60] time: 7.0977, loss: 0.616443
+Decom Epoch: [ 1] [  19/  60] time: 7.4874, loss: 0.648042
+Decom Epoch: [ 1] [  20/  60] time: 7.8790, loss: 0.559752
+Decom Epoch: [ 1] [  21/  60] time: 8.2829, loss: 0.668722
+Decom Epoch: [ 1] [  22/  60] time: 8.6723, loss: 0.670321
+Decom Epoch: [ 1] [  23/  60] time: 9.0653, loss: 0.643269
+Decom Epoch: [ 1] [  24/  60] time: 9.4597, loss: 0.636722
+Decom Epoch: [ 1] [  25/  60] time: 9.8501, loss: 0.580326
+Decom Epoch: [ 1] [  26/  60] time: 10.2432, loss: 0.671760
+Decom Epoch: [ 1] [  27/  60] time: 10.6363, loss: 0.597575
+Decom Epoch: [ 1] [  28/  60] time: 11.0297, loss: 0.662475
+Decom Epoch: [ 1] [  29/  60] time: 11.4209, loss: 0.699630
+Decom Epoch: [ 1] [  30/  60] time: 11.8161, loss: 0.694350
+Decom Epoch: [ 1] [  31/  60] time: 12.2209, loss: 0.593750
+Decom Epoch: [ 1] [  32/  60] time: 12.6119, loss: 0.587158
+Decom Epoch: [ 1] [  33/  60] time: 13.0047, loss: 0.599405
+Decom Epoch: [ 1] [  34/  60] time: 13.3989, loss: 0.739932
+Decom Epoch: [ 1] [  35/  60] time: 13.7902, loss: 0.544813
+Decom Epoch: [ 1] [  36/  60] time: 14.1802, loss: 0.595331
+Decom Epoch: [ 1] [  37/  60] time: 14.5692, loss: 0.706048
+Decom Epoch: [ 1] [  38/  60] time: 14.9596, loss: 0.523885
+Decom Epoch: [ 1] [  39/  60] time: 15.3536, loss: 0.503844
+Decom Epoch: [ 1] [  40/  60] time: 15.7450, loss: 0.634337
+Decom Epoch: [ 1] [  41/  60] time: 16.1429, loss: 0.565890
+Decom Epoch: [ 1] [  42/  60] time: 16.5325, loss: 0.618256
+Decom Epoch: [ 1] [  43/  60] time: 16.9221, loss: 0.481797
+Decom Epoch: [ 1] [  44/  60] time: 17.3135, loss: 0.601397
+Decom Epoch: [ 1] [  45/  60] time: 17.7057, loss: 0.600395
+Decom Epoch: [ 1] [  46/  60] time: 18.1019, loss: 0.660818
+Decom Epoch: [ 1] [  47/  60] time: 18.4943, loss: 0.554081
+Decom Epoch: [ 1] [  48/  60] time: 18.8849, loss: 0.572812
+Decom Epoch: [ 1] [  49/  60] time: 19.2747, loss: 0.686933
+Decom Epoch: [ 1] [  50/  60] time: 19.6636, loss: 0.607059
+Decom Epoch: [ 1] [  51/  60] time: 20.0609, loss: 0.640270
+Decom Epoch: [ 1] [  52/  60] time: 20.4490, loss: 0.480905
+Decom Epoch: [ 1] [  53/  60] time: 20.8428, loss: 0.676500
+Decom Epoch: [ 1] [  54/  60] time: 21.2315, loss: 0.736370
+Decom Epoch: [ 1] [  55/  60] time: 21.6238, loss: 0.672392
+Decom Epoch: [ 1] [  56/  60] time: 22.0151, loss: 0.580627
+Decom Epoch: [ 1] [  57/  60] time: 22.4063, loss: 0.602306
+Decom Epoch: [ 1] [  58/  60] time: 22.8015, loss: 0.406348
+Decom Epoch: [ 1] [  59/  60] time: 23.1987, loss: 0.625679
+Decom Epoch: [ 1] [  60/  60] time: 23.5964, loss: 0.516028
+Finished training for phase Decom.
+No pretrained model to restore!
+Start training for phase Denoise, with start epoch 0 start iter 0 : 
+Denoise Epoch: [ 1] [   1/   5] time: 0.4653, loss: 0.509738
+Denoise Epoch: [ 1] [   2/   5] time: 0.8967, loss: 0.508033
+Denoise Epoch: [ 1] [   3/   5] time: 1.3291, loss: 0.506335
+Denoise Epoch: [ 1] [   4/   5] time: 1.7585, loss: 0.504674
+Denoise Epoch: [ 1] [   5/   5] time: 2.1914, loss: 0.503002
+Finished training for phase Denoise.
+No pretrained model to restore!
+Start training for phase Denoise, with start epoch 0 start iter 0 : 
+Denoise Epoch: [ 1] [   1/  60] time: 0.4310, loss: 0.501318
+Denoise Epoch: [ 1] [   2/  60] time: 0.8657, loss: 0.499495
+Denoise Epoch: [ 1] [   3/  60] time: 1.2972, loss: 0.497576
+Denoise Epoch: [ 1] [   4/  60] time: 1.7321, loss: 0.495277
+Denoise Epoch: [ 1] [   5/  60] time: 2.1653, loss: 0.492466
+Denoise Epoch: [ 1] [   6/  60] time: 2.5983, loss: 0.489004
+Denoise Epoch: [ 1] [   7/  60] time: 3.0305, loss: 0.485061
+Denoise Epoch: [ 1] [   8/  60] time: 3.4635, loss: 0.480177
+Denoise Epoch: [ 1] [   9/  60] time: 3.8971, loss: 0.474087
+Denoise Epoch: [ 1] [  10/  60] time: 4.3298, loss: 0.467074
+Denoise Epoch: [ 1] [  11/  60] time: 4.7731, loss: 0.457951
+Denoise Epoch: [ 1] [  12/  60] time: 5.2058, loss: 0.446805
+Denoise Epoch: [ 1] [  13/  60] time: 5.6381, loss: 0.433324
+Denoise Epoch: [ 1] [  14/  60] time: 6.0699, loss: 0.416802
+Denoise Epoch: [ 1] [  15/  60] time: 6.5037, loss: 0.396521
+Denoise Epoch: [ 1] [  16/  60] time: 6.9335, loss: 0.370988
+Denoise Epoch: [ 1] [  17/  60] time: 7.3664, loss: 0.382757
+Denoise Epoch: [ 1] [  18/  60] time: 7.7964, loss: 0.399041
+Denoise Epoch: [ 1] [  19/  60] time: 8.2269, loss: 0.400176
+Denoise Epoch: [ 1] [  20/  60] time: 8.6568, loss: 0.391516
+Denoise Epoch: [ 1] [  21/  60] time: 9.0941, loss: 0.376815
+Denoise Epoch: [ 1] [  22/  60] time: 9.5213, loss: 0.360804
+Denoise Epoch: [ 1] [  23/  60] time: 9.9496, loss: 0.372627
+Denoise Epoch: [ 1] [  24/  60] time: 10.3801, loss: 0.379532
+Denoise Epoch: [ 1] [  25/  60] time: 10.8096, loss: 0.382329
+Denoise Epoch: [ 1] [  26/  60] time: 11.2400, loss: 0.381687
+Denoise Epoch: [ 1] [  27/  60] time: 11.6663, loss: 0.378018
+Denoise Epoch: [ 1] [  28/  60] time: 12.0935, loss: 0.371860
+Denoise Epoch: [ 1] [  29/  60] time: 12.5237, loss: 0.363082
+Denoise Epoch: [ 1] [  30/  60] time: 12.9492, loss: 0.369527
+Denoise Epoch: [ 1] [  31/  60] time: 13.3897, loss: 0.377105
+Denoise Epoch: [ 1] [  32/  60] time: 13.8190, loss: 0.378519
+Denoise Epoch: [ 1] [  33/  60] time: 14.2480, loss: 0.374502
+Denoise Epoch: [ 1] [  34/  60] time: 14.6791, loss: 0.366217
+Denoise Epoch: [ 1] [  35/  60] time: 15.1082, loss: 0.363467
+Denoise Epoch: [ 1] [  36/  60] time: 15.5356, loss: 0.368686
+Denoise Epoch: [ 1] [  37/  60] time: 15.9645, loss: 0.370618
+Denoise Epoch: [ 1] [  38/  60] time: 16.3937, loss: 0.369751
+Denoise Epoch: [ 1] [  39/  60] time: 16.8215, loss: 0.366408
+Denoise Epoch: [ 1] [  40/  60] time: 17.2542, loss: 0.360958
+Denoise Epoch: [ 1] [  41/  60] time: 17.6953, loss: 0.366513
+Denoise Epoch: [ 1] [  42/  60] time: 18.1249, loss: 0.369713
+Denoise Epoch: [ 1] [  43/  60] time: 18.5555, loss: 0.368475
+Denoise Epoch: [ 1] [  44/  60] time: 18.9847, loss: 0.363273
+Denoise Epoch: [ 1] [  45/  60] time: 19.4120, loss: 0.363200
+Denoise Epoch: [ 1] [  46/  60] time: 19.8403, loss: 0.366763
+Denoise Epoch: [ 1] [  47/  60] time: 20.2703, loss: 0.367449
+Denoise Epoch: [ 1] [  48/  60] time: 20.7013, loss: 0.365477
+Denoise Epoch: [ 1] [  49/  60] time: 21.1327, loss: 0.361312
+Denoise Epoch: [ 1] [  50/  60] time: 21.5634, loss: 0.362102
+Denoise Epoch: [ 1] [  51/  60] time: 22.0022, loss: 0.361431
+Denoise Epoch: [ 1] [  52/  60] time: 22.4313, loss: 0.355936
+Denoise Epoch: [ 1] [  53/  60] time: 22.8618, loss: 0.347542
+Denoise Epoch: [ 1] [  54/  60] time: 23.2917, loss: 0.343398
+Denoise Epoch: [ 1] [  55/  60] time: 23.7219, loss: 0.336636
+Denoise Epoch: [ 1] [  56/  60] time: 24.1523, loss: 0.325058
+Denoise Epoch: [ 1] [  57/  60] time: 24.5823, loss: 0.315112
+Denoise Epoch: [ 1] [  58/  60] time: 25.0123, loss: 0.304804
+Denoise Epoch: [ 1] [  59/  60] time: 25.4421, loss: 0.292042
+Denoise Epoch: [ 1] [  60/  60] time: 25.8724, loss: 0.278278
+Finished training for phase Denoise.
+No pretrained model to restore!
+Start training for phase Relight, with start epoch 0 start iter 0 : 
+Relight Epoch: [ 1] [   1/   5] time: 0.5103, loss: 0.648505
+Relight Epoch: [ 1] [   2/   5] time: 0.9976, loss: 0.628707
+Relight Epoch: [ 1] [   3/   5] time: 1.4804, loss: 0.665737
+Relight Epoch: [ 1] [   4/   5] time: 1.9645, loss: 0.671299
+Relight Epoch: [ 1] [   5/   5] time: 2.4497, loss: 0.604841
+Finished training for phase Relight.
+No pretrained model to restore!
+Start training for phase Relight, with start epoch 0 start iter 0 : 
+Relight Epoch: [ 1] [   1/  60] time: 0.4846, loss: 0.332027
+Relight Epoch: [ 1] [   2/  60] time: 0.9687, loss: 0.592304
+Relight Epoch: [ 1] [   3/  60] time: 1.4519, loss: 0.585076
+Relight Epoch: [ 1] [   4/  60] time: 1.9358, loss: 0.606854
+Relight Epoch: [ 1] [   5/  60] time: 2.4189, loss: 0.650611
+Relight Epoch: [ 1] [   6/  60] time: 2.9024, loss: 0.506700
+Relight Epoch: [ 1] [   7/  60] time: 3.3847, loss: 0.640423
+Relight Epoch: [ 1] [   8/  60] time: 3.8685, loss: 0.616994
+Relight Epoch: [ 1] [   9/  60] time: 4.3525, loss: 0.439164
+Relight Epoch: [ 1] [  10/  60] time: 4.8347, loss: 0.439511
+Relight Epoch: [ 1] [  11/  60] time: 5.3297, loss: 0.481218
+Relight Epoch: [ 1] [  12/  60] time: 5.8123, loss: 0.418122
+Relight Epoch: [ 1] [  13/  60] time: 6.2967, loss: 0.497042
+Relight Epoch: [ 1] [  14/  60] time: 6.7790, loss: 0.446626
+Relight Epoch: [ 1] [  15/  60] time: 7.2630, loss: 0.461631
+Relight Epoch: [ 1] [  16/  60] time: 7.7451, loss: 0.505951
+Relight Epoch: [ 1] [  17/  60] time: 8.2287, loss: 0.438542
+Relight Epoch: [ 1] [  18/  60] time: 8.7111, loss: 0.511020
+Relight Epoch: [ 1] [  19/  60] time: 9.1937, loss: 0.441849
+Relight Epoch: [ 1] [  20/  60] time: 9.6761, loss: 0.373096
+Relight Epoch: [ 1] [  21/  60] time: 10.1719, loss: 0.427503
+Relight Epoch: [ 1] [  22/  60] time: 10.6543, loss: 0.428721
+Relight Epoch: [ 1] [  23/  60] time: 11.1400, loss: 0.417522
+Relight Epoch: [ 1] [  24/  60] time: 11.6226, loss: 0.412291
+Relight Epoch: [ 1] [  25/  60] time: 12.1032, loss: 0.408430
+Relight Epoch: [ 1] [  26/  60] time: 12.5842, loss: 0.491987
+Relight Epoch: [ 1] [  27/  60] time: 13.0677, loss: 0.394358
+Relight Epoch: [ 1] [  28/  60] time: 13.5523, loss: 0.479068
+Relight Epoch: [ 1] [  29/  60] time: 14.0361, loss: 0.444351
+Relight Epoch: [ 1] [  30/  60] time: 14.5170, loss: 0.485387
+Relight Epoch: [ 1] [  31/  60] time: 15.0087, loss: 0.457981
+Relight Epoch: [ 1] [  32/  60] time: 15.4890, loss: 0.334417
+Relight Epoch: [ 1] [  33/  60] time: 15.9726, loss: 0.461755
+Relight Epoch: [ 1] [  34/  60] time: 16.4547, loss: 0.461680
+Relight Epoch: [ 1] [  35/  60] time: 16.9360, loss: 0.420060
+Relight Epoch: [ 1] [  36/  60] time: 17.4172, loss: 0.424072
+Relight Epoch: [ 1] [  37/  60] time: 17.8990, loss: 0.424670
+Relight Epoch: [ 1] [  38/  60] time: 18.3838, loss: 0.383695
+Relight Epoch: [ 1] [  39/  60] time: 18.8648, loss: 0.415871
+Relight Epoch: [ 1] [  40/  60] time: 19.3468, loss: 0.394301
+Relight Epoch: [ 1] [  41/  60] time: 19.8413, loss: 0.400982
+Relight Epoch: [ 1] [  42/  60] time: 20.3223, loss: 0.350410
+Relight Epoch: [ 1] [  43/  60] time: 20.8039, loss: 0.338306
+Relight Epoch: [ 1] [  44/  60] time: 21.2872, loss: 0.383003
+Relight Epoch: [ 1] [  45/  60] time: 21.7691, loss: 0.472999
+Relight Epoch: [ 1] [  46/  60] time: 22.2529, loss: 0.457320
+Relight Epoch: [ 1] [  47/  60] time: 22.7361, loss: 0.315316
+Relight Epoch: [ 1] [  48/  60] time: 23.2191, loss: 0.417548
+Relight Epoch: [ 1] [  49/  60] time: 23.7033, loss: 0.491023
+Relight Epoch: [ 1] [  50/  60] time: 24.1860, loss: 0.443505
+Relight Epoch: [ 1] [  51/  60] time: 24.6797, loss: 0.420487
+Relight Epoch: [ 1] [  52/  60] time: 25.1617, loss: 0.336020
+Relight Epoch: [ 1] [  53/  60] time: 25.6441, loss: 0.374077
+Relight Epoch: [ 1] [  54/  60] time: 26.1274, loss: 0.407079
+Relight Epoch: [ 1] [  55/  60] time: 26.6090, loss: 0.411471
+Relight Epoch: [ 1] [  56/  60] time: 27.0914, loss: 0.367424
+Relight Epoch: [ 1] [  57/  60] time: 27.5744, loss: 0.353339
+Relight Epoch: [ 1] [  58/  60] time: 28.0567, loss: 0.349475
+Relight Epoch: [ 1] [  59/  60] time: 28.5406, loss: 0.396090
+Relight Epoch: [ 1] [  60/  60] time: 29.0268, loss: 0.483260
+Finished training for phase Relight.
+BENCH {"model": "R2RNet", "dataset": "LOL-v2-Real", "peak_gpu_gb": 7.65, "unit": "epoch_per_phase", "s_per_iter_phase": {"Decom": 0.393354801666707, "Denoise": 0.43143444833331157, "Relight": 0.4838821183333494}, "val_s": 36.74909029999981, "s_per_iter": 0.436223789444456, "iters_per_epoch": 159, "official_epochs": 20}
+D:\AML_assignment4\models\R2RNet\model.py:93: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  vgg.load_state_dict(torch.load(os.path.join(model_dir, 'vgg16.weight')))
+No pretrained model to restore!
+Start training for phase Decom, with start epoch 0 start iter 0 : 
+Decom Epoch: [ 1] [   1/   5] time: 0.9018, loss: 0.466272
+Decom Epoch: [ 1] [   2/   5] time: 1.3512, loss: 0.460814
+Decom Epoch: [ 1] [   3/   5] time: 1.7853, loss: 0.491993
+Decom Epoch: [ 1] [   4/   5] time: 2.2203, loss: 0.494752
+Decom Epoch: [ 1] [   5/   5] time: 2.6496, loss: 0.474249
+Finished training for phase Decom.
+No pretrained model to restore!
+Start training for phase Decom, with start epoch 0 start iter 0 : 
+Decom Epoch: [ 1] [   1/  60] time: 0.4336, loss: 0.493684
+Decom Epoch: [ 1] [   2/  60] time: 0.8665, loss: 0.460715
+Decom Epoch: [ 1] [   3/  60] time: 1.2977, loss: 0.496157
+Decom Epoch: [ 1] [   4/  60] time: 1.7304, loss: 0.465208
+Decom Epoch: [ 1] [   5/  60] time: 2.1602, loss: 0.440917
+Decom Epoch: [ 1] [   6/  60] time: 2.5922, loss: 0.465502
+Decom Epoch: [ 1] [   7/  60] time: 3.0231, loss: 0.414184
+Decom Epoch: [ 1] [   8/  60] time: 3.4560, loss: 0.473642
+Decom Epoch: [ 1] [   9/  60] time: 3.8919, loss: 0.462223
+Decom Epoch: [ 1] [  10/  60] time: 4.3244, loss: 0.480539
+Decom Epoch: [ 1] [  11/  60] time: 4.7844, loss: 0.522104
+Decom Epoch: [ 1] [  12/  60] time: 5.2200, loss: 0.436360
+Decom Epoch: [ 1] [  13/  60] time: 5.6526, loss: 0.535852
+Decom Epoch: [ 1] [  14/  60] time: 6.0815, loss: 0.457838
+Decom Epoch: [ 1] [  15/  60] time: 6.5142, loss: 0.483527
+Decom Epoch: [ 1] [  16/  60] time: 6.9444, loss: 0.571352
+Decom Epoch: [ 1] [  17/  60] time: 7.3736, loss: 0.557770
+Decom Epoch: [ 1] [  18/  60] time: 7.8036, loss: 0.554810
+Decom Epoch: [ 1] [  19/  60] time: 8.2350, loss: 0.652148
+Decom Epoch: [ 1] [  20/  60] time: 8.6681, loss: 0.468056
+Decom Epoch: [ 1] [  21/  60] time: 9.1092, loss: 0.520135
+Decom Epoch: [ 1] [  22/  60] time: 9.5390, loss: 0.510926
+Decom Epoch: [ 1] [  23/  60] time: 9.9707, loss: 0.431845
+Decom Epoch: [ 1] [  24/  60] time: 10.4011, loss: 0.585670
+Decom Epoch: [ 1] [  25/  60] time: 10.8309, loss: 0.408224
+Decom Epoch: [ 1] [  26/  60] time: 11.2649, loss: 0.644818
+Decom Epoch: [ 1] [  27/  60] time: 11.6989, loss: 0.639576
+Decom Epoch: [ 1] [  28/  60] time: 12.1299, loss: 0.626333
+Decom Epoch: [ 1] [  29/  60] time: 12.5675, loss: 0.660902
+Decom Epoch: [ 1] [  30/  60] time: 12.9978, loss: 0.620933
+Decom Epoch: [ 1] [  31/  60] time: 13.4383, loss: 0.687956
+Decom Epoch: [ 1] [  32/  60] time: 13.8697, loss: 0.603963
+Decom Epoch: [ 1] [  33/  60] time: 14.3013, loss: 0.665484
+Decom Epoch: [ 1] [  34/  60] time: 14.7322, loss: 0.605569
+Decom Epoch: [ 1] [  35/  60] time: 15.1633, loss: 0.632416
+Decom Epoch: [ 1] [  36/  60] time: 15.5987, loss: 0.597019
+Decom Epoch: [ 1] [  37/  60] time: 16.0286, loss: 0.553942
+Decom Epoch: [ 1] [  38/  60] time: 16.4588, loss: 0.624061
+Decom Epoch: [ 1] [  39/  60] time: 16.8947, loss: 0.644234
+Decom Epoch: [ 1] [  40/  60] time: 17.3249, loss: 0.558118
+Decom Epoch: [ 1] [  41/  60] time: 17.7644, loss: 0.636238
+Decom Epoch: [ 1] [  42/  60] time: 18.1949, loss: 0.674077
+Decom Epoch: [ 1] [  43/  60] time: 18.6279, loss: 0.694440
+Decom Epoch: [ 1] [  44/  60] time: 19.0579, loss: 0.655912
+Decom Epoch: [ 1] [  45/  60] time: 19.4883, loss: 0.602800
+Decom Epoch: [ 1] [  46/  60] time: 19.9180, loss: 0.614555
+Decom Epoch: [ 1] [  47/  60] time: 20.3485, loss: 0.588241
+Decom Epoch: [ 1] [  48/  60] time: 20.7760, loss: 0.576165
+Decom Epoch: [ 1] [  49/  60] time: 21.2041, loss: 0.570267
+Decom Epoch: [ 1] [  50/  60] time: 21.6384, loss: 0.593011
+Decom Epoch: [ 1] [  51/  60] time: 22.0764, loss: 0.489086
+Decom Epoch: [ 1] [  52/  60] time: 22.5072, loss: 0.585861
+Decom Epoch: [ 1] [  53/  60] time: 22.9411, loss: 0.647905
+Decom Epoch: [ 1] [  54/  60] time: 23.3695, loss: 0.551025
+Decom Epoch: [ 1] [  55/  60] time: 23.8036, loss: 0.583714
+Decom Epoch: [ 1] [  56/  60] time: 24.2358, loss: 0.582886
+Decom Epoch: [ 1] [  57/  60] time: 24.6670, loss: 0.640394
+Decom Epoch: [ 1] [  58/  60] time: 25.0998, loss: 0.555615
+Decom Epoch: [ 1] [  59/  60] time: 25.5348, loss: 0.597912
+Decom Epoch: [ 1] [  60/  60] time: 25.9659, loss: 0.562227
+Finished training for phase Decom.
+No pretrained model to restore!
+Start training for phase Denoise, with start epoch 0 start iter 0 : 
+Denoise Epoch: [ 1] [   1/   5] time: 0.5025, loss: 0.509561
+Denoise Epoch: [ 1] [   2/   5] time: 0.9739, loss: 0.507855
+Denoise Epoch: [ 1] [   3/   5] time: 1.4486, loss: 0.506157
+Denoise Epoch: [ 1] [   4/   5] time: 1.9195, loss: 0.504497
+Denoise Epoch: [ 1] [   5/   5] time: 2.3919, loss: 0.502822
+Finished training for phase Denoise.
+No pretrained model to restore!
+Start training for phase Denoise, with start epoch 0 start iter 0 : 
+Denoise Epoch: [ 1] [   1/  60] time: 0.4724, loss: 0.501141
+Denoise Epoch: [ 1] [   2/  60] time: 0.9447, loss: 0.499314
+Denoise Epoch: [ 1] [   3/  60] time: 1.4210, loss: 0.497423
+Denoise Epoch: [ 1] [   4/  60] time: 1.8991, loss: 0.495134
+Denoise Epoch: [ 1] [   5/  60] time: 2.3711, loss: 0.492324
+Denoise Epoch: [ 1] [   6/  60] time: 2.8438, loss: 0.488867
+Denoise Epoch: [ 1] [   7/  60] time: 3.3175, loss: 0.484935
+Denoise Epoch: [ 1] [   8/  60] time: 3.7906, loss: 0.480082
+Denoise Epoch: [ 1] [   9/  60] time: 4.2614, loss: 0.474020
+Denoise Epoch: [ 1] [  10/  60] time: 4.7339, loss: 0.467072
+Denoise Epoch: [ 1] [  11/  60] time: 5.2177, loss: 0.457991
+Denoise Epoch: [ 1] [  12/  60] time: 5.6896, loss: 0.446919
+Denoise Epoch: [ 1] [  13/  60] time: 6.1606, loss: 0.433443
+Denoise Epoch: [ 1] [  14/  60] time: 6.6342, loss: 0.417042
+Denoise Epoch: [ 1] [  15/  60] time: 7.1038, loss: 0.396907
+Denoise Epoch: [ 1] [  16/  60] time: 7.5741, loss: 0.371543
+Denoise Epoch: [ 1] [  17/  60] time: 8.0481, loss: 0.381594
+Denoise Epoch: [ 1] [  18/  60] time: 8.5198, loss: 0.397814
+Denoise Epoch: [ 1] [  19/  60] time: 8.9916, loss: 0.398936
+Denoise Epoch: [ 1] [  20/  60] time: 9.4629, loss: 0.390280
+Denoise Epoch: [ 1] [  21/  60] time: 9.9405, loss: 0.375799
+Denoise Epoch: [ 1] [  22/  60] time: 10.4107, loss: 0.360859
+Denoise Epoch: [ 1] [  23/  60] time: 10.8802, loss: 0.370790
+Denoise Epoch: [ 1] [  24/  60] time: 11.3506, loss: 0.375868
+Denoise Epoch: [ 1] [  25/  60] time: 11.8198, loss: 0.377265
+Denoise Epoch: [ 1] [  26/  60] time: 12.2938, loss: 0.375319
+Denoise Epoch: [ 1] [  27/  60] time: 12.7662, loss: 0.370785
+Denoise Epoch: [ 1] [  28/  60] time: 13.2384, loss: 0.363439
+Denoise Epoch: [ 1] [  29/  60] time: 13.7111, loss: 0.367029
+Denoise Epoch: [ 1] [  30/  60] time: 14.1831, loss: 0.373061
+Denoise Epoch: [ 1] [  31/  60] time: 14.6664, loss: 0.373155
+Denoise Epoch: [ 1] [  32/  60] time: 15.1418, loss: 0.368283
+Denoise Epoch: [ 1] [  33/  60] time: 15.6137, loss: 0.360525
+Denoise Epoch: [ 1] [  34/  60] time: 16.0849, loss: 0.365802
+Denoise Epoch: [ 1] [  35/  60] time: 16.5579, loss: 0.368653
+Denoise Epoch: [ 1] [  36/  60] time: 17.0303, loss: 0.368381
+Denoise Epoch: [ 1] [  37/  60] time: 17.5008, loss: 0.365355
+Denoise Epoch: [ 1] [  38/  60] time: 17.9724, loss: 0.360355
+Denoise Epoch: [ 1] [  39/  60] time: 18.4441, loss: 0.367057
+Denoise Epoch: [ 1] [  40/  60] time: 18.9147, loss: 0.369808
+Denoise Epoch: [ 1] [  41/  60] time: 19.3987, loss: 0.367978
+Denoise Epoch: [ 1] [  42/  60] time: 19.8720, loss: 0.362270
+Denoise Epoch: [ 1] [  43/  60] time: 20.3459, loss: 0.364541
+Denoise Epoch: [ 1] [  44/  60] time: 20.8169, loss: 0.368540
+Denoise Epoch: [ 1] [  45/  60] time: 21.2880, loss: 0.369387
+Denoise Epoch: [ 1] [  46/  60] time: 21.7580, loss: 0.367551
+Denoise Epoch: [ 1] [  47/  60] time: 22.2291, loss: 0.363190
+Denoise Epoch: [ 1] [  48/  60] time: 22.6982, loss: 0.362475
+Denoise Epoch: [ 1] [  49/  60] time: 23.1700, loss: 0.364707
+Denoise Epoch: [ 1] [  50/  60] time: 23.6442, loss: 0.361455
+Denoise Epoch: [ 1] [  51/  60] time: 24.1231, loss: 0.353862
+Denoise Epoch: [ 1] [  52/  60] time: 24.5954, loss: 0.350792
+Denoise Epoch: [ 1] [  53/  60] time: 25.0676, loss: 0.346351
+Denoise Epoch: [ 1] [  54/  60] time: 25.5390, loss: 0.336793
+Denoise Epoch: [ 1] [  55/  60] time: 26.0130, loss: 0.325303
+Denoise Epoch: [ 1] [  56/  60] time: 26.4862, loss: 0.317361
+Denoise Epoch: [ 1] [  57/  60] time: 26.9589, loss: 0.306037
+Denoise Epoch: [ 1] [  58/  60] time: 27.4347, loss: 0.293355
+Denoise Epoch: [ 1] [  59/  60] time: 27.9074, loss: 0.282335
+Denoise Epoch: [ 1] [  60/  60] time: 28.3795, loss: 0.269437
+Finished training for phase Denoise.
+No pretrained model to restore!
+Start training for phase Relight, with start epoch 0 start iter 0 : 
+Relight Epoch: [ 1] [   1/   5] time: 0.5388, loss: 0.263293
+Relight Epoch: [ 1] [   2/   5] time: 1.0659, loss: 0.172072
+Relight Epoch: [ 1] [   3/   5] time: 1.5933, loss: 0.257549
+Relight Epoch: [ 1] [   4/   5] time: 2.1190, loss: 0.393920
+Relight Epoch: [ 1] [   5/   5] time: 2.6443, loss: 0.270309
+Finished training for phase Relight.
+No pretrained model to restore!
+Start training for phase Relight, with start epoch 0 start iter 0 : 
+Relight Epoch: [ 1] [   1/  60] time: 0.5274, loss: 0.365643
+Relight Epoch: [ 1] [   2/  60] time: 1.0513, loss: 0.386541
+Relight Epoch: [ 1] [   3/  60] time: 1.5793, loss: 0.270805
+Relight Epoch: [ 1] [   4/  60] time: 2.1085, loss: 0.185272
+Relight Epoch: [ 1] [   5/  60] time: 2.6330, loss: 0.297027
+Relight Epoch: [ 1] [   6/  60] time: 3.1595, loss: 0.177698
+Relight Epoch: [ 1] [   7/  60] time: 3.6843, loss: 0.189473
+Relight Epoch: [ 1] [   8/  60] time: 4.2113, loss: 0.220431
+Relight Epoch: [ 1] [   9/  60] time: 4.7375, loss: 0.313941
+Relight Epoch: [ 1] [  10/  60] time: 5.2633, loss: 0.281066
+Relight Epoch: [ 1] [  11/  60] time: 5.7982, loss: 0.347886
+Relight Epoch: [ 1] [  12/  60] time: 6.3237, loss: 0.214417
+Relight Epoch: [ 1] [  13/  60] time: 6.8484, loss: 0.252308
+Relight Epoch: [ 1] [  14/  60] time: 7.3749, loss: 0.283677
+Relight Epoch: [ 1] [  15/  60] time: 7.9005, loss: 0.356922
+Relight Epoch: [ 1] [  16/  60] time: 8.4250, loss: 0.265397
+Relight Epoch: [ 1] [  17/  60] time: 8.9496, loss: 0.316238
+Relight Epoch: [ 1] [  18/  60] time: 9.4751, loss: 0.180319
+Relight Epoch: [ 1] [  19/  60] time: 9.9999, loss: 0.230134
+Relight Epoch: [ 1] [  20/  60] time: 10.5277, loss: 0.209429
+Relight Epoch: [ 1] [  21/  60] time: 11.0610, loss: 0.136662
+Relight Epoch: [ 1] [  22/  60] time: 11.5888, loss: 0.274395
+Relight Epoch: [ 1] [  23/  60] time: 12.1193, loss: 0.141744
+Relight Epoch: [ 1] [  24/  60] time: 12.6513, loss: 0.298641
+Relight Epoch: [ 1] [  25/  60] time: 13.1837, loss: 0.389763
+Relight Epoch: [ 1] [  26/  60] time: 13.7219, loss: 0.474802
+Relight Epoch: [ 1] [  27/  60] time: 14.2674, loss: 0.558771
+Relight Epoch: [ 1] [  28/  60] time: 14.8046, loss: 0.345843
+Relight Epoch: [ 1] [  29/  60] time: 15.3396, loss: 0.531534
+Relight Epoch: [ 1] [  30/  60] time: 15.8726, loss: 0.476960
+Relight Epoch: [ 1] [  31/  60] time: 16.4151, loss: 0.407368
+Relight Epoch: [ 1] [  32/  60] time: 16.9437, loss: 0.429378
+Relight Epoch: [ 1] [  33/  60] time: 17.4774, loss: 0.438600
+Relight Epoch: [ 1] [  34/  60] time: 18.0076, loss: 0.343922
+Relight Epoch: [ 1] [  35/  60] time: 18.5383, loss: 0.357740
+Relight Epoch: [ 1] [  36/  60] time: 19.0641, loss: 0.381735
+Relight Epoch: [ 1] [  37/  60] time: 19.5919, loss: 0.307606
+Relight Epoch: [ 1] [  38/  60] time: 20.1192, loss: 0.456378
+Relight Epoch: [ 1] [  39/  60] time: 20.6466, loss: 0.521872
+Relight Epoch: [ 1] [  40/  60] time: 21.1745, loss: 0.524604
+Relight Epoch: [ 1] [  41/  60] time: 21.7120, loss: 0.433847
+Relight Epoch: [ 1] [  42/  60] time: 22.2407, loss: 0.408587
+Relight Epoch: [ 1] [  43/  60] time: 22.7702, loss: 0.441147
+Relight Epoch: [ 1] [  44/  60] time: 23.2968, loss: 0.372252
+Relight Epoch: [ 1] [  45/  60] time: 23.8229, loss: 0.509215
+Relight Epoch: [ 1] [  46/  60] time: 24.3526, loss: 0.471618
+Relight Epoch: [ 1] [  47/  60] time: 24.8831, loss: 0.413055
+Relight Epoch: [ 1] [  48/  60] time: 25.4125, loss: 0.393277
+Relight Epoch: [ 1] [  49/  60] time: 25.9393, loss: 0.356420
+Relight Epoch: [ 1] [  50/  60] time: 26.4693, loss: 0.417531
+Relight Epoch: [ 1] [  51/  60] time: 27.0099, loss: 0.360199
+Relight Epoch: [ 1] [  52/  60] time: 27.5364, loss: 0.372842
+Relight Epoch: [ 1] [  53/  60] time: 28.0868, loss: 0.390181
+Relight Epoch: [ 1] [  54/  60] time: 28.6126, loss: 0.446076
+Relight Epoch: [ 1] [  55/  60] time: 29.1407, loss: 0.431100
+Relight Epoch: [ 1] [  56/  60] time: 29.6659, loss: 0.304739
+Relight Epoch: [ 1] [  57/  60] time: 30.1911, loss: 0.381954
+Relight Epoch: [ 1] [  58/  60] time: 30.7184, loss: 0.392791
+Relight Epoch: [ 1] [  59/  60] time: 31.2461, loss: 0.411279
+Relight Epoch: [ 1] [  60/  60] time: 31.7743, loss: 0.305331
+Finished training for phase Relight.
+BENCH {"model": "R2RNet", "dataset": "SDSD-indoor", "peak_gpu_gb": 7.65, "unit": "epoch_per_phase", "s_per_iter_phase": {"Decom": 0.43287806666661105, "Denoise": 0.47310105666662516, "Relight": 0.529676326666716}, "val_s": 2813.8717755, "s_per_iter": 0.4785518166666507, "iters_per_epoch": 376, "official_epochs": 20}
+D:\AML_assignment4\models\R2RNet\model.py:93: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  vgg.load_state_dict(torch.load(os.path.join(model_dir, 'vgg16.weight')))
+No pretrained model to restore!
+Start training for phase Decom, with start epoch 0 start iter 0 : 
+Decom Epoch: [ 1] [   1/   5] time: 1.5102, loss: 0.543739
+Decom Epoch: [ 1] [   2/   5] time: 2.5404, loss: 0.424799
+Decom Epoch: [ 1] [   3/   5] time: 3.5608, loss: 0.427457
+Decom Epoch: [ 1] [   4/   5] time: 4.5850, loss: 0.417533
+Decom Epoch: [ 1] [   5/   5] time: 5.6069, loss: 0.543594
+Finished training for phase Decom.
+No pretrained model to restore!
+Start training for phase Decom, with start epoch 0 start iter 0 : 
+Decom Epoch: [ 1] [   1/  60] time: 1.0175, loss: 0.346982
+Decom Epoch: [ 1] [   2/  60] time: 2.0240, loss: 0.386263
+Decom Epoch: [ 1] [   3/  60] time: 3.0411, loss: 0.501914
+Decom Epoch: [ 1] [   4/  60] time: 4.0618, loss: 0.838639
+Decom Epoch: [ 1] [   5/  60] time: 5.0766, loss: 0.554016
+Decom Epoch: [ 1] [   6/  60] time: 6.0930, loss: 0.425800
+Decom Epoch: [ 1] [   7/  60] time: 7.1375, loss: 0.433404
+Decom Epoch: [ 1] [   8/  60] time: 8.1626, loss: 0.565073
+Decom Epoch: [ 1] [   9/  60] time: 9.2058, loss: 0.454924
+Decom Epoch: [ 1] [  10/  60] time: 10.2463, loss: 0.458279
+Decom Epoch: [ 1] [  11/  60] time: 11.2839, loss: 0.490056
+Decom Epoch: [ 1] [  12/  60] time: 12.3076, loss: 0.579765
+Decom Epoch: [ 1] [  13/  60] time: 13.3289, loss: 0.515227
+Decom Epoch: [ 1] [  14/  60] time: 14.3442, loss: 0.521157
+Decom Epoch: [ 1] [  15/  60] time: 15.3882, loss: 0.536924
+Decom Epoch: [ 1] [  16/  60] time: 16.4098, loss: 0.588980
+Decom Epoch: [ 1] [  17/  60] time: 17.4355, loss: 0.484418
+Decom Epoch: [ 1] [  18/  60] time: 18.4700, loss: 0.486675
+Decom Epoch: [ 1] [  19/  60] time: 19.4801, loss: 0.580439
+Decom Epoch: [ 1] [  20/  60] time: 20.4894, loss: 0.404668
+Decom Epoch: [ 1] [  21/  60] time: 21.5213, loss: 0.550186
+Decom Epoch: [ 1] [  22/  60] time: 22.5630, loss: 0.492222
+Decom Epoch: [ 1] [  23/  60] time: 23.5846, loss: 0.559806
+Decom Epoch: [ 1] [  24/  60] time: 24.6080, loss: 0.531420
+Decom Epoch: [ 1] [  25/  60] time: 25.6487, loss: 0.516636
+Decom Epoch: [ 1] [  26/  60] time: 26.6746, loss: 0.527905
+Decom Epoch: [ 1] [  27/  60] time: 27.6905, loss: 0.551692
+Decom Epoch: [ 1] [  28/  60] time: 28.7342, loss: 0.611225
+Decom Epoch: [ 1] [  29/  60] time: 29.7577, loss: 0.485688
+Decom Epoch: [ 1] [  30/  60] time: 30.7627, loss: 0.388725
+Decom Epoch: [ 1] [  31/  60] time: 31.7921, loss: 0.607897
+Decom Epoch: [ 1] [  32/  60] time: 32.8167, loss: 0.636615
+Decom Epoch: [ 1] [  33/  60] time: 33.8572, loss: 0.472973
+Decom Epoch: [ 1] [  34/  60] time: 34.8728, loss: 0.452959
+Decom Epoch: [ 1] [  35/  60] time: 35.8902, loss: 0.542016
+Decom Epoch: [ 1] [  36/  60] time: 36.9195, loss: 0.439717
+Decom Epoch: [ 1] [  37/  60] time: 37.9457, loss: 0.522574
+Decom Epoch: [ 1] [  38/  60] time: 38.9770, loss: 0.505376
+Decom Epoch: [ 1] [  39/  60] time: 39.9952, loss: 0.451772
+Decom Epoch: [ 1] [  40/  60] time: 41.0116, loss: 0.547962
+Decom Epoch: [ 1] [  41/  60] time: 42.0662, loss: 0.570054
+Decom Epoch: [ 1] [  42/  60] time: 43.0878, loss: 0.627577
+Decom Epoch: [ 1] [  43/  60] time: 44.1200, loss: 0.611051
+Decom Epoch: [ 1] [  44/  60] time: 45.1398, loss: 0.509630
+Decom Epoch: [ 1] [  45/  60] time: 46.1591, loss: 0.447415
+Decom Epoch: [ 1] [  46/  60] time: 47.1864, loss: 0.484019
+Decom Epoch: [ 1] [  47/  60] time: 48.2162, loss: 0.508524
+Decom Epoch: [ 1] [  48/  60] time: 49.2321, loss: 0.635950
+Decom Epoch: [ 1] [  49/  60] time: 50.2646, loss: 0.488515
+Decom Epoch: [ 1] [  50/  60] time: 51.3103, loss: 0.499728
+Decom Epoch: [ 1] [  51/  60] time: 52.3493, loss: 0.593971
+Decom Epoch: [ 1] [  52/  60] time: 53.3605, loss: 0.520045
+Decom Epoch: [ 1] [  53/  60] time: 54.3814, loss: 0.495958
+Decom Epoch: [ 1] [  54/  60] time: 55.4279, loss: 0.483472
+Decom Epoch: [ 1] [  55/  60] time: 56.4720, loss: 0.692567
+Decom Epoch: [ 1] [  56/  60] time: 57.5108, loss: 0.405764
+Decom Epoch: [ 1] [  57/  60] time: 58.5399, loss: 0.633490
+Decom Epoch: [ 1] [  58/  60] time: 59.5583, loss: 0.570394
+Decom Epoch: [ 1] [  59/  60] time: 60.5740, loss: 0.506424
+Decom Epoch: [ 1] [  60/  60] time: 61.5967, loss: 0.467704
+Finished training for phase Decom.
+No pretrained model to restore!
+Start training for phase Denoise, with start epoch 0 start iter 0 : 
+Denoise Epoch: [ 1] [   1/   5] time: 1.0839, loss: 0.526189
+Denoise Epoch: [ 1] [   2/   5] time: 2.1329, loss: 0.524430
+Denoise Epoch: [ 1] [   3/   5] time: 3.1936, loss: 0.522703
+Denoise Epoch: [ 1] [   4/   5] time: 4.2560, loss: 0.520666
+Denoise Epoch: [ 1] [   5/   5] time: 5.3104, loss: 0.518876
+Finished training for phase Denoise.
+No pretrained model to restore!
+Start training for phase Denoise, with start epoch 0 start iter 0 : 
+Denoise Epoch: [ 1] [   1/  60] time: 1.0556, loss: 0.517092
+Denoise Epoch: [ 1] [   2/  60] time: 2.1085, loss: 0.515197
+Denoise Epoch: [ 1] [   3/  60] time: 3.1718, loss: 0.513221
+Denoise Epoch: [ 1] [   4/  60] time: 4.2286, loss: 0.510890
+Denoise Epoch: [ 1] [   5/  60] time: 5.2877, loss: 0.508053
+Denoise Epoch: [ 1] [   6/  60] time: 6.3440, loss: 0.504636
+Denoise Epoch: [ 1] [   7/  60] time: 7.4075, loss: 0.500706
+Denoise Epoch: [ 1] [   8/  60] time: 8.4806, loss: 0.495615
+Denoise Epoch: [ 1] [   9/  60] time: 9.5478, loss: 0.489391
+Denoise Epoch: [ 1] [  10/  60] time: 10.6211, loss: 0.482075
+Denoise Epoch: [ 1] [  11/  60] time: 11.6824, loss: 0.472566
+Denoise Epoch: [ 1] [  12/  60] time: 12.7500, loss: 0.461129
+Denoise Epoch: [ 1] [  13/  60] time: 13.8154, loss: 0.447276
+Denoise Epoch: [ 1] [  14/  60] time: 14.8745, loss: 0.429982
+Denoise Epoch: [ 1] [  15/  60] time: 15.9528, loss: 0.409399
+Denoise Epoch: [ 1] [  16/  60] time: 17.0167, loss: 0.383161
+Denoise Epoch: [ 1] [  17/  60] time: 18.0748, loss: 0.402165
+Denoise Epoch: [ 1] [  18/  60] time: 19.1459, loss: 0.417820
+Denoise Epoch: [ 1] [  19/  60] time: 20.1999, loss: 0.418681
+Denoise Epoch: [ 1] [  20/  60] time: 21.2480, loss: 0.409896
+Denoise Epoch: [ 1] [  21/  60] time: 22.3233, loss: 0.394950
+Denoise Epoch: [ 1] [  22/  60] time: 23.4019, loss: 0.377246
+Denoise Epoch: [ 1] [  23/  60] time: 24.4586, loss: 0.389129
+Denoise Epoch: [ 1] [  24/  60] time: 25.5278, loss: 0.399524
+Denoise Epoch: [ 1] [  25/  60] time: 26.5933, loss: 0.405324
+Denoise Epoch: [ 1] [  26/  60] time: 27.6575, loss: 0.407736
+Denoise Epoch: [ 1] [  27/  60] time: 28.7163, loss: 0.407761
+Denoise Epoch: [ 1] [  28/  60] time: 29.7979, loss: 0.405785
+Denoise Epoch: [ 1] [  29/  60] time: 30.8647, loss: 0.401581
+Denoise Epoch: [ 1] [  30/  60] time: 31.9219, loss: 0.395014
+Denoise Epoch: [ 1] [  31/  60] time: 32.9883, loss: 0.386280
+Denoise Epoch: [ 1] [  32/  60] time: 34.0516, loss: 0.376175
+Denoise Epoch: [ 1] [  33/  60] time: 35.1402, loss: 0.386487
+Denoise Epoch: [ 1] [  34/  60] time: 36.2015, loss: 0.392800
+Denoise Epoch: [ 1] [  35/  60] time: 37.2640, loss: 0.393050
+Denoise Epoch: [ 1] [  36/  60] time: 38.3358, loss: 0.387988
+Denoise Epoch: [ 1] [  37/  60] time: 39.4075, loss: 0.379088
+Denoise Epoch: [ 1] [  38/  60] time: 40.4703, loss: 0.380327
+Denoise Epoch: [ 1] [  39/  60] time: 41.5340, loss: 0.385850
+Denoise Epoch: [ 1] [  40/  60] time: 42.5891, loss: 0.388315
+Denoise Epoch: [ 1] [  41/  60] time: 43.6688, loss: 0.388046
+Denoise Epoch: [ 1] [  42/  60] time: 44.7282, loss: 0.385420
+Denoise Epoch: [ 1] [  43/  60] time: 45.8008, loss: 0.380708
+Denoise Epoch: [ 1] [  44/  60] time: 46.8690, loss: 0.376530
+Denoise Epoch: [ 1] [  45/  60] time: 47.9265, loss: 0.382474
+Denoise Epoch: [ 1] [  46/  60] time: 49.0014, loss: 0.385051
+Denoise Epoch: [ 1] [  47/  60] time: 50.0666, loss: 0.383072
+Denoise Epoch: [ 1] [  48/  60] time: 51.1234, loss: 0.378090
+Denoise Epoch: [ 1] [  49/  60] time: 52.1778, loss: 0.377394
+Denoise Epoch: [ 1] [  50/  60] time: 53.2449, loss: 0.379505
+Denoise Epoch: [ 1] [  51/  60] time: 54.3168, loss: 0.376496
+Denoise Epoch: [ 1] [  52/  60] time: 55.3702, loss: 0.369150
+Denoise Epoch: [ 1] [  53/  60] time: 56.4222, loss: 0.360823
+Denoise Epoch: [ 1] [  54/  60] time: 57.4946, loss: 0.355010
+Denoise Epoch: [ 1] [  55/  60] time: 58.5794, loss: 0.349374
+Denoise Epoch: [ 1] [  56/  60] time: 59.6529, loss: 0.340318
+Denoise Epoch: [ 1] [  57/  60] time: 60.7184, loss: 0.327825
+Denoise Epoch: [ 1] [  58/  60] time: 61.7731, loss: 0.315607
+Denoise Epoch: [ 1] [  59/  60] time: 62.8258, loss: 0.305397
+Denoise Epoch: [ 1] [  60/  60] time: 63.8920, loss: 0.294004
+Finished training for phase Denoise.
+No pretrained model to restore!
+Start training for phase Relight, with start epoch 0 start iter 0 : 
+Relight Epoch: [ 1] [   1/   5] time: 1.1234, loss: 0.467501
+Relight Epoch: [ 1] [   2/   5] time: 2.2316, loss: 0.393136
+Relight Epoch: [ 1] [   3/   5] time: 3.3487, loss: 0.343873
+Relight Epoch: [ 1] [   4/   5] time: 4.4644, loss: 0.544184
+Relight Epoch: [ 1] [   5/   5] time: 5.5781, loss: 0.561501
+Finished training for phase Relight.
+No pretrained model to restore!
+Start training for phase Relight, with start epoch 0 start iter 0 : 
+Relight Epoch: [ 1] [   1/  60] time: 1.1092, loss: 0.417227
+Relight Epoch: [ 1] [   2/  60] time: 2.2159, loss: 0.387596
+Relight Epoch: [ 1] [   3/  60] time: 3.3328, loss: 0.510547
+Relight Epoch: [ 1] [   4/  60] time: 4.4409, loss: 0.633234
+Relight Epoch: [ 1] [   5/  60] time: 5.5502, loss: 0.293777
+Relight Epoch: [ 1] [   6/  60] time: 6.6557, loss: 0.446956
+Relight Epoch: [ 1] [   7/  60] time: 7.7720, loss: 0.470033
+Relight Epoch: [ 1] [   8/  60] time: 8.8960, loss: 0.361528
+Relight Epoch: [ 1] [   9/  60] time: 10.0152, loss: 0.272473
+Relight Epoch: [ 1] [  10/  60] time: 11.1371, loss: 0.426485
+Relight Epoch: [ 1] [  11/  60] time: 12.2541, loss: 0.349904
+Relight Epoch: [ 1] [  12/  60] time: 13.3746, loss: 0.409765
+Relight Epoch: [ 1] [  13/  60] time: 14.4907, loss: 0.333014
+Relight Epoch: [ 1] [  14/  60] time: 15.6061, loss: 0.423998
+Relight Epoch: [ 1] [  15/  60] time: 16.7338, loss: 0.443539
+Relight Epoch: [ 1] [  16/  60] time: 17.8504, loss: 0.387514
+Relight Epoch: [ 1] [  17/  60] time: 18.9644, loss: 0.338052
+Relight Epoch: [ 1] [  18/  60] time: 20.0852, loss: 0.343234
+Relight Epoch: [ 1] [  19/  60] time: 21.1900, loss: 0.413509
+Relight Epoch: [ 1] [  20/  60] time: 22.2939, loss: 0.383459
+Relight Epoch: [ 1] [  21/  60] time: 23.4167, loss: 0.472154
+Relight Epoch: [ 1] [  22/  60] time: 24.5439, loss: 0.325239
+Relight Epoch: [ 1] [  23/  60] time: 25.6536, loss: 0.388976
+Relight Epoch: [ 1] [  24/  60] time: 26.7643, loss: 0.316049
+Relight Epoch: [ 1] [  25/  60] time: 27.8878, loss: 0.348808
+Relight Epoch: [ 1] [  26/  60] time: 29.0010, loss: 0.314436
+Relight Epoch: [ 1] [  27/  60] time: 30.1106, loss: 0.393791
+Relight Epoch: [ 1] [  28/  60] time: 31.2465, loss: 0.419664
+Relight Epoch: [ 1] [  29/  60] time: 32.3650, loss: 0.434751
+Relight Epoch: [ 1] [  30/  60] time: 33.4721, loss: 0.337086
+Relight Epoch: [ 1] [  31/  60] time: 34.5975, loss: 0.357508
+Relight Epoch: [ 1] [  32/  60] time: 35.7145, loss: 0.342726
+Relight Epoch: [ 1] [  33/  60] time: 36.8457, loss: 0.285409
+Relight Epoch: [ 1] [  34/  60] time: 37.9569, loss: 0.440564
+Relight Epoch: [ 1] [  35/  60] time: 39.0740, loss: 0.375387
+Relight Epoch: [ 1] [  36/  60] time: 40.1952, loss: 0.394223
+Relight Epoch: [ 1] [  37/  60] time: 41.3212, loss: 0.328400
+Relight Epoch: [ 1] [  38/  60] time: 42.4378, loss: 0.368987
+Relight Epoch: [ 1] [  39/  60] time: 43.5497, loss: 0.420095
+Relight Epoch: [ 1] [  40/  60] time: 44.6639, loss: 0.356259
+Relight Epoch: [ 1] [  41/  60] time: 45.7962, loss: 0.398221
+Relight Epoch: [ 1] [  42/  60] time: 46.9068, loss: 0.375597
+Relight Epoch: [ 1] [  43/  60] time: 48.0295, loss: 0.494159
+Relight Epoch: [ 1] [  44/  60] time: 49.1415, loss: 0.365177
+Relight Epoch: [ 1] [  45/  60] time: 50.2499, loss: 0.411811
+Relight Epoch: [ 1] [  46/  60] time: 51.3716, loss: 0.485561
+Relight Epoch: [ 1] [  47/  60] time: 52.4877, loss: 0.454306
+Relight Epoch: [ 1] [  48/  60] time: 53.6012, loss: 0.322047
+Relight Epoch: [ 1] [  49/  60] time: 54.7133, loss: 0.327917
+Relight Epoch: [ 1] [  50/  60] time: 55.8394, loss: 0.389261
+Relight Epoch: [ 1] [  51/  60] time: 56.9594, loss: 0.214113
+Relight Epoch: [ 1] [  52/  60] time: 58.0665, loss: 0.350613
+Relight Epoch: [ 1] [  53/  60] time: 59.2071, loss: 0.333846
+Relight Epoch: [ 1] [  54/  60] time: 60.3420, loss: 0.408539
+Relight Epoch: [ 1] [  55/  60] time: 61.4738, loss: 0.408847
+Relight Epoch: [ 1] [  56/  60] time: 62.6011, loss: 0.370062
+Relight Epoch: [ 1] [  57/  60] time: 63.7194, loss: 0.325193
+Relight Epoch: [ 1] [  58/  60] time: 64.8437, loss: 0.389489
+Relight Epoch: [ 1] [  59/  60] time: 65.9582, loss: 0.304528
+Relight Epoch: [ 1] [  60/  60] time: 67.0751, loss: 0.309572
+Finished training for phase Relight.
+BENCH {"model": "R2RNet", "dataset": "UHD-LL", "peak_gpu_gb": 13.99, "unit": "epoch_per_phase", "s_per_iter_phase": {"Decom": 1.0268436266667171, "Denoise": 1.065081529999952, "Relight": 1.1181288233333058}, "val_s": 11531.989678599995, "s_per_iter": 1.070017993333325, "iters_per_epoch": 475, "official_epochs": 20}
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+D:\AML_assignment4\scripts\train_lyt.py:52: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+BENCH {"model": "LYT-Net", "dataset": "LOL-v2-Real", "peak_gpu_gb": 1.92, "unit": "epoch", "s_per_iter": 0.08787230234112794, "iters_per_epoch": 639, "val_s": 6.66929259999597, "official_epochs": 1500}
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+D:\AML_assignment4\scripts\train_lyt.py:52: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+BENCH {"model": "LYT-Net", "dataset": "SDSD-indoor", "peak_gpu_gb": 2.25, "unit": "epoch", "s_per_iter": 0.0913763939799452, "iters_per_epoch": 1505, "val_s": 44.995212099995115, "official_epochs": 1500}
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+D:\AML_assignment4\scripts\train_lyt.py:52: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+BENCH {"model": "LYT-Net", "dataset": "UHD-LL", "peak_gpu_gb": 9.33, "unit": "epoch", "s_per_iter": 0.11180968561872993, "iters_per_epoch": 1900, "val_s": 83.28999569999723, "official_epochs": 1500}

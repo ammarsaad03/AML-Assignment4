@@ -1,0 +1,5 @@
+2026-11-25 02:58:08 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-25 02:58:08 | Retinexformer | SDSD-indoor | 50000 iterations (official 50000) | option file RetinexFormer_SDSD-indoor.yml
+2026-11-25 12:22:47 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-25 12:22:47 | Retinexformer | SDSD-indoor | 50000 iterations (official 50000) | option file RetinexFormer_SDSD-indoor.yml
+2026-11-25 12:38:38 | DONE Retinexformer / SDSD-indoor | elapsed 0.26 h | best {'checkpoint': 'RetinexFormer_SDSD-indoor/best_psnr_24.02_15000.pth', 'step': 15000, 'val_psnr': 24.02}

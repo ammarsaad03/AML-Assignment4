@@ -1,0 +1,19 @@
+model,dataset,checkpoint,n,psnr,ssim,lpips,s_per_image
+Retinexformer,LOL-v2-Real,RetinexFormer_LOL-v2-Real/best_psnr_21.87_40752.pth,100,20.8812,0.8296,0.1812,0.1046
+Retinexformer,SDSD-indoor,RetinexFormer_SDSD-indoor/best_psnr_24.02_15000.pth,308,28.8607,0.8676,0.1397,0.2113
+Retinexformer,UHD-LL,RetinexFormer_UHD-LL/best_psnr_25.34_39440.pth,150,21.8633,0.8322,0.2863,6.8212
+SCI,LOL-v2-Real,ckpt_0156555.pth,100,15.4665,0.5254,0.3364,0.0197
+SCI,SDSD-indoor,ckpt_0106855.pth,308,17.4957,0.6958,0.3166,0.0525
+SCI,UHD-LL,ckpt_0134900.pth,150,16.2062,0.5762,0.5237,1.6665
+URetinex-Net++,LOL-v2-Real,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep36.pth (ratio 5)",100,16.3797,0.7733,0.1892,0.0885
+URetinex-Net++,SDSD-indoor,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep4.pth (ratio 4)",308,20.4448,0.7502,0.2075,0.1798
+URetinex-Net++,UHD-LL,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth (ratio 3)",150,18.0213,0.8072,0.3449,5.7459
+HVI-CIDNet,LOL-v2-Real,ckpt_0009920.pth,100,19.6620,0.8172,0.1706,0.0911
+HVI-CIDNet,SDSD-indoor,ckpt_0009450.pth,308,26.2376,0.8780,0.1287,0.1716
+HVI-CIDNet,UHD-LL,ckpt_0015470.pth,150,22.2645,0.8696,0.2191,5.3474
+R2RNet,SDSD-indoor,Decom/7520.tar + Denoise/7520.tar + Relight/1504.tar,308,25.3362,0.8152,0.3175,1.3075
+R2RNet,UHD-LL,Decom/3800.tar + Denoise/3800.tar + Relight/1900.tar,150,16.5142,0.7872,0.5121,37.6481
+LYT-Net,LOL-v2-Real,ckpt_0162306.pth,100,19.6039,0.8099,0.1759,0.0327
+LYT-Net,SDSD-indoor,ckpt_0103845.pth,308,28.0279,0.8697,0.1391,0.0947
+LYT-Net,UHD-LL,ckpt_0095000.pth,150,20.0585,0.8338,0.3015,39.5564
+R2RNet,LOL-v2-Real,Decom/3180.tar + Denoise/3180.tar + Relight/2544.tar,100,18.0575,0.7116,0.5648,0.6533

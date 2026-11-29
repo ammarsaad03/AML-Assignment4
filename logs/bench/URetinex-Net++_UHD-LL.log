@@ -1,0 +1,846 @@
+
+===== 2026-11-22 22:52:47 D:\Programs\MiniConda\envs\aml4\python.exe D:\AML_assignment4\scripts\run_official.py D:\AML_assignment4\models\URetinex-Net-PLUS\decom_training.py --epoch 1 --batch_size 4 --eval_epoch 1000000 --n_cpu 4 --patch_low D:\AML_assignment4\data\UHD-LL\split_train\low --patch_high D:\AML_assignment4\data\UHD-LL\split_train\high --eval_low D:\AML_assignment4\data\UHD-LL\split_val\low --eval_high D:\AML_assignment4\data\UHD-LL\split_val\high --size 48 --saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_decom/ --decom_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\decom/ --img_light low =====
+batch_size 4
+n_cpu 4
+epoch 1
+size 48
+iteration_to_print 1
+eval_epoch 1000000
+img_light low
+patch_low D:\AML_assignment4\data\UHD-LL\split_train\low
+patch_high D:\AML_assignment4\data\UHD-LL\split_train\high
+eval_low D:\AML_assignment4\data\UHD-LL\split_val\low
+eval_high D:\AML_assignment4\data\UHD-LL\split_val\high
+saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_decom/
+init normal
+decom_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\decom/
+model_path 
+Decom(
+  (decom): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): LeakyReLU(negative_slope=0.2, inplace=True)
+    (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): LeakyReLU(negative_slope=0.2, inplace=True)
+    (4): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (5): LeakyReLU(negative_slope=0.2, inplace=True)
+    (6): Conv2d(32, 4, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (7): ReLU()
+  )
+)
+475
+100
+Training the 0 epoch ...
+Train: Epoch 0: 0/475 with  rec_loss : 0.286801 |  L_supervised : 0.136034 |  total_loss : 0.300404 | 
+Train: Epoch 0: 1/475 with  rec_loss : 0.282057 |  L_supervised : 0.134774 |  total_loss : 0.295535 | 
+Train: Epoch 0: 2/475 with  rec_loss : 0.243386 |  L_supervised : 0.102083 |  total_loss : 0.253594 | 
+Train: Epoch 0: 3/475 with  rec_loss : 0.224618 |  L_supervised : 0.087454 |  total_loss : 0.233363 | 
+Train: Epoch 0: 4/475 with  rec_loss : 0.211931 |  L_supervised : 0.078350 |  total_loss : 0.219766 | 
+Train: Epoch 0: 5/475 with  rec_loss : 0.179382 |  L_supervised : 0.065464 |  total_loss : 0.185928 | 
+Train: Epoch 0: 6/475 with  rec_loss : 0.171079 |  L_supervised : 0.060503 |  total_loss : 0.177129 | 
+Train: Epoch 0: 7/475 with  rec_loss : 0.155406 |  L_supervised : 0.053361 |  total_loss : 0.160742 | 
+Train: Epoch 0: 8/475 with  rec_loss : 0.149405 |  L_supervised : 0.049467 |  total_loss : 0.154352 | 
+Train: Epoch 0: 9/475 with  rec_loss : 0.155180 |  L_supervised : 0.050712 |  total_loss : 0.160251 | 
+Train: Epoch 0: 10/475 with  rec_loss : 0.149523 |  L_supervised : 0.047601 |  total_loss : 0.154283 | 
+Train: Epoch 0: 11/475 with  rec_loss : 0.143603 |  L_supervised : 0.044475 |  total_loss : 0.148051 | 
+Train: Epoch 0: 12/475 with  rec_loss : 0.138655 |  L_supervised : 0.042104 |  total_loss : 0.142866 | 
+Train: Epoch 0: 13/475 with  rec_loss : 0.143508 |  L_supervised : 0.042881 |  total_loss : 0.147796 | 
+Train: Epoch 0: 14/475 with  rec_loss : 0.140318 |  L_supervised : 0.040487 |  total_loss : 0.144367 | 
+Train: Epoch 0: 15/475 with  rec_loss : 0.147360 |  L_supervised : 0.043361 |  total_loss : 0.151697 | 
+Train: Epoch 0: 16/475 with  rec_loss : 0.146246 |  L_supervised : 0.042090 |  total_loss : 0.150455 | 
+Train: Epoch 0: 17/475 with  rec_loss : 0.144642 |  L_supervised : 0.040708 |  total_loss : 0.148713 | 
+Train: Epoch 0: 18/475 with  rec_loss : 0.139241 |  L_supervised : 0.038648 |  total_loss : 0.143105 | 
+Train: Epoch 0: 19/475 with  rec_loss : 0.139761 |  L_supervised : 0.038938 |  total_loss : 0.143655 | 
+Train: Epoch 0: 20/475 with  rec_loss : 0.138713 |  L_supervised : 0.037935 |  total_loss : 0.142506 | 
+Train: Epoch 0: 21/475 with  rec_loss : 0.143330 |  L_supervised : 0.038311 |  total_loss : 0.147161 | 
+Train: Epoch 0: 22/475 with  rec_loss : 0.146382 |  L_supervised : 0.038915 |  total_loss : 0.150274 | 
+Train: Epoch 0: 23/475 with  rec_loss : 0.142724 |  L_supervised : 0.037518 |  total_loss : 0.146476 | 
+Train: Epoch 0: 24/475 with  rec_loss : 0.140253 |  L_supervised : 0.036327 |  total_loss : 0.143885 | 
+Train: Epoch 0: 25/475 with  rec_loss : 0.136553 |  L_supervised : 0.035009 |  total_loss : 0.140054 | 
+Train: Epoch 0: 26/475 with  rec_loss : 0.139929 |  L_supervised : 0.038179 |  total_loss : 0.143747 | 
+Train: Epoch 0: 27/475 with  rec_loss : 0.139529 |  L_supervised : 0.037420 |  total_loss : 0.143271 | 
+Train: Epoch 0: 28/475 with  rec_loss : 0.140883 |  L_supervised : 0.037205 |  total_loss : 0.144604 | 
+Train: Epoch 0: 29/475 with  rec_loss : 0.139919 |  L_supervised : 0.036504 |  total_loss : 0.143570 | 
+Train: Epoch 0: 30/475 with  rec_loss : 0.142381 |  L_supervised : 0.037054 |  total_loss : 0.146087 | 
+Train: Epoch 0: 31/475 with  rec_loss : 0.141817 |  L_supervised : 0.036441 |  total_loss : 0.145461 | 
+Train: Epoch 0: 32/475 with  rec_loss : 0.138903 |  L_supervised : 0.035666 |  total_loss : 0.142469 | 
+Train: Epoch 0: 33/475 with  rec_loss : 0.143197 |  L_supervised : 0.036295 |  total_loss : 0.146827 | 
+Train: Epoch 0: 34/475 with  rec_loss : 0.140851 |  L_supervised : 0.035347 |  total_loss : 0.144386 | 
+Train: Epoch 0: 35/475 with  rec_loss : 0.140639 |  L_supervised : 0.034623 |  total_loss : 0.144102 | 
+Train: Epoch 0: 36/475 with  rec_loss : 0.139942 |  L_supervised : 0.034629 |  total_loss : 0.143405 | 
+Train: Epoch 0: 37/475 with  rec_loss : 0.141324 |  L_supervised : 0.034992 |  total_loss : 0.144823 | 
+Train: Epoch 0: 38/475 with  rec_loss : 0.143890 |  L_supervised : 0.035190 |  total_loss : 0.147409 | 
+Train: Epoch 0: 39/475 with  rec_loss : 0.142748 |  L_supervised : 0.034498 |  total_loss : 0.146198 | 
+Train: Epoch 0: 40/475 with  rec_loss : 0.142307 |  L_supervised : 0.034162 |  total_loss : 0.145723 | 
+Train: Epoch 0: 41/475 with  rec_loss : 0.140975 |  L_supervised : 0.033415 |  total_loss : 0.144316 | 
+Train: Epoch 0: 42/475 with  rec_loss : 0.140498 |  L_supervised : 0.032675 |  total_loss : 0.143766 | 
+Train: Epoch 0: 43/475 with  rec_loss : 0.138544 |  L_supervised : 0.032369 |  total_loss : 0.141781 | 
+Train: Epoch 0: 44/475 with  rec_loss : 0.137465 |  L_supervised : 0.031942 |  total_loss : 0.140659 | 
+Train: Epoch 0: 45/475 with  rec_loss : 0.137253 |  L_supervised : 0.031700 |  total_loss : 0.140423 | 
+Train: Epoch 0: 46/475 with  rec_loss : 0.135228 |  L_supervised : 0.031163 |  total_loss : 0.138344 | 
+Train: Epoch 0: 47/475 with  rec_loss : 0.132522 |  L_supervised : 0.030670 |  total_loss : 0.135589 | 
+Train: Epoch 0: 48/475 with  rec_loss : 0.134374 |  L_supervised : 0.030847 |  total_loss : 0.137458 | 
+Train: Epoch 0: 49/475 with  rec_loss : 0.136480 |  L_supervised : 0.031537 |  total_loss : 0.139633 | 
+Train: Epoch 0: 50/475 with  rec_loss : 0.139607 |  L_supervised : 0.032077 |  total_loss : 0.142815 | 
+Train: Epoch 0: 51/475 with  rec_loss : 0.139536 |  L_supervised : 0.031681 |  total_loss : 0.142704 | 
+Train: Epoch 0: 52/475 with  rec_loss : 0.138430 |  L_supervised : 0.031223 |  total_loss : 0.141553 | 
+Train: Epoch 0: 53/475 with  rec_loss : 0.136753 |  L_supervised : 0.030765 |  total_loss : 0.139830 | 
+Train: Epoch 0: 54/475 with  rec_loss : 0.139250 |  L_supervised : 0.030650 |  total_loss : 0.142315 | 
+Train: Epoch 0: 55/475 with  rec_loss : 0.139337 |  L_supervised : 0.030905 |  total_loss : 0.142427 | 
+Train: Epoch 0: 56/475 with  rec_loss : 0.138408 |  L_supervised : 0.030517 |  total_loss : 0.141460 | 
+Train: Epoch 0: 57/475 with  rec_loss : 0.136319 |  L_supervised : 0.030127 |  total_loss : 0.139332 | 
+Train: Epoch 0: 58/475 with  rec_loss : 0.136231 |  L_supervised : 0.029770 |  total_loss : 0.139208 | 
+Train: Epoch 0: 59/475 with  rec_loss : 0.138448 |  L_supervised : 0.029765 |  total_loss : 0.141425 | 
+Train: Epoch 0: 60/475 with  rec_loss : 0.137271 |  L_supervised : 0.029384 |  total_loss : 0.140210 | 
+Train: Epoch 0: 61/475 with  rec_loss : 0.137622 |  L_supervised : 0.029468 |  total_loss : 0.140569 | 
+Train: Epoch 0: 62/475 with  rec_loss : 0.136510 |  L_supervised : 0.029107 |  total_loss : 0.139420 | 
+Train: Epoch 0: 63/475 with  rec_loss : 0.136612 |  L_supervised : 0.029282 |  total_loss : 0.139541 | 
+Train: Epoch 0: 64/475 with  rec_loss : 0.136997 |  L_supervised : 0.028975 |  total_loss : 0.139895 | 
+Train: Epoch 0: 65/475 with  rec_loss : 0.137481 |  L_supervised : 0.028638 |  total_loss : 0.140345 | 
+Train: Epoch 0: 66/475 with  rec_loss : 0.136820 |  L_supervised : 0.028298 |  total_loss : 0.139650 | 
+Train: Epoch 0: 67/475 with  rec_loss : 0.135277 |  L_supervised : 0.027991 |  total_loss : 0.138076 | 
+Train: Epoch 0: 68/475 with  rec_loss : 0.134322 |  L_supervised : 0.027661 |  total_loss : 0.137089 | 
+Train: Epoch 0: 69/475 with  rec_loss : 0.134916 |  L_supervised : 0.027384 |  total_loss : 0.137654 | 
+Train: Epoch 0: 70/475 with  rec_loss : 0.134414 |  L_supervised : 0.027074 |  total_loss : 0.137121 | 
+Train: Epoch 0: 71/475 with  rec_loss : 0.133859 |  L_supervised : 0.026773 |  total_loss : 0.136536 | 
+Train: Epoch 0: 72/475 with  rec_loss : 0.133430 |  L_supervised : 0.026457 |  total_loss : 0.136076 | 
+Train: Epoch 0: 73/475 with  rec_loss : 0.133713 |  L_supervised : 0.026164 |  total_loss : 0.136329 | 
+Train: Epoch 0: 74/475 with  rec_loss : 0.133932 |  L_supervised : 0.025883 |  total_loss : 0.136520 | 
+Train: Epoch 0: 75/475 with  rec_loss : 0.134477 |  L_supervised : 0.025697 |  total_loss : 0.137047 | 
+Train: Epoch 0: 76/475 with  rec_loss : 0.134651 |  L_supervised : 0.025567 |  total_loss : 0.137208 | 
+Train: Epoch 0: 77/475 with  rec_loss : 0.133369 |  L_supervised : 0.025361 |  total_loss : 0.135905 | 
+Train: Epoch 0: 78/475 with  rec_loss : 0.135193 |  L_supervised : 0.025339 |  total_loss : 0.137727 | 
+Train: Epoch 0: 79/475 with  rec_loss : 0.134864 |  L_supervised : 0.025260 |  total_loss : 0.137390 | 
+Train: Epoch 0: 80/475 with  rec_loss : 0.134000 |  L_supervised : 0.025098 |  total_loss : 0.136510 | 
+Train: Epoch 0: 81/475 with  rec_loss : 0.134056 |  L_supervised : 0.024860 |  total_loss : 0.136542 | 
+Train: Epoch 0: 82/475 with  rec_loss : 0.133680 |  L_supervised : 0.024687 |  total_loss : 0.136148 | 
+Train: Epoch 0: 83/475 with  rec_loss : 0.134362 |  L_supervised : 0.024488 |  total_loss : 0.136811 | 
+Train: Epoch 0: 84/475 with  rec_loss : 0.133913 |  L_supervised : 0.024280 |  total_loss : 0.136341 | 
+Train: Epoch 0: 85/475 with  rec_loss : 0.133014 |  L_supervised : 0.024158 |  total_loss : 0.135430 | 
+Train: Epoch 0: 86/475 with  rec_loss : 0.133409 |  L_supervised : 0.024025 |  total_loss : 0.135811 | 
+Train: Epoch 0: 87/475 with  rec_loss : 0.134191 |  L_supervised : 0.023834 |  total_loss : 0.136574 | 
+Train: Epoch 0: 88/475 with  rec_loss : 0.133359 |  L_supervised : 0.023710 |  total_loss : 0.135730 | 
+Train: Epoch 0: 89/475 with  rec_loss : 0.132642 |  L_supervised : 0.023578 |  total_loss : 0.135000 | 
+Train: Epoch 0: 90/475 with  rec_loss : 0.133718 |  L_supervised : 0.023459 |  total_loss : 0.136064 | 
+Train: Epoch 0: 91/475 with  rec_loss : 0.133859 |  L_supervised : 0.023270 |  total_loss : 0.136186 | 
+Train: Epoch 0: 92/475 with  rec_loss : 0.133627 |  L_supervised : 0.023141 |  total_loss : 0.135941 | 
+Train: Epoch 0: 93/475 with  rec_loss : 0.133626 |  L_supervised : 0.022958 |  total_loss : 0.135922 | 
+Train: Epoch 0: 94/475 with  rec_loss : 0.134311 |  L_supervised : 0.022815 |  total_loss : 0.136593 | 
+Train: Epoch 0: 95/475 with  rec_loss : 0.133394 |  L_supervised : 0.022718 |  total_loss : 0.135666 | 
+Train: Epoch 0: 96/475 with  rec_loss : 0.132635 |  L_supervised : 0.022616 |  total_loss : 0.134897 | 
+Train: Epoch 0: 97/475 with  rec_loss : 0.132301 |  L_supervised : 0.022574 |  total_loss : 0.134559 | 
+Train: Epoch 0: 98/475 with  rec_loss : 0.132204 |  L_supervised : 0.022425 |  total_loss : 0.134446 | 
+Train: Epoch 0: 99/475 with  rec_loss : 0.131558 |  L_supervised : 0.022327 |  total_loss : 0.133790 | 
+Train: Epoch 0: 100/475 with  rec_loss : 0.132412 |  L_supervised : 0.022395 |  total_loss : 0.134652 | 
+Train: Epoch 0: 101/475 with  rec_loss : 0.132926 |  L_supervised : 0.022298 |  total_loss : 0.135156 | 
+Train: Epoch 0: 102/475 with  rec_loss : 0.132114 |  L_supervised : 0.022205 |  total_loss : 0.134334 | 
+Train: Epoch 0: 103/475 with  rec_loss : 0.132337 |  L_supervised : 0.022054 |  total_loss : 0.134542 | 
+Train: Epoch 0: 104/475 with  rec_loss : 0.132950 |  L_supervised : 0.021967 |  total_loss : 0.135146 | 
+Train: Epoch 0: 105/475 with  rec_loss : 0.132498 |  L_supervised : 0.021914 |  total_loss : 0.134690 | 
+Train: Epoch 0: 106/475 with  rec_loss : 0.132333 |  L_supervised : 0.021852 |  total_loss : 0.134518 | 
+Train: Epoch 0: 107/475 with  rec_loss : 0.132223 |  L_supervised : 0.021742 |  total_loss : 0.134397 | 
+Train: Epoch 0: 108/475 with  rec_loss : 0.132269 |  L_supervised : 0.021735 |  total_loss : 0.134443 | 
+Train: Epoch 0: 109/475 with  rec_loss : 0.131677 |  L_supervised : 0.021684 |  total_loss : 0.133845 | 
+Train: Epoch 0: 110/475 with  rec_loss : 0.132098 |  L_supervised : 0.021547 |  total_loss : 0.134252 | 
+Train: Epoch 0: 111/475 with  rec_loss : 0.132034 |  L_supervised : 0.021490 |  total_loss : 0.134183 | 
+Train: Epoch 0: 112/475 with  rec_loss : 0.131593 |  L_supervised : 0.021473 |  total_loss : 0.133741 | 
+Train: Epoch 0: 113/475 with  rec_loss : 0.131100 |  L_supervised : 0.021463 |  total_loss : 0.133246 | 
+Train: Epoch 0: 114/475 with  rec_loss : 0.131640 |  L_supervised : 0.021423 |  total_loss : 0.133782 | 
+Train: Epoch 0: 115/475 with  rec_loss : 0.131043 |  L_supervised : 0.021415 |  total_loss : 0.133184 | 
+Train: Epoch 0: 116/475 with  rec_loss : 0.130946 |  L_supervised : 0.021365 |  total_loss : 0.133083 | 
+Train: Epoch 0: 117/475 with  rec_loss : 0.130571 |  L_supervised : 0.021366 |  total_loss : 0.132708 | 
+Train: Epoch 0: 118/475 with  rec_loss : 0.130621 |  L_supervised : 0.021356 |  total_loss : 0.132756 | 
+Train: Epoch 0: 119/475 with  rec_loss : 0.129817 |  L_supervised : 0.021442 |  total_loss : 0.131961 | 
+Train: Epoch 0: 120/475 with  rec_loss : 0.129117 |  L_supervised : 0.021497 |  total_loss : 0.131267 | 
+Train: Epoch 0: 121/475 with  rec_loss : 0.128964 |  L_supervised : 0.021460 |  total_loss : 0.131110 | 
+Train: Epoch 0: 122/475 with  rec_loss : 0.128191 |  L_supervised : 0.021546 |  total_loss : 0.130346 | 
+Train: Epoch 0: 123/475 with  rec_loss : 0.128416 |  L_supervised : 0.021536 |  total_loss : 0.130570 | 
+Train: Epoch 0: 124/475 with  rec_loss : 0.127688 |  L_supervised : 0.021631 |  total_loss : 0.129851 | 
+Train: Epoch 0: 125/475 with  rec_loss : 0.127746 |  L_supervised : 0.021635 |  total_loss : 0.129909 | 
+Train: Epoch 0: 126/475 with  rec_loss : 0.127837 |  L_supervised : 0.021649 |  total_loss : 0.130002 | 
+Train: Epoch 0: 127/475 with  rec_loss : 0.127972 |  L_supervised : 0.021687 |  total_loss : 0.130141 | 
+Train: Epoch 0: 128/475 with  rec_loss : 0.127540 |  L_supervised : 0.021772 |  total_loss : 0.129717 | 
+Train: Epoch 0: 129/475 with  rec_loss : 0.127096 |  L_supervised : 0.021854 |  total_loss : 0.129281 | 
+Train: Epoch 0: 130/475 with  rec_loss : 0.127009 |  L_supervised : 0.021945 |  total_loss : 0.129203 | 
+Train: Epoch 0: 131/475 with  rec_loss : 0.126808 |  L_supervised : 0.022041 |  total_loss : 0.129012 | 
+Train: Epoch 0: 132/475 with  rec_loss : 0.126376 |  L_supervised : 0.022137 |  total_loss : 0.128590 | 
+Train: Epoch 0: 133/475 with  rec_loss : 0.126117 |  L_supervised : 0.022238 |  total_loss : 0.128341 | 
+Train: Epoch 0: 134/475 with  rec_loss : 0.125582 |  L_supervised : 0.022360 |  total_loss : 0.127818 | 
+Train: Epoch 0: 135/475 with  rec_loss : 0.126254 |  L_supervised : 0.022492 |  total_loss : 0.128503 | 
+Train: Epoch 0: 136/475 with  rec_loss : 0.126027 |  L_supervised : 0.022691 |  total_loss : 0.128296 | 
+Train: Epoch 0: 137/475 with  rec_loss : 0.125947 |  L_supervised : 0.022826 |  total_loss : 0.128229 | 
+Train: Epoch 0: 138/475 with  rec_loss : 0.125721 |  L_supervised : 0.023024 |  total_loss : 0.128024 | 
+Train: Epoch 0: 139/475 with  rec_loss : 0.125932 |  L_supervised : 0.023179 |  total_loss : 0.128250 | 
+Train: Epoch 0: 140/475 with  rec_loss : 0.125915 |  L_supervised : 0.023444 |  total_loss : 0.128259 | 
+Train: Epoch 0: 141/475 with  rec_loss : 0.125776 |  L_supervised : 0.023657 |  total_loss : 0.128142 | 
+Train: Epoch 0: 142/475 with  rec_loss : 0.125328 |  L_supervised : 0.023721 |  total_loss : 0.127700 | 
+Train: Epoch 0: 143/475 with  rec_loss : 0.124883 |  L_supervised : 0.023942 |  total_loss : 0.127278 | 
+Train: Epoch 0: 144/475 with  rec_loss : 0.124376 |  L_supervised : 0.024172 |  total_loss : 0.126793 | 
+Train: Epoch 0: 145/475 with  rec_loss : 0.124918 |  L_supervised : 0.024572 |  total_loss : 0.127376 | 
+Train: Epoch 0: 146/475 with  rec_loss : 0.124551 |  L_supervised : 0.024786 |  total_loss : 0.127029 | 
+Train: Epoch 0: 147/475 with  rec_loss : 0.124806 |  L_supervised : 0.025085 |  total_loss : 0.127315 | 
+Train: Epoch 0: 148/475 with  rec_loss : 0.124806 |  L_supervised : 0.025258 |  total_loss : 0.127332 | 
+Train: Epoch 0: 149/475 with  rec_loss : 0.124821 |  L_supervised : 0.025610 |  total_loss : 0.127382 | 
+Train: Epoch 0: 150/475 with  rec_loss : 0.124530 |  L_supervised : 0.025767 |  total_loss : 0.127107 | 
+Train: Epoch 0: 151/475 with  rec_loss : 0.124415 |  L_supervised : 0.026142 |  total_loss : 0.127030 | 
+Train: Epoch 0: 152/475 with  rec_loss : 0.124102 |  L_supervised : 0.026336 |  total_loss : 0.126735 | 
+Train: Epoch 0: 153/475 with  rec_loss : 0.123664 |  L_supervised : 0.026597 |  total_loss : 0.126324 | 
+Train: Epoch 0: 154/475 with  rec_loss : 0.123201 |  L_supervised : 0.026842 |  total_loss : 0.125885 | 
+Train: Epoch 0: 155/475 with  rec_loss : 0.123357 |  L_supervised : 0.027288 |  total_loss : 0.126085 | 
+Train: Epoch 0: 156/475 with  rec_loss : 0.122919 |  L_supervised : 0.027559 |  total_loss : 0.125674 | 
+Train: Epoch 0: 157/475 with  rec_loss : 0.122543 |  L_supervised : 0.027840 |  total_loss : 0.125327 | 
+Train: Epoch 0: 158/475 with  rec_loss : 0.122090 |  L_supervised : 0.028084 |  total_loss : 0.124898 | 
+Train: Epoch 0: 159/475 with  rec_loss : 0.121708 |  L_supervised : 0.028332 |  total_loss : 0.124542 | 
+
+===== 2026-11-22 22:56:39 D:\Programs\MiniConda\envs\aml4\python.exe D:\AML_assignment4\scripts\run_official.py D:\AML_assignment4\models\URetinex-Net-PLUS\decom_training.py --epoch 1 --batch_size 4 --eval_epoch 1000000 --n_cpu 4 --patch_low D:\AML_assignment4\data\UHD-LL\split_train\low --patch_high D:\AML_assignment4\data\UHD-LL\split_train\high --eval_low D:\AML_assignment4\data\UHD-LL\split_val\low --eval_high D:\AML_assignment4\data\UHD-LL\split_val\high --size 48 --saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_decom/ --decom_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\decom/ --img_light high =====
+batch_size 4
+n_cpu 4
+epoch 1
+size 48
+iteration_to_print 1
+eval_epoch 1000000
+img_light high
+patch_low D:\AML_assignment4\data\UHD-LL\split_train\low
+patch_high D:\AML_assignment4\data\UHD-LL\split_train\high
+eval_low D:\AML_assignment4\data\UHD-LL\split_val\low
+eval_high D:\AML_assignment4\data\UHD-LL\split_val\high
+saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_decom/
+init normal
+decom_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\decom/
+model_path 
+Decom(
+  (decom): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): LeakyReLU(negative_slope=0.2, inplace=True)
+    (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): LeakyReLU(negative_slope=0.2, inplace=True)
+    (4): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (5): LeakyReLU(negative_slope=0.2, inplace=True)
+    (6): Conv2d(32, 4, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (7): ReLU()
+  )
+)
+475
+100
+Training the 0 epoch ...
+Train: Epoch 0: 0/475 with  rec_loss : 0.349516 |  L_supervised : 0.413376 |  L_aware : 0.000004 |  total_loss : 0.390854 | 
+Train: Epoch 0: 1/475 with  rec_loss : 0.341259 |  L_supervised : 0.412385 |  L_aware : 0.000003 |  total_loss : 0.382498 | 
+Train: Epoch 0: 2/475 with  rec_loss : 0.333667 |  L_supervised : 0.405548 |  L_aware : 0.000002 |  total_loss : 0.374222 | 
+Train: Epoch 0: 3/475 with  rec_loss : 0.404065 |  L_supervised : 0.468132 |  L_aware : 0.000002 |  total_loss : 0.450879 | 
+Train: Epoch 0: 4/475 with  rec_loss : 0.394423 |  L_supervised : 0.452216 |  L_aware : 0.000001 |  total_loss : 0.439645 | 
+Train: Epoch 0: 5/475 with  rec_loss : 0.385644 |  L_supervised : 0.436389 |  L_aware : 0.000001 |  total_loss : 0.429283 | 
+Train: Epoch 0: 6/475 with  rec_loss : 0.387360 |  L_supervised : 0.443317 |  L_aware : 0.000001 |  total_loss : 0.431692 | 
+Train: Epoch 0: 7/475 with  rec_loss : 0.352975 |  L_supervised : 0.410154 |  L_aware : 0.000001 |  total_loss : 0.393991 | 
+Train: Epoch 0: 8/475 with  rec_loss : 0.366268 |  L_supervised : 0.425385 |  L_aware : 0.000001 |  total_loss : 0.408806 | 
+Train: Epoch 0: 9/475 with  rec_loss : 0.369308 |  L_supervised : 0.427862 |  L_aware : 0.000001 |  total_loss : 0.412095 | 
+Train: Epoch 0: 10/475 with  rec_loss : 0.361190 |  L_supervised : 0.417229 |  L_aware : 0.000001 |  total_loss : 0.402913 | 
+Train: Epoch 0: 11/475 with  rec_loss : 0.371705 |  L_supervised : 0.428780 |  L_aware : 0.000001 |  total_loss : 0.414583 | 
+Train: Epoch 0: 12/475 with  rec_loss : 0.361338 |  L_supervised : 0.418386 |  L_aware : 0.000001 |  total_loss : 0.403176 | 
+Train: Epoch 0: 13/475 with  rec_loss : 0.357008 |  L_supervised : 0.411343 |  L_aware : 0.000000 |  total_loss : 0.398143 | 
+Train: Epoch 0: 14/475 with  rec_loss : 0.355034 |  L_supervised : 0.408894 |  L_aware : 0.000000 |  total_loss : 0.395924 | 
+Train: Epoch 0: 15/475 with  rec_loss : 0.368200 |  L_supervised : 0.421748 |  L_aware : 0.000000 |  total_loss : 0.410375 | 
+Train: Epoch 0: 16/475 with  rec_loss : 0.389481 |  L_supervised : 0.443972 |  L_aware : 0.000000 |  total_loss : 0.433878 | 
+Train: Epoch 0: 17/475 with  rec_loss : 0.388587 |  L_supervised : 0.441556 |  L_aware : 0.000000 |  total_loss : 0.432743 | 
+Train: Epoch 0: 18/475 with  rec_loss : 0.393721 |  L_supervised : 0.446223 |  L_aware : 0.000000 |  total_loss : 0.438344 | 
+Train: Epoch 0: 19/475 with  rec_loss : 0.387592 |  L_supervised : 0.439031 |  L_aware : 0.000000 |  total_loss : 0.431496 | 
+Train: Epoch 0: 20/475 with  rec_loss : 0.382053 |  L_supervised : 0.433343 |  L_aware : 0.000000 |  total_loss : 0.425387 | 
+Train: Epoch 0: 21/475 with  rec_loss : 0.384017 |  L_supervised : 0.436732 |  L_aware : 0.000000 |  total_loss : 0.427691 | 
+Train: Epoch 0: 22/475 with  rec_loss : 0.381845 |  L_supervised : 0.438947 |  L_aware : 0.000000 |  total_loss : 0.425740 | 
+Train: Epoch 0: 23/475 with  rec_loss : 0.384882 |  L_supervised : 0.441115 |  L_aware : 0.000000 |  total_loss : 0.428993 | 
+Train: Epoch 0: 24/475 with  rec_loss : 0.393726 |  L_supervised : 0.449564 |  L_aware : 0.000000 |  total_loss : 0.438683 | 
+Train: Epoch 0: 25/475 with  rec_loss : 0.394263 |  L_supervised : 0.450767 |  L_aware : 0.000000 |  total_loss : 0.439339 | 
+Train: Epoch 0: 26/475 with  rec_loss : 0.391537 |  L_supervised : 0.449915 |  L_aware : 0.000000 |  total_loss : 0.436529 | 
+Train: Epoch 0: 27/475 with  rec_loss : 0.384760 |  L_supervised : 0.443066 |  L_aware : 0.000000 |  total_loss : 0.429067 | 
+Train: Epoch 0: 28/475 with  rec_loss : 0.384731 |  L_supervised : 0.443468 |  L_aware : 0.000000 |  total_loss : 0.429078 | 
+Train: Epoch 0: 29/475 with  rec_loss : 0.386159 |  L_supervised : 0.444401 |  L_aware : 0.000000 |  total_loss : 0.430599 | 
+Train: Epoch 0: 30/475 with  rec_loss : 0.382150 |  L_supervised : 0.440301 |  L_aware : 0.000000 |  total_loss : 0.426180 | 
+Train: Epoch 0: 31/475 with  rec_loss : 0.385822 |  L_supervised : 0.443271 |  L_aware : 0.000000 |  total_loss : 0.430149 | 
+Train: Epoch 0: 32/475 with  rec_loss : 0.377179 |  L_supervised : 0.433765 |  L_aware : 0.000000 |  total_loss : 0.420556 | 
+Train: Epoch 0: 33/475 with  rec_loss : 0.372911 |  L_supervised : 0.429656 |  L_aware : 0.000000 |  total_loss : 0.415877 | 
+Train: Epoch 0: 34/475 with  rec_loss : 0.374038 |  L_supervised : 0.432663 |  L_aware : 0.000000 |  total_loss : 0.417304 | 
+Train: Epoch 0: 35/475 with  rec_loss : 0.369162 |  L_supervised : 0.427377 |  L_aware : 0.000000 |  total_loss : 0.411900 | 
+Train: Epoch 0: 36/475 with  rec_loss : 0.364769 |  L_supervised : 0.421931 |  L_aware : 0.000000 |  total_loss : 0.406962 | 
+Train: Epoch 0: 37/475 with  rec_loss : 0.370670 |  L_supervised : 0.428165 |  L_aware : 0.000000 |  total_loss : 0.413486 | 
+Train: Epoch 0: 38/475 with  rec_loss : 0.375355 |  L_supervised : 0.432971 |  L_aware : 0.000000 |  total_loss : 0.418652 | 
+Train: Epoch 0: 39/475 with  rec_loss : 0.372118 |  L_supervised : 0.429725 |  L_aware : 0.000000 |  total_loss : 0.415090 | 
+Train: Epoch 0: 40/475 with  rec_loss : 0.368437 |  L_supervised : 0.426253 |  L_aware : 0.000000 |  total_loss : 0.411063 | 
+Train: Epoch 0: 41/475 with  rec_loss : 0.372841 |  L_supervised : 0.431147 |  L_aware : 0.000000 |  total_loss : 0.415956 | 
+Train: Epoch 0: 42/475 with  rec_loss : 0.375592 |  L_supervised : 0.433199 |  L_aware : 0.000000 |  total_loss : 0.418911 | 
+Train: Epoch 0: 43/475 with  rec_loss : 0.377451 |  L_supervised : 0.436083 |  L_aware : 0.000000 |  total_loss : 0.421060 | 
+Train: Epoch 0: 44/475 with  rec_loss : 0.376847 |  L_supervised : 0.435358 |  L_aware : 0.000000 |  total_loss : 0.420383 | 
+Train: Epoch 0: 45/475 with  rec_loss : 0.380353 |  L_supervised : 0.440210 |  L_aware : 0.000000 |  total_loss : 0.424374 | 
+Train: Epoch 0: 46/475 with  rec_loss : 0.377805 |  L_supervised : 0.438610 |  L_aware : 0.000000 |  total_loss : 0.421666 | 
+Train: Epoch 0: 47/475 with  rec_loss : 0.379124 |  L_supervised : 0.440737 |  L_aware : 0.000000 |  total_loss : 0.423198 | 
+Train: Epoch 0: 48/475 with  rec_loss : 0.377579 |  L_supervised : 0.439619 |  L_aware : 0.000000 |  total_loss : 0.421541 | 
+Train: Epoch 0: 49/475 with  rec_loss : 0.376378 |  L_supervised : 0.438683 |  L_aware : 0.000000 |  total_loss : 0.420246 | 
+Train: Epoch 0: 50/475 with  rec_loss : 0.376515 |  L_supervised : 0.439053 |  L_aware : 0.000000 |  total_loss : 0.420420 | 
+Train: Epoch 0: 51/475 with  rec_loss : 0.375724 |  L_supervised : 0.440204 |  L_aware : 0.000000 |  total_loss : 0.419744 | 
+Train: Epoch 0: 52/475 with  rec_loss : 0.370678 |  L_supervised : 0.435338 |  L_aware : 0.000000 |  total_loss : 0.414212 | 
+Train: Epoch 0: 53/475 with  rec_loss : 0.367426 |  L_supervised : 0.431309 |  L_aware : 0.000000 |  total_loss : 0.410557 | 
+Train: Epoch 0: 54/475 with  rec_loss : 0.367298 |  L_supervised : 0.430758 |  L_aware : 0.000000 |  total_loss : 0.410374 | 
+Train: Epoch 0: 55/475 with  rec_loss : 0.368818 |  L_supervised : 0.432138 |  L_aware : 0.000000 |  total_loss : 0.412032 | 
+Train: Epoch 0: 56/475 with  rec_loss : 0.368794 |  L_supervised : 0.432257 |  L_aware : 0.000000 |  total_loss : 0.412020 | 
+Train: Epoch 0: 57/475 with  rec_loss : 0.367068 |  L_supervised : 0.430330 |  L_aware : 0.000000 |  total_loss : 0.410101 | 
+Train: Epoch 0: 58/475 with  rec_loss : 0.369724 |  L_supervised : 0.433339 |  L_aware : 0.000000 |  total_loss : 0.413058 | 
+Train: Epoch 0: 59/475 with  rec_loss : 0.367218 |  L_supervised : 0.430592 |  L_aware : 0.000000 |  total_loss : 0.410277 | 
+Train: Epoch 0: 60/475 with  rec_loss : 0.365353 |  L_supervised : 0.428193 |  L_aware : 0.000000 |  total_loss : 0.408172 | 
+Train: Epoch 0: 61/475 with  rec_loss : 0.367304 |  L_supervised : 0.429544 |  L_aware : 0.000000 |  total_loss : 0.410259 | 
+Train: Epoch 0: 62/475 with  rec_loss : 0.366436 |  L_supervised : 0.429416 |  L_aware : 0.000000 |  total_loss : 0.409377 | 
+Train: Epoch 0: 63/475 with  rec_loss : 0.367863 |  L_supervised : 0.430317 |  L_aware : 0.000000 |  total_loss : 0.410895 | 
+Train: Epoch 0: 64/475 with  rec_loss : 0.367009 |  L_supervised : 0.429363 |  L_aware : 0.000000 |  total_loss : 0.409946 | 
+Train: Epoch 0: 65/475 with  rec_loss : 0.368739 |  L_supervised : 0.431101 |  L_aware : 0.000000 |  total_loss : 0.411849 | 
+Train: Epoch 0: 66/475 with  rec_loss : 0.367272 |  L_supervised : 0.429475 |  L_aware : 0.000000 |  total_loss : 0.410220 | 
+Train: Epoch 0: 67/475 with  rec_loss : 0.367055 |  L_supervised : 0.429696 |  L_aware : 0.000000 |  total_loss : 0.410025 | 
+Train: Epoch 0: 68/475 with  rec_loss : 0.370268 |  L_supervised : 0.434319 |  L_aware : 0.000000 |  total_loss : 0.413700 | 
+Train: Epoch 0: 69/475 with  rec_loss : 0.371878 |  L_supervised : 0.436055 |  L_aware : 0.000000 |  total_loss : 0.415483 | 
+Train: Epoch 0: 70/475 with  rec_loss : 0.369839 |  L_supervised : 0.433562 |  L_aware : 0.000000 |  total_loss : 0.413196 | 
+Train: Epoch 0: 71/475 with  rec_loss : 0.372987 |  L_supervised : 0.437164 |  L_aware : 0.000000 |  total_loss : 0.416703 | 
+Train: Epoch 0: 72/475 with  rec_loss : 0.370025 |  L_supervised : 0.433842 |  L_aware : 0.000000 |  total_loss : 0.413409 | 
+Train: Epoch 0: 73/475 with  rec_loss : 0.367484 |  L_supervised : 0.431425 |  L_aware : 0.000000 |  total_loss : 0.410627 | 
+Train: Epoch 0: 74/475 with  rec_loss : 0.363874 |  L_supervised : 0.427146 |  L_aware : 0.000000 |  total_loss : 0.406588 | 
+Train: Epoch 0: 75/475 with  rec_loss : 0.363691 |  L_supervised : 0.427620 |  L_aware : 0.000000 |  total_loss : 0.406453 | 
+Train: Epoch 0: 76/475 with  rec_loss : 0.365899 |  L_supervised : 0.429633 |  L_aware : 0.000000 |  total_loss : 0.408862 | 
+Train: Epoch 0: 77/475 with  rec_loss : 0.364848 |  L_supervised : 0.428172 |  L_aware : 0.000000 |  total_loss : 0.407665 | 
+Train: Epoch 0: 78/475 with  rec_loss : 0.361627 |  L_supervised : 0.424511 |  L_aware : 0.000000 |  total_loss : 0.404078 | 
+Train: Epoch 0: 79/475 with  rec_loss : 0.361553 |  L_supervised : 0.424122 |  L_aware : 0.000000 |  total_loss : 0.403965 | 
+Train: Epoch 0: 80/475 with  rec_loss : 0.359940 |  L_supervised : 0.422355 |  L_aware : 0.000000 |  total_loss : 0.402175 | 
+Train: Epoch 0: 81/475 with  rec_loss : 0.356924 |  L_supervised : 0.418741 |  L_aware : 0.000000 |  total_loss : 0.398798 | 
+Train: Epoch 0: 82/475 with  rec_loss : 0.354859 |  L_supervised : 0.416512 |  L_aware : 0.000000 |  total_loss : 0.396510 | 
+Train: Epoch 0: 83/475 with  rec_loss : 0.356292 |  L_supervised : 0.417638 |  L_aware : 0.000000 |  total_loss : 0.398056 | 
+Train: Epoch 0: 84/475 with  rec_loss : 0.358761 |  L_supervised : 0.420532 |  L_aware : 0.000000 |  total_loss : 0.400814 | 
+Train: Epoch 0: 85/475 with  rec_loss : 0.360907 |  L_supervised : 0.423228 |  L_aware : 0.000000 |  total_loss : 0.403230 | 
+Train: Epoch 0: 86/475 with  rec_loss : 0.361732 |  L_supervised : 0.423720 |  L_aware : 0.000000 |  total_loss : 0.404104 | 
+Train: Epoch 0: 87/475 with  rec_loss : 0.362214 |  L_supervised : 0.424217 |  L_aware : 0.000000 |  total_loss : 0.404636 | 
+Train: Epoch 0: 88/475 with  rec_loss : 0.361347 |  L_supervised : 0.423103 |  L_aware : 0.000000 |  total_loss : 0.403658 | 
+Train: Epoch 0: 89/475 with  rec_loss : 0.362406 |  L_supervised : 0.424544 |  L_aware : 0.000000 |  total_loss : 0.404860 | 
+Train: Epoch 0: 90/475 with  rec_loss : 0.362157 |  L_supervised : 0.424664 |  L_aware : 0.000000 |  total_loss : 0.404624 | 
+Train: Epoch 0: 91/475 with  rec_loss : 0.362176 |  L_supervised : 0.424717 |  L_aware : 0.000000 |  total_loss : 0.404648 | 
+Train: Epoch 0: 92/475 with  rec_loss : 0.363440 |  L_supervised : 0.426124 |  L_aware : 0.000000 |  total_loss : 0.406053 | 
+Train: Epoch 0: 93/475 with  rec_loss : 0.361694 |  L_supervised : 0.423960 |  L_aware : 0.000000 |  total_loss : 0.404090 | 
+Train: Epoch 0: 94/475 with  rec_loss : 0.363393 |  L_supervised : 0.425504 |  L_aware : 0.000000 |  total_loss : 0.405944 | 
+Train: Epoch 0: 95/475 with  rec_loss : 0.362554 |  L_supervised : 0.424487 |  L_aware : 0.000000 |  total_loss : 0.405003 | 
+Train: Epoch 0: 96/475 with  rec_loss : 0.361824 |  L_supervised : 0.423712 |  L_aware : 0.000000 |  total_loss : 0.404196 | 
+Train: Epoch 0: 97/475 with  rec_loss : 0.363399 |  L_supervised : 0.425077 |  L_aware : 0.000000 |  total_loss : 0.405906 | 
+Train: Epoch 0: 98/475 with  rec_loss : 0.365379 |  L_supervised : 0.427098 |  L_aware : 0.000000 |  total_loss : 0.408089 | 
+Train: Epoch 0: 99/475 with  rec_loss : 0.363766 |  L_supervised : 0.425295 |  L_aware : 0.000000 |  total_loss : 0.406295 | 
+Train: Epoch 0: 100/475 with  rec_loss : 0.362988 |  L_supervised : 0.424065 |  L_aware : 0.000000 |  total_loss : 0.405395 | 
+Train: Epoch 0: 101/475 with  rec_loss : 0.363281 |  L_supervised : 0.424517 |  L_aware : 0.000000 |  total_loss : 0.405732 | 
+Train: Epoch 0: 102/475 with  rec_loss : 0.364421 |  L_supervised : 0.425528 |  L_aware : 0.000000 |  total_loss : 0.406973 | 
+Train: Epoch 0: 103/475 with  rec_loss : 0.364940 |  L_supervised : 0.426122 |  L_aware : 0.000000 |  total_loss : 0.407552 | 
+Train: Epoch 0: 104/475 with  rec_loss : 0.364985 |  L_supervised : 0.425920 |  L_aware : 0.000000 |  total_loss : 0.407577 | 
+Train: Epoch 0: 105/475 with  rec_loss : 0.365339 |  L_supervised : 0.426757 |  L_aware : 0.000000 |  total_loss : 0.408015 | 
+Train: Epoch 0: 106/475 with  rec_loss : 0.365433 |  L_supervised : 0.426992 |  L_aware : 0.000000 |  total_loss : 0.408132 | 
+Train: Epoch 0: 107/475 with  rec_loss : 0.364341 |  L_supervised : 0.425716 |  L_aware : 0.000000 |  total_loss : 0.406912 | 
+Train: Epoch 0: 108/475 with  rec_loss : 0.366437 |  L_supervised : 0.427397 |  L_aware : 0.000000 |  total_loss : 0.409177 | 
+Train: Epoch 0: 109/475 with  rec_loss : 0.366197 |  L_supervised : 0.427048 |  L_aware : 0.000000 |  total_loss : 0.408902 | 
+Train: Epoch 0: 110/475 with  rec_loss : 0.366308 |  L_supervised : 0.427059 |  L_aware : 0.000000 |  total_loss : 0.409014 | 
+Train: Epoch 0: 111/475 with  rec_loss : 0.367899 |  L_supervised : 0.428841 |  L_aware : 0.000000 |  total_loss : 0.410783 | 
+Train: Epoch 0: 112/475 with  rec_loss : 0.367265 |  L_supervised : 0.427969 |  L_aware : 0.000000 |  total_loss : 0.410062 | 
+Train: Epoch 0: 113/475 with  rec_loss : 0.368250 |  L_supervised : 0.429251 |  L_aware : 0.000000 |  total_loss : 0.411175 | 
+Train: Epoch 0: 114/475 with  rec_loss : 0.367952 |  L_supervised : 0.428622 |  L_aware : 0.000000 |  total_loss : 0.410814 | 
+Train: Epoch 0: 115/475 with  rec_loss : 0.369089 |  L_supervised : 0.430184 |  L_aware : 0.000000 |  total_loss : 0.412107 | 
+Train: Epoch 0: 116/475 with  rec_loss : 0.369700 |  L_supervised : 0.430553 |  L_aware : 0.000000 |  total_loss : 0.412756 | 
+Train: Epoch 0: 117/475 with  rec_loss : 0.370186 |  L_supervised : 0.430906 |  L_aware : 0.000000 |  total_loss : 0.413277 | 
+Train: Epoch 0: 118/475 with  rec_loss : 0.369931 |  L_supervised : 0.430940 |  L_aware : 0.000000 |  total_loss : 0.413025 | 
+Train: Epoch 0: 119/475 with  rec_loss : 0.368396 |  L_supervised : 0.429123 |  L_aware : 0.000000 |  total_loss : 0.411309 | 
+Train: Epoch 0: 120/475 with  rec_loss : 0.368712 |  L_supervised : 0.429430 |  L_aware : 0.000000 |  total_loss : 0.411655 | 
+Train: Epoch 0: 121/475 with  rec_loss : 0.367168 |  L_supervised : 0.427897 |  L_aware : 0.000000 |  total_loss : 0.409958 | 
+Train: Epoch 0: 122/475 with  rec_loss : 0.366039 |  L_supervised : 0.426608 |  L_aware : 0.000000 |  total_loss : 0.408699 | 
+Train: Epoch 0: 123/475 with  rec_loss : 0.366451 |  L_supervised : 0.426912 |  L_aware : 0.000000 |  total_loss : 0.409143 | 
+Train: Epoch 0: 124/475 with  rec_loss : 0.366193 |  L_supervised : 0.426661 |  L_aware : 0.000000 |  total_loss : 0.408859 | 
+Train: Epoch 0: 125/475 with  rec_loss : 0.365205 |  L_supervised : 0.425375 |  L_aware : 0.000000 |  total_loss : 0.407743 | 
+Train: Epoch 0: 126/475 with  rec_loss : 0.364427 |  L_supervised : 0.424265 |  L_aware : 0.000000 |  total_loss : 0.406854 | 
+Train: Epoch 0: 127/475 with  rec_loss : 0.363967 |  L_supervised : 0.423492 |  L_aware : 0.000000 |  total_loss : 0.406316 | 
+Train: Epoch 0: 128/475 with  rec_loss : 0.364679 |  L_supervised : 0.424267 |  L_aware : 0.000000 |  total_loss : 0.407105 | 
+Train: Epoch 0: 129/475 with  rec_loss : 0.364883 |  L_supervised : 0.424600 |  L_aware : 0.000000 |  total_loss : 0.407343 | 
+Train: Epoch 0: 130/475 with  rec_loss : 0.364696 |  L_supervised : 0.424809 |  L_aware : 0.000000 |  total_loss : 0.407177 | 
+Train: Epoch 0: 131/475 with  rec_loss : 0.364861 |  L_supervised : 0.425156 |  L_aware : 0.000000 |  total_loss : 0.407377 | 
+Train: Epoch 0: 132/475 with  rec_loss : 0.364687 |  L_supervised : 0.425194 |  L_aware : 0.000000 |  total_loss : 0.407206 | 
+Train: Epoch 0: 133/475 with  rec_loss : 0.364355 |  L_supervised : 0.424929 |  L_aware : 0.000000 |  total_loss : 0.406848 | 
+Train: Epoch 0: 134/475 with  rec_loss : 0.365360 |  L_supervised : 0.426005 |  L_aware : 0.000000 |  total_loss : 0.407960 | 
+Train: Epoch 0: 135/475 with  rec_loss : 0.366013 |  L_supervised : 0.426735 |  L_aware : 0.000000 |  total_loss : 0.408687 | 
+Train: Epoch 0: 136/475 with  rec_loss : 0.366578 |  L_supervised : 0.427467 |  L_aware : 0.000000 |  total_loss : 0.409325 | 
+Train: Epoch 0: 137/475 with  rec_loss : 0.366134 |  L_supervised : 0.427051 |  L_aware : 0.000000 |  total_loss : 0.408839 | 
+Train: Epoch 0: 138/475 with  rec_loss : 0.366735 |  L_supervised : 0.427403 |  L_aware : 0.000000 |  total_loss : 0.409475 | 
+Train: Epoch 0: 139/475 with  rec_loss : 0.367034 |  L_supervised : 0.427750 |  L_aware : 0.000000 |  total_loss : 0.409809 | 
+Train: Epoch 0: 140/475 with  rec_loss : 0.367282 |  L_supervised : 0.428352 |  L_aware : 0.000000 |  total_loss : 0.410117 | 
+Train: Epoch 0: 141/475 with  rec_loss : 0.367117 |  L_supervised : 0.428237 |  L_aware : 0.000000 |  total_loss : 0.409940 | 
+Train: Epoch 0: 142/475 with  rec_loss : 0.365989 |  L_supervised : 0.427157 |  L_aware : 0.000000 |  total_loss : 0.408705 | 
+Train: Epoch 0: 143/475 with  rec_loss : 0.364583 |  L_supervised : 0.425372 |  L_aware : 0.000000 |  total_loss : 0.407120 | 
+Train: Epoch 0: 144/475 with  rec_loss : 0.363745 |  L_supervised : 0.425279 |  L_aware : 0.000000 |  total_loss : 0.406273 | 
+Train: Epoch 0: 145/475 with  rec_loss : 0.364416 |  L_supervised : 0.425873 |  L_aware : 0.000000 |  total_loss : 0.407003 | 
+Train: Epoch 0: 146/475 with  rec_loss : 0.364842 |  L_supervised : 0.426203 |  L_aware : 0.000000 |  total_loss : 0.407463 | 
+Train: Epoch 0: 147/475 with  rec_loss : 0.363922 |  L_supervised : 0.425193 |  L_aware : 0.000000 |  total_loss : 0.406442 | 
+Train: Epoch 0: 148/475 with  rec_loss : 0.364387 |  L_supervised : 0.425637 |  L_aware : 0.000000 |  total_loss : 0.406951 | 
+Train: Epoch 0: 149/475 with  rec_loss : 0.365282 |  L_supervised : 0.426520 |  L_aware : 0.000000 |  total_loss : 0.407934 | 
+Train: Epoch 0: 150/475 with  rec_loss : 0.365380 |  L_supervised : 0.426623 |  L_aware : 0.000000 |  total_loss : 0.408042 | 
+Train: Epoch 0: 151/475 with  rec_loss : 0.364375 |  L_supervised : 0.425642 |  L_aware : 0.000000 |  total_loss : 0.406939 | 
+Train: Epoch 0: 152/475 with  rec_loss : 0.363474 |  L_supervised : 0.424648 |  L_aware : 0.000000 |  total_loss : 0.405939 | 
+Train: Epoch 0: 153/475 with  rec_loss : 0.361864 |  L_supervised : 0.422704 |  L_aware : 0.000000 |  total_loss : 0.404134 | 
+Train: Epoch 0: 154/475 with  rec_loss : 0.362450 |  L_supervised : 0.423419 |  L_aware : 0.000000 |  total_loss : 0.404792 | 
+Train: Epoch 0: 155/475 with  rec_loss : 0.363507 |  L_supervised : 0.424900 |  L_aware : 0.000000 |  total_loss : 0.405997 | 
+Train: Epoch 0: 156/475 with  rec_loss : 0.363475 |  L_supervised : 0.424825 |  L_aware : 0.000000 |  total_loss : 0.405958 | 
+Train: Epoch 0: 157/475 with  rec_loss : 0.364558 |  L_supervised : 0.425943 |  L_aware : 0.000000 |  total_loss : 0.407153 | 
+Train: Epoch 0: 158/475 with  rec_loss : 0.363398 |  L_supervised : 0.424663 |  L_aware : 0.000000 |  total_loss : 0.405864 | 
+Train: Epoch 0: 159/475 with  rec_loss : 0.362810 |  L_supervised : 0.423858 |  L_aware : 0.000000 |  total_loss : 0.405196 | 
+
+===== 2026-11-22 23:00:38 D:\Programs\MiniConda\envs\aml4\python.exe D:\AML_assignment4\scripts\run_official.py D:\AML_assignment4\models\URetinex-Net-PLUS\unfolding_training.py --epoch 1 --batch_size 4 --eval_epoch 1000000 --n_cpu 4 --patch_low D:\AML_assignment4\data\UHD-LL\split_train\low --patch_high D:\AML_assignment4\data\UHD-LL\split_train\high --eval_low D:\AML_assignment4\data\UHD-LL\split_val\low --eval_high D:\AML_assignment4\data\UHD-LL\split_val\high --R_model HalfDnCNNSE --gamma 0.5 --L_model Illumination_Alone --lamda 0.5 --loss_options RL2(1.0)-RSSIM(1.0)-RVGG(1.0)-Ltv(20) --round 3 --init normal --size 48 --lr 1e-4 --write_imgs 10 --l_R_l2 1.0 --l_R_vgg 1.0 --l_R_ssim 1.0 --l_Ltv 20 --l_Pconstraint 1 --l_Qconstraint 1 --Loffset 0.05 --Roffset 0.05 --milestones 59 --freeze_decom --second_stage False --Decom_model_low_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth --Decom_model_high_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_high_light.pth --unfolding_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\unfolding/ --saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_unfolding/ --log_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\log --gpu_id 0 --pretrain_unfolding_model_path  =====
+batch_size 4
+n_cpu 4
+epoch 1
+size 48
+iteration_to_print 1
+current_epoch 0
+lr 0.0001
+round 3
+Roffset 0.05
+Loffset 0.05
+eval_epoch 1000000
+freeze_decom True
+second_stage False
+concat_L True
+gpu_id 0
+patch_low D:\AML_assignment4\data\UHD-LL\split_train\low
+patch_high D:\AML_assignment4\data\UHD-LL\split_train\high
+eval_low D:\AML_assignment4\data\UHD-LL\split_val\low
+eval_high D:\AML_assignment4\data\UHD-LL\split_val\high
+saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_unfolding/
+gamma 0.5
+lamda 0.5
+R_model HalfDnCNNSE
+L_model Illumination_Alone
+init normal
+milestones [59]
+loss_options RL2(1.0)-RSSIM(1.0)-RVGG(1.0)-Ltv(20)
+l_Pconstraint 1.0
+l_Qconstraint 1.0
+l_Ltv 20.0
+l_R_l2 1.0
+l_R_ssim 1.0
+l_R_vgg 1.0
+unfolding_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\unfolding/
+model_path 
+Decom_model_low_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth
+Decom_model_high_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_high_light.pth
+pretrain_unfolding_model_path 
+log_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\log
+write_imgs 10
+[*]------------------------normal initialization for model
+[*]------------------------normal initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:245: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint_decom = torch.load(decom_model_path)
+ ******============>  loading pretrained Decomposition Low Model from: D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth 
+ ******============>  loading pretrained Decomposition Low Model from: D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_high_light.pth 
+unfolding network without pretrain
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG19_Weights.IMAGENET1K_V1`. You can also use `weights=VGG19_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+HalfDnCNNSE(
+  (conv1): Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (relu1): ReLU(inplace=True)
+  (conv2): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (relu2): ReLU(inplace=True)
+  (se_layer): SELayer(
+    (avg_pool): AdaptiveAvgPool2d(output_size=1)
+    (fc): Sequential(
+      (0): Linear(in_features=64, out_features=4, bias=False)
+      (1): ReLU(inplace=True)
+      (2): Linear(in_features=4, out_features=64, bias=False)
+      (3): Sigmoid()
+    )
+  )
+  (conv3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (relu3): ReLU(inplace=True)
+  (conv4): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (relu4): ReLU(inplace=True)
+  (conv5): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (relu5): ReLU(inplace=True)
+  (conv6): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (relu6): ReLU(inplace=True)
+  (conv7): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (relu7): ReLU(inplace=True)
+  (conv8): Conv2d(64, 3, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+)
+Illumination_Alone(
+  (conv1): Conv2d(1, 32, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+  (conv2): Conv2d(32, 32, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+  (conv3): Conv2d(32, 32, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+  (conv4): Conv2d(32, 32, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2))
+  (conv5): Conv2d(32, 1, kernel_size=(1, 1), stride=(1, 1))
+  (leaky_relu_1): LeakyReLU(negative_slope=0.2, inplace=True)
+  (leaky_relu_2): LeakyReLU(negative_slope=0.2, inplace=True)
+  (leaky_relu_3): LeakyReLU(negative_slope=0.2, inplace=True)
+  (leaky_relu_4): LeakyReLU(negative_slope=0.2, inplace=True)
+  (relu): ReLU()
+)
+475
+100
+[run_official] name shortened: +t_3-Loss=[RL2(1.0)-RSSIM(1.0)-RVGG(1.0)-0b68eeb8  <=  +t_3-Loss:[RL2(1.0)-RSSIM(1.0)-RVGG(1.0)-Ltv(20)]+_gamma0.5_lamda0.5-offset_0.05--Ltv:20.0
+[run_official] name shortened: IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e  <=  IsPretrained-False-HalfDnCNNSE_R-Illumination_Alone_L--+t_3-Loss:[RL2(1.0)-RSSIM(1.0)-RVGG(1.0)-Ltv(20)]+_gamma0.5_lamda0.5-offset_0.05--Ltv:20.0
+ 
+the current runing model: D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\unfolding/IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e--pami---one_step_model.pth
+Training the 0 epoch ...
+Train: Epoch 0: 0/475 with  ssim : 0.502208 |  psnr : 12.122080 |  P_loss : 0.000000 |  Q_loss : 0.042523 |  R_L2_loss : 0.061347 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.497792 |  R_vgg_loss : 0.629248 |  total_loss : 1.230910 |  lr : 0.0001000
+Train: Epoch 0: 1/475 with  ssim : 0.584426 |  psnr : 12.809330 |  P_loss : 0.000000 |  Q_loss : 0.036258 |  R_L2_loss : 0.053025 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.415574 |  R_vgg_loss : 0.606692 |  total_loss : 1.111549 |  lr : 0.0001000
+Train: Epoch 0: 2/475 with  ssim : 0.610393 |  psnr : 12.151894 |  P_loss : 0.000000 |  Q_loss : 0.049462 |  R_L2_loss : 0.062840 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.389607 |  R_vgg_loss : 0.646693 |  total_loss : 1.148602 |  lr : 0.0001000
+Train: Epoch 0: 3/475 with  ssim : 0.588565 |  psnr : 11.988244 |  P_loss : 0.000000 |  Q_loss : 0.043491 |  R_L2_loss : 0.064840 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.411435 |  R_vgg_loss : 0.610903 |  total_loss : 1.130670 |  lr : 0.0001000
+Train: Epoch 0: 4/475 with  ssim : 0.565780 |  psnr : 13.404000 |  P_loss : 0.000000 |  Q_loss : 0.038587 |  R_L2_loss : 0.054351 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.434220 |  R_vgg_loss : 0.564910 |  total_loss : 1.092068 |  lr : 0.0001000
+Train: Epoch 0: 5/475 with  ssim : 0.596060 |  psnr : 13.554252 |  P_loss : 0.000000 |  Q_loss : 0.042152 |  R_L2_loss : 0.051477 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.403940 |  R_vgg_loss : 0.591194 |  total_loss : 1.088764 |  lr : 0.0001000
+Train: Epoch 0: 6/475 with  ssim : 0.597027 |  psnr : 13.394888 |  P_loss : 0.000001 |  Q_loss : 0.044508 |  R_L2_loss : 0.052271 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.402973 |  R_vgg_loss : 0.598358 |  total_loss : 1.098110 |  lr : 0.0001000
+Train: Epoch 0: 7/475 with  ssim : 0.591502 |  psnr : 13.059035 |  P_loss : 0.000001 |  Q_loss : 0.044077 |  R_L2_loss : 0.056356 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.408498 |  R_vgg_loss : 0.613467 |  total_loss : 1.122400 |  lr : 0.0001000
+Train: Epoch 0: 8/475 with  ssim : 0.573403 |  psnr : 13.393736 |  P_loss : 0.000001 |  Q_loss : 0.039693 |  R_L2_loss : 0.052840 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.426597 |  R_vgg_loss : 0.590305 |  total_loss : 1.109436 |  lr : 0.0001000
+Train: Epoch 0: 9/475 with  ssim : 0.577947 |  psnr : 13.246327 |  P_loss : 0.000002 |  Q_loss : 0.039236 |  R_L2_loss : 0.053984 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.422053 |  R_vgg_loss : 0.609508 |  total_loss : 1.124783 |  lr : 0.0001000
+Train: Epoch 0: 10/475 with  ssim : 0.582252 |  psnr : 13.415151 |  P_loss : 0.000002 |  Q_loss : 0.042648 |  R_L2_loss : 0.051883 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.417748 |  R_vgg_loss : 0.608804 |  total_loss : 1.121085 |  lr : 0.0001000
+Train: Epoch 0: 11/475 with  ssim : 0.585523 |  psnr : 13.357851 |  P_loss : 0.000002 |  Q_loss : 0.045928 |  R_L2_loss : 0.052006 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.414477 |  R_vgg_loss : 0.620100 |  total_loss : 1.132514 |  lr : 0.0001000
+Train: Epoch 0: 12/475 with  ssim : 0.579303 |  psnr : 13.507290 |  P_loss : 0.000002 |  Q_loss : 0.047590 |  R_L2_loss : 0.050276 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.420697 |  R_vgg_loss : 0.617658 |  total_loss : 1.136225 |  lr : 0.0001000
+Train: Epoch 0: 13/475 with  ssim : 0.580505 |  psnr : 13.674459 |  P_loss : 0.000003 |  Q_loss : 0.045358 |  R_L2_loss : 0.048543 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.419495 |  R_vgg_loss : 0.610813 |  total_loss : 1.124213 |  lr : 0.0001000
+Train: Epoch 0: 14/475 with  ssim : 0.585445 |  psnr : 13.589777 |  P_loss : 0.000003 |  Q_loss : 0.048632 |  R_L2_loss : 0.049139 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.414555 |  R_vgg_loss : 0.615073 |  total_loss : 1.127404 |  lr : 0.0001000
+Train: Epoch 0: 15/475 with  ssim : 0.576808 |  psnr : 13.632282 |  P_loss : 0.000004 |  Q_loss : 0.046178 |  R_L2_loss : 0.048406 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.423192 |  R_vgg_loss : 0.621087 |  total_loss : 1.138869 |  lr : 0.0001000
+Train: Epoch 0: 16/475 with  ssim : 0.582386 |  psnr : 13.512600 |  P_loss : 0.000004 |  Q_loss : 0.051206 |  R_L2_loss : 0.049631 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.417614 |  R_vgg_loss : 0.613751 |  total_loss : 1.132208 |  lr : 0.0001000
+Train: Epoch 0: 17/475 with  ssim : 0.576727 |  psnr : 13.729322 |  P_loss : 0.000004 |  Q_loss : 0.049094 |  R_L2_loss : 0.047881 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.423273 |  R_vgg_loss : 0.613677 |  total_loss : 1.133932 |  lr : 0.0001000
+Train: Epoch 0: 18/475 with  ssim : 0.576551 |  psnr : 13.664041 |  P_loss : 0.000005 |  Q_loss : 0.052120 |  R_L2_loss : 0.048328 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.423449 |  R_vgg_loss : 0.615468 |  total_loss : 1.139374 |  lr : 0.0001000
+Train: Epoch 0: 19/475 with  ssim : 0.570821 |  psnr : 13.836920 |  P_loss : 0.000005 |  Q_loss : 0.050247 |  R_L2_loss : 0.046882 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.429179 |  R_vgg_loss : 0.617790 |  total_loss : 1.144109 |  lr : 0.0001000
+Train: Epoch 0: 20/475 with  ssim : 0.578085 |  psnr : 13.792382 |  P_loss : 0.000006 |  Q_loss : 0.048856 |  R_L2_loss : 0.047091 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.421915 |  R_vgg_loss : 0.614683 |  total_loss : 1.132556 |  lr : 0.0001000
+Train: Epoch 0: 21/475 with  ssim : 0.582341 |  psnr : 13.657737 |  P_loss : 0.000006 |  Q_loss : 0.048081 |  R_L2_loss : 0.048705 |  L_tv_loss : 0.000000 |  R_ssim_loss : 0.417659 |  R_vgg_loss : 0.609438 |  total_loss : 1.123897 |  lr : 0.0001000
+Train: Epoch 0: 22/475 with  ssim : 0.584050 |  psnr : 13.868534 |  P_loss : 0.000007 |  Q_loss : 0.049741 |  R_L2_loss : 0.047201 |  L_tv_loss : 0.000001 |  R_ssim_loss : 0.415950 |  R_vgg_loss : 0.613178 |  total_loss : 1.126087 |  lr : 0.0001000
+Train: Epoch 0: 23/475 with  ssim : 0.580234 |  psnr : 13.881657 |  P_loss : 0.000008 |  Q_loss : 0.047889 |  R_L2_loss : 0.046824 |  L_tv_loss : 0.000001 |  R_ssim_loss : 0.419766 |  R_vgg_loss : 0.629272 |  total_loss : 1.143769 |  lr : 0.0001000
+Train: Epoch 0: 24/475 with  ssim : 0.588552 |  psnr : 13.952270 |  P_loss : 0.000009 |  Q_loss : 0.047711 |  R_L2_loss : 0.046041 |  L_tv_loss : 0.000001 |  R_ssim_loss : 0.411448 |  R_vgg_loss : 0.632615 |  total_loss : 1.137838 |  lr : 0.0001000
+Train: Epoch 0: 25/475 with  ssim : 0.587069 |  psnr : 13.845622 |  P_loss : 0.000010 |  Q_loss : 0.046871 |  R_L2_loss : 0.047202 |  L_tv_loss : 0.000001 |  R_ssim_loss : 0.412931 |  R_vgg_loss : 0.640513 |  total_loss : 1.147544 |  lr : 0.0001000
+Train: Epoch 0: 26/475 with  ssim : 0.591452 |  psnr : 13.798989 |  P_loss : 0.000012 |  Q_loss : 0.048066 |  R_L2_loss : 0.047495 |  L_tv_loss : 0.000001 |  R_ssim_loss : 0.408548 |  R_vgg_loss : 0.642973 |  total_loss : 1.147118 |  lr : 0.0001000
+Train: Epoch 0: 27/475 with  ssim : 0.592100 |  psnr : 13.794983 |  P_loss : 0.000013 |  Q_loss : 0.047544 |  R_L2_loss : 0.047327 |  L_tv_loss : 0.000001 |  R_ssim_loss : 0.407900 |  R_vgg_loss : 0.642152 |  total_loss : 1.144966 |  lr : 0.0001000
+Train: Epoch 0: 28/475 with  ssim : 0.588537 |  psnr : 13.781605 |  P_loss : 0.000015 |  Q_loss : 0.046077 |  R_L2_loss : 0.047269 |  L_tv_loss : 0.000002 |  R_ssim_loss : 0.411463 |  R_vgg_loss : 0.642379 |  total_loss : 1.147233 |  lr : 0.0001000
+Train: Epoch 0: 29/475 with  ssim : 0.588556 |  psnr : 13.816411 |  P_loss : 0.000017 |  Q_loss : 0.045674 |  R_L2_loss : 0.046790 |  L_tv_loss : 0.000002 |  R_ssim_loss : 0.411444 |  R_vgg_loss : 0.641672 |  total_loss : 1.145636 |  lr : 0.0001000
+Train: Epoch 0: 30/475 with  ssim : 0.586841 |  psnr : 13.837594 |  P_loss : 0.000019 |  Q_loss : 0.045304 |  R_L2_loss : 0.046432 |  L_tv_loss : 0.000003 |  R_ssim_loss : 0.413159 |  R_vgg_loss : 0.647758 |  total_loss : 1.152723 |  lr : 0.0001000
+Train: Epoch 0: 31/475 with  ssim : 0.589311 |  psnr : 13.856028 |  P_loss : 0.000022 |  Q_loss : 0.044495 |  R_L2_loss : 0.046109 |  L_tv_loss : 0.000003 |  R_ssim_loss : 0.410689 |  R_vgg_loss : 0.645301 |  total_loss : 1.146676 |  lr : 0.0001000
+Train: Epoch 0: 32/475 with  ssim : 0.586548 |  psnr : 13.812595 |  P_loss : 0.000024 |  Q_loss : 0.043334 |  R_L2_loss : 0.046446 |  L_tv_loss : 0.000003 |  R_ssim_loss : 0.413452 |  R_vgg_loss : 0.646408 |  total_loss : 1.149730 |  lr : 0.0001000
+Train: Epoch 0: 33/475 with  ssim : 0.588854 |  psnr : 13.745656 |  P_loss : 0.000028 |  Q_loss : 0.042573 |  R_L2_loss : 0.047145 |  L_tv_loss : 0.000004 |  R_ssim_loss : 0.411146 |  R_vgg_loss : 0.647744 |  total_loss : 1.148720 |  lr : 0.0001000
+Train: Epoch 0: 34/475 with  ssim : 0.590576 |  psnr : 13.724678 |  P_loss : 0.000032 |  Q_loss : 0.042297 |  R_L2_loss : 0.047226 |  L_tv_loss : 0.000006 |  R_ssim_loss : 0.409424 |  R_vgg_loss : 0.649004 |  total_loss : 1.148108 |  lr : 0.0001000
+Train: Epoch 0: 35/475 with  ssim : 0.593293 |  psnr : 13.679088 |  P_loss : 0.000037 |  Q_loss : 0.042534 |  R_L2_loss : 0.047634 |  L_tv_loss : 0.000010 |  R_ssim_loss : 0.406707 |  R_vgg_loss : 0.651211 |  total_loss : 1.148326 |  lr : 0.0001000
+Train: Epoch 0: 36/475 with  ssim : 0.598082 |  psnr : 13.755357 |  P_loss : 0.000042 |  Q_loss : 0.043190 |  R_L2_loss : 0.046951 |  L_tv_loss : 0.000018 |  R_ssim_loss : 0.401918 |  R_vgg_loss : 0.653034 |  total_loss : 1.145489 |  lr : 0.0001000
+Train: Epoch 0: 37/475 with  ssim : 0.597854 |  psnr : 13.813070 |  P_loss : 0.000046 |  Q_loss : 0.042178 |  R_L2_loss : 0.046385 |  L_tv_loss : 0.000019 |  R_ssim_loss : 0.402146 |  R_vgg_loss : 0.652801 |  total_loss : 1.143934 |  lr : 0.0001000
+Train: Epoch 0: 38/475 with  ssim : 0.597471 |  psnr : 13.815805 |  P_loss : 0.000050 |  Q_loss : 0.041371 |  R_L2_loss : 0.046235 |  L_tv_loss : 0.000022 |  R_ssim_loss : 0.402529 |  R_vgg_loss : 0.654734 |  total_loss : 1.145360 |  lr : 0.0001000
+Train: Epoch 0: 39/475 with  ssim : 0.597258 |  psnr : 13.859420 |  P_loss : 0.000053 |  Q_loss : 0.040406 |  R_L2_loss : 0.045774 |  L_tv_loss : 0.000024 |  R_ssim_loss : 0.402742 |  R_vgg_loss : 0.650365 |  total_loss : 1.139817 |  lr : 0.0001000
+Train: Epoch 0: 40/475 with  ssim : 0.600583 |  psnr : 13.880189 |  P_loss : 0.000058 |  Q_loss : 0.039462 |  R_L2_loss : 0.045482 |  L_tv_loss : 0.000026 |  R_ssim_loss : 0.399417 |  R_vgg_loss : 0.649693 |  total_loss : 1.134635 |  lr : 0.0001000
+Train: Epoch 0: 41/475 with  ssim : 0.600923 |  psnr : 13.960871 |  P_loss : 0.000062 |  Q_loss : 0.038695 |  R_L2_loss : 0.044846 |  L_tv_loss : 0.000034 |  R_ssim_loss : 0.399077 |  R_vgg_loss : 0.650702 |  total_loss : 1.134062 |  lr : 0.0001000
+Train: Epoch 0: 42/475 with  ssim : 0.598928 |  psnr : 13.968291 |  P_loss : 0.000067 |  Q_loss : 0.037829 |  R_L2_loss : 0.044671 |  L_tv_loss : 0.000035 |  R_ssim_loss : 0.401072 |  R_vgg_loss : 0.651185 |  total_loss : 1.135529 |  lr : 0.0001000
+Train: Epoch 0: 43/475 with  ssim : 0.600859 |  psnr : 13.977203 |  P_loss : 0.000072 |  Q_loss : 0.037031 |  R_L2_loss : 0.044488 |  L_tv_loss : 0.000040 |  R_ssim_loss : 0.399141 |  R_vgg_loss : 0.647638 |  total_loss : 1.129167 |  lr : 0.0001000
+Train: Epoch 0: 44/475 with  ssim : 0.604024 |  psnr : 13.958666 |  P_loss : 0.000082 |  Q_loss : 0.036310 |  R_L2_loss : 0.044577 |  L_tv_loss : 0.000051 |  R_ssim_loss : 0.395976 |  R_vgg_loss : 0.646194 |  total_loss : 1.124152 |  lr : 0.0001000
+Train: Epoch 0: 45/475 with  ssim : 0.607068 |  psnr : 13.974997 |  P_loss : 0.000093 |  Q_loss : 0.035608 |  R_L2_loss : 0.044343 |  L_tv_loss : 0.000059 |  R_ssim_loss : 0.392932 |  R_vgg_loss : 0.645949 |  total_loss : 1.120105 |  lr : 0.0001000
+Train: Epoch 0: 46/475 with  ssim : 0.610441 |  psnr : 14.150359 |  P_loss : 0.000104 |  Q_loss : 0.034964 |  R_L2_loss : 0.043527 |  L_tv_loss : 0.000071 |  R_ssim_loss : 0.389559 |  R_vgg_loss : 0.645573 |  total_loss : 1.115150 |  lr : 0.0001000
+Train: Epoch 0: 47/475 with  ssim : 0.611025 |  psnr : 14.164655 |  P_loss : 0.000113 |  Q_loss : 0.034357 |  R_L2_loss : 0.043305 |  L_tv_loss : 0.000079 |  R_ssim_loss : 0.388975 |  R_vgg_loss : 0.645197 |  total_loss : 1.113530 |  lr : 0.0001000
+Train: Epoch 0: 48/475 with  ssim : 0.609956 |  psnr : 14.123171 |  P_loss : 0.000120 |  Q_loss : 0.033709 |  R_L2_loss : 0.043670 |  L_tv_loss : 0.000082 |  R_ssim_loss : 0.390044 |  R_vgg_loss : 0.644232 |  total_loss : 1.113419 |  lr : 0.0001000
+Train: Epoch 0: 49/475 with  ssim : 0.610393 |  psnr : 14.096372 |  P_loss : 0.000125 |  Q_loss : 0.033077 |  R_L2_loss : 0.043850 |  L_tv_loss : 0.000084 |  R_ssim_loss : 0.389607 |  R_vgg_loss : 0.642787 |  total_loss : 1.111119 |  lr : 0.0001000
+Train: Epoch 0: 50/475 with  ssim : 0.612917 |  psnr : 14.115187 |  P_loss : 0.000132 |  Q_loss : 0.032554 |  R_L2_loss : 0.043603 |  L_tv_loss : 0.000091 |  R_ssim_loss : 0.387083 |  R_vgg_loss : 0.643298 |  total_loss : 1.108489 |  lr : 0.0001000
+Train: Epoch 0: 51/475 with  ssim : 0.612477 |  psnr : 14.167179 |  P_loss : 0.000136 |  Q_loss : 0.031979 |  R_L2_loss : 0.043164 |  L_tv_loss : 0.000092 |  R_ssim_loss : 0.387523 |  R_vgg_loss : 0.645384 |  total_loss : 1.110031 |  lr : 0.0001000
+Train: Epoch 0: 52/475 with  ssim : 0.614290 |  psnr : 14.152344 |  P_loss : 0.000140 |  Q_loss : 0.031545 |  R_L2_loss : 0.043216 |  L_tv_loss : 0.000097 |  R_ssim_loss : 0.385710 |  R_vgg_loss : 0.646278 |  total_loss : 1.108838 |  lr : 0.0001000
+Train: Epoch 0: 53/475 with  ssim : 0.614401 |  psnr : 14.117799 |  P_loss : 0.000142 |  Q_loss : 0.031224 |  R_L2_loss : 0.043509 |  L_tv_loss : 0.000102 |  R_ssim_loss : 0.385599 |  R_vgg_loss : 0.647191 |  total_loss : 1.109714 |  lr : 0.0001000
+Train: Epoch 0: 54/475 with  ssim : 0.616128 |  psnr : 14.111056 |  P_loss : 0.000145 |  Q_loss : 0.030775 |  R_L2_loss : 0.043486 |  L_tv_loss : 0.000104 |  R_ssim_loss : 0.383872 |  R_vgg_loss : 0.646770 |  total_loss : 1.107130 |  lr : 0.0001000
+Train: Epoch 0: 55/475 with  ssim : 0.615142 |  psnr : 14.146055 |  P_loss : 0.000147 |  Q_loss : 0.030310 |  R_L2_loss : 0.043150 |  L_tv_loss : 0.000105 |  R_ssim_loss : 0.384858 |  R_vgg_loss : 0.650143 |  total_loss : 1.110699 |  lr : 0.0001000
+Train: Epoch 0: 56/475 with  ssim : 0.617501 |  psnr : 14.191295 |  P_loss : 0.000150 |  Q_loss : 0.030118 |  R_L2_loss : 0.042766 |  L_tv_loss : 0.000108 |  R_ssim_loss : 0.382499 |  R_vgg_loss : 0.649061 |  total_loss : 1.106754 |  lr : 0.0001000
+Train: Epoch 0: 57/475 with  ssim : 0.620381 |  psnr : 14.240446 |  P_loss : 0.000153 |  Q_loss : 0.029738 |  R_L2_loss : 0.042370 |  L_tv_loss : 0.000109 |  R_ssim_loss : 0.379619 |  R_vgg_loss : 0.647685 |  total_loss : 1.101740 |  lr : 0.0001000
+Train: Epoch 0: 58/475 with  ssim : 0.622141 |  psnr : 14.290816 |  P_loss : 0.000156 |  Q_loss : 0.029251 |  R_L2_loss : 0.041973 |  L_tv_loss : 0.000108 |  R_ssim_loss : 0.377859 |  R_vgg_loss : 0.646917 |  total_loss : 1.098312 |  lr : 0.0000100
+Train: Epoch 0: 59/475 with  ssim : 0.625152 |  psnr : 14.361337 |  P_loss : 0.000158 |  Q_loss : 0.028804 |  R_L2_loss : 0.041508 |  L_tv_loss : 0.000107 |  R_ssim_loss : 0.374848 |  R_vgg_loss : 0.642688 |  total_loss : 1.090145 |  lr : 0.0000100
+Train: Epoch 0: 60/475 with  ssim : 0.625615 |  psnr : 14.480708 |  P_loss : 0.000161 |  Q_loss : 0.028343 |  R_L2_loss : 0.040940 |  L_tv_loss : 0.000106 |  R_ssim_loss : 0.374385 |  R_vgg_loss : 0.643951 |  total_loss : 1.089898 |  lr : 0.0000100
+Train: Epoch 0: 61/475 with  ssim : 0.625901 |  psnr : 14.540142 |  P_loss : 0.000164 |  Q_loss : 0.027900 |  R_L2_loss : 0.040526 |  L_tv_loss : 0.000105 |  R_ssim_loss : 0.374099 |  R_vgg_loss : 0.642944 |  total_loss : 1.087730 |  lr : 0.0000100
+Train: Epoch 0: 62/475 with  ssim : 0.626933 |  psnr : 14.546998 |  P_loss : 0.000167 |  Q_loss : 0.027797 |  R_L2_loss : 0.040388 |  L_tv_loss : 0.000108 |  R_ssim_loss : 0.373067 |  R_vgg_loss : 0.644725 |  total_loss : 1.088307 |  lr : 0.0000100
+Train: Epoch 0: 63/475 with  ssim : 0.628671 |  psnr : 14.532490 |  P_loss : 0.000170 |  Q_loss : 0.027761 |  R_L2_loss : 0.040436 |  L_tv_loss : 0.000112 |  R_ssim_loss : 0.371329 |  R_vgg_loss : 0.643263 |  total_loss : 1.085200 |  lr : 0.0000100
+Train: Epoch 0: 64/475 with  ssim : 0.629227 |  psnr : 14.574118 |  P_loss : 0.000174 |  Q_loss : 0.027405 |  R_L2_loss : 0.040104 |  L_tv_loss : 0.000112 |  R_ssim_loss : 0.370773 |  R_vgg_loss : 0.643664 |  total_loss : 1.084361 |  lr : 0.0000100
+Train: Epoch 0: 65/475 with  ssim : 0.629413 |  psnr : 14.554213 |  P_loss : 0.000176 |  Q_loss : 0.027020 |  R_L2_loss : 0.040212 |  L_tv_loss : 0.000111 |  R_ssim_loss : 0.370587 |  R_vgg_loss : 0.644146 |  total_loss : 1.084368 |  lr : 0.0000100
+Train: Epoch 0: 66/475 with  ssim : 0.629607 |  psnr : 14.584870 |  P_loss : 0.000178 |  Q_loss : 0.026646 |  R_L2_loss : 0.039937 |  L_tv_loss : 0.000111 |  R_ssim_loss : 0.370393 |  R_vgg_loss : 0.644992 |  total_loss : 1.084359 |  lr : 0.0000100
+Train: Epoch 0: 67/475 with  ssim : 0.628414 |  psnr : 14.516914 |  P_loss : 0.000180 |  Q_loss : 0.026309 |  R_L2_loss : 0.040833 |  L_tv_loss : 0.000110 |  R_ssim_loss : 0.371586 |  R_vgg_loss : 0.644866 |  total_loss : 1.085984 |  lr : 0.0000100
+Train: Epoch 0: 68/475 with  ssim : 0.628734 |  psnr : 14.517067 |  P_loss : 0.000182 |  Q_loss : 0.026008 |  R_L2_loss : 0.040752 |  L_tv_loss : 0.000111 |  R_ssim_loss : 0.371266 |  R_vgg_loss : 0.645155 |  total_loss : 1.085576 |  lr : 0.0000100
+Train: Epoch 0: 69/475 with  ssim : 0.629690 |  psnr : 14.473205 |  P_loss : 0.000184 |  Q_loss : 0.025731 |  R_L2_loss : 0.041194 |  L_tv_loss : 0.000111 |  R_ssim_loss : 0.370310 |  R_vgg_loss : 0.645458 |  total_loss : 1.085096 |  lr : 0.0000100
+Train: Epoch 0: 70/475 with  ssim : 0.630813 |  psnr : 14.459281 |  P_loss : 0.000185 |  Q_loss : 0.025396 |  R_L2_loss : 0.041245 |  L_tv_loss : 0.000110 |  R_ssim_loss : 0.369187 |  R_vgg_loss : 0.643796 |  total_loss : 1.082015 |  lr : 0.0000100
+Train: Epoch 0: 71/475 with  ssim : 0.631272 |  psnr : 14.421058 |  P_loss : 0.000187 |  Q_loss : 0.025102 |  R_L2_loss : 0.041610 |  L_tv_loss : 0.000110 |  R_ssim_loss : 0.368728 |  R_vgg_loss : 0.642503 |  total_loss : 1.080334 |  lr : 0.0000100
+Train: Epoch 0: 72/475 with  ssim : 0.631946 |  psnr : 14.387898 |  P_loss : 0.000190 |  Q_loss : 0.024890 |  R_L2_loss : 0.041904 |  L_tv_loss : 0.000111 |  R_ssim_loss : 0.368054 |  R_vgg_loss : 0.642597 |  total_loss : 1.079865 |  lr : 0.0000100
+Train: Epoch 0: 73/475 with  ssim : 0.633233 |  psnr : 14.458831 |  P_loss : 0.000191 |  Q_loss : 0.024615 |  R_L2_loss : 0.041485 |  L_tv_loss : 0.000111 |  R_ssim_loss : 0.366767 |  R_vgg_loss : 0.641980 |  total_loss : 1.077265 |  lr : 0.0000100
+Train: Epoch 0: 74/475 with  ssim : 0.634234 |  psnr : 14.419274 |  P_loss : 0.000192 |  Q_loss : 0.024333 |  R_L2_loss : 0.041877 |  L_tv_loss : 0.000111 |  R_ssim_loss : 0.365766 |  R_vgg_loss : 0.640100 |  total_loss : 1.074488 |  lr : 0.0000100
+Train: Epoch 0: 75/475 with  ssim : 0.635251 |  psnr : 14.386051 |  P_loss : 0.000194 |  Q_loss : 0.024221 |  R_L2_loss : 0.042177 |  L_tv_loss : 0.000113 |  R_ssim_loss : 0.364749 |  R_vgg_loss : 0.639203 |  total_loss : 1.072799 |  lr : 0.0000100
+Train: Epoch 0: 76/475 with  ssim : 0.636041 |  psnr : 14.398904 |  P_loss : 0.000196 |  Q_loss : 0.023960 |  R_L2_loss : 0.042006 |  L_tv_loss : 0.000113 |  R_ssim_loss : 0.363959 |  R_vgg_loss : 0.638979 |  total_loss : 1.071351 |  lr : 0.0000100
+Train: Epoch 0: 77/475 with  ssim : 0.637825 |  psnr : 14.394523 |  P_loss : 0.000197 |  Q_loss : 0.024191 |  R_L2_loss : 0.041971 |  L_tv_loss : 0.000119 |  R_ssim_loss : 0.362175 |  R_vgg_loss : 0.640534 |  total_loss : 1.071439 |  lr : 0.0000100
+Train: Epoch 0: 78/475 with  ssim : 0.637757 |  psnr : 14.411368 |  P_loss : 0.000198 |  Q_loss : 0.024000 |  R_L2_loss : 0.041778 |  L_tv_loss : 0.000119 |  R_ssim_loss : 0.362243 |  R_vgg_loss : 0.641895 |  total_loss : 1.072497 |  lr : 0.0000100
+Train: Epoch 0: 79/475 with  ssim : 0.639109 |  psnr : 14.406494 |  P_loss : 0.000200 |  Q_loss : 0.023894 |  R_L2_loss : 0.041751 |  L_tv_loss : 0.000121 |  R_ssim_loss : 0.360891 |  R_vgg_loss : 0.642205 |  total_loss : 1.071362 |  lr : 0.0000100
+Train: Epoch 0: 80/475 with  ssim : 0.638268 |  psnr : 14.377529 |  P_loss : 0.000202 |  Q_loss : 0.023627 |  R_L2_loss : 0.042004 |  L_tv_loss : 0.000120 |  R_ssim_loss : 0.361732 |  R_vgg_loss : 0.644498 |  total_loss : 1.074473 |  lr : 0.0000100
+Train: Epoch 0: 81/475 with  ssim : 0.639301 |  psnr : 14.412008 |  P_loss : 0.000203 |  Q_loss : 0.023480 |  R_L2_loss : 0.041724 |  L_tv_loss : 0.000122 |  R_ssim_loss : 0.360699 |  R_vgg_loss : 0.643839 |  total_loss : 1.072377 |  lr : 0.0000100
+Train: Epoch 0: 82/475 with  ssim : 0.638199 |  psnr : 14.374619 |  P_loss : 0.000205 |  Q_loss : 0.023207 |  R_L2_loss : 0.042113 |  L_tv_loss : 0.000121 |  R_ssim_loss : 0.361801 |  R_vgg_loss : 0.643917 |  total_loss : 1.073656 |  lr : 0.0000100
+Train: Epoch 0: 83/475 with  ssim : 0.639222 |  psnr : 14.405931 |  P_loss : 0.000205 |  Q_loss : 0.022994 |  R_L2_loss : 0.041848 |  L_tv_loss : 0.000121 |  R_ssim_loss : 0.360778 |  R_vgg_loss : 0.644307 |  total_loss : 1.072546 |  lr : 0.0000100
+Train: Epoch 0: 84/475 with  ssim : 0.640836 |  psnr : 14.363224 |  P_loss : 0.000208 |  Q_loss : 0.022893 |  R_L2_loss : 0.042340 |  L_tv_loss : 0.000123 |  R_ssim_loss : 0.359164 |  R_vgg_loss : 0.644137 |  total_loss : 1.071197 |  lr : 0.0000100
+Train: Epoch 0: 85/475 with  ssim : 0.641291 |  psnr : 14.327101 |  P_loss : 0.000209 |  Q_loss : 0.022653 |  R_L2_loss : 0.042718 |  L_tv_loss : 0.000122 |  R_ssim_loss : 0.358709 |  R_vgg_loss : 0.642729 |  total_loss : 1.069467 |  lr : 0.0000100
+Train: Epoch 0: 86/475 with  ssim : 0.642639 |  psnr : 14.316186 |  P_loss : 0.000211 |  Q_loss : 0.022431 |  R_L2_loss : 0.042756 |  L_tv_loss : 0.000122 |  R_ssim_loss : 0.357361 |  R_vgg_loss : 0.640624 |  total_loss : 1.065830 |  lr : 0.0000100
+Train: Epoch 0: 87/475 with  ssim : 0.641697 |  psnr : 14.326418 |  P_loss : 0.000213 |  Q_loss : 0.022189 |  R_L2_loss : 0.042612 |  L_tv_loss : 0.000122 |  R_ssim_loss : 0.358303 |  R_vgg_loss : 0.641679 |  total_loss : 1.067430 |  lr : 0.0000100
+Train: Epoch 0: 88/475 with  ssim : 0.643688 |  psnr : 14.476364 |  P_loss : 0.000213 |  Q_loss : 0.022038 |  R_L2_loss : 0.042152 |  L_tv_loss : 0.000122 |  R_ssim_loss : 0.356312 |  R_vgg_loss : 0.639012 |  total_loss : 1.062176 |  lr : 0.0000100
+Train: Epoch 0: 89/475 with  ssim : 0.645449 |  psnr : 14.516054 |  P_loss : 0.000216 |  Q_loss : 0.021975 |  R_L2_loss : 0.041858 |  L_tv_loss : 0.000125 |  R_ssim_loss : 0.354551 |  R_vgg_loss : 0.639100 |  total_loss : 1.060201 |  lr : 0.0000100
+Train: Epoch 0: 90/475 with  ssim : 0.646611 |  psnr : 14.511125 |  P_loss : 0.000218 |  Q_loss : 0.022076 |  R_L2_loss : 0.041829 |  L_tv_loss : 0.000130 |  R_ssim_loss : 0.353389 |  R_vgg_loss : 0.639123 |  total_loss : 1.059242 |  lr : 0.0000100
+Train: Epoch 0: 91/475 with  ssim : 0.647052 |  psnr : 14.475818 |  P_loss : 0.000220 |  Q_loss : 0.022010 |  R_L2_loss : 0.042187 |  L_tv_loss : 0.000133 |  R_ssim_loss : 0.352948 |  R_vgg_loss : 0.640961 |  total_loss : 1.060984 |  lr : 0.0000100
+Train: Epoch 0: 92/475 with  ssim : 0.646374 |  psnr : 14.474989 |  P_loss : 0.000222 |  Q_loss : 0.021876 |  R_L2_loss : 0.042123 |  L_tv_loss : 0.000134 |  R_ssim_loss : 0.353626 |  R_vgg_loss : 0.644153 |  total_loss : 1.064677 |  lr : 0.0000100
+Train: Epoch 0: 93/475 with  ssim : 0.647922 |  psnr : 14.542524 |  P_loss : 0.000223 |  Q_loss : 0.021672 |  R_L2_loss : 0.041763 |  L_tv_loss : 0.000134 |  R_ssim_loss : 0.352078 |  R_vgg_loss : 0.642340 |  total_loss : 1.060747 |  lr : 0.0000100
+Train: Epoch 0: 94/475 with  ssim : 0.648867 |  psnr : 14.587909 |  P_loss : 0.000223 |  Q_loss : 0.021460 |  R_L2_loss : 0.041461 |  L_tv_loss : 0.000133 |  R_ssim_loss : 0.351133 |  R_vgg_loss : 0.639925 |  total_loss : 1.056858 |  lr : 0.0000100
+Train: Epoch 0: 95/475 with  ssim : 0.650692 |  psnr : 14.618477 |  P_loss : 0.000224 |  Q_loss : 0.021688 |  R_L2_loss : 0.041213 |  L_tv_loss : 0.000140 |  R_ssim_loss : 0.349308 |  R_vgg_loss : 0.640296 |  total_loss : 1.055538 |  lr : 0.0000100
+Train: Epoch 0: 96/475 with  ssim : 0.652736 |  psnr : 14.631441 |  P_loss : 0.000225 |  Q_loss : 0.021668 |  R_L2_loss : 0.041055 |  L_tv_loss : 0.000144 |  R_ssim_loss : 0.347264 |  R_vgg_loss : 0.640323 |  total_loss : 1.053412 |  lr : 0.0000100
+Train: Epoch 0: 97/475 with  ssim : 0.652535 |  psnr : 14.598684 |  P_loss : 0.000227 |  Q_loss : 0.021458 |  R_L2_loss : 0.041371 |  L_tv_loss : 0.000143 |  R_ssim_loss : 0.347465 |  R_vgg_loss : 0.639977 |  total_loss : 1.053358 |  lr : 0.0000100
+Train: Epoch 0: 98/475 with  ssim : 0.652288 |  psnr : 14.563877 |  P_loss : 0.000229 |  Q_loss : 0.021271 |  R_L2_loss : 0.041728 |  L_tv_loss : 0.000143 |  R_ssim_loss : 0.347712 |  R_vgg_loss : 0.639979 |  total_loss : 1.053778 |  lr : 0.0000100
+Train: Epoch 0: 99/475 with  ssim : 0.652831 |  psnr : 14.540963 |  P_loss : 0.000230 |  Q_loss : 0.021096 |  R_L2_loss : 0.041903 |  L_tv_loss : 0.000143 |  R_ssim_loss : 0.347169 |  R_vgg_loss : 0.638935 |  total_loss : 1.052191 |  lr : 0.0000100
+Train: Epoch 0: 100/475 with  ssim : 0.651189 |  psnr : 14.530664 |  P_loss : 0.000230 |  Q_loss : 0.020898 |  R_L2_loss : 0.041931 |  L_tv_loss : 0.000142 |  R_ssim_loss : 0.348811 |  R_vgg_loss : 0.640635 |  total_loss : 1.055346 |  lr : 0.0000100
+Train: Epoch 0: 101/475 with  ssim : 0.652257 |  psnr : 14.596916 |  P_loss : 0.000231 |  Q_loss : 0.020760 |  R_L2_loss : 0.041593 |  L_tv_loss : 0.000143 |  R_ssim_loss : 0.347743 |  R_vgg_loss : 0.638978 |  total_loss : 1.052159 |  lr : 0.0000100
+Train: Epoch 0: 102/475 with  ssim : 0.653212 |  psnr : 14.628923 |  P_loss : 0.000231 |  Q_loss : 0.020591 |  R_L2_loss : 0.041346 |  L_tv_loss : 0.000143 |  R_ssim_loss : 0.346788 |  R_vgg_loss : 0.637804 |  total_loss : 1.049610 |  lr : 0.0000100
+Train: Epoch 0: 103/475 with  ssim : 0.652566 |  psnr : 14.596833 |  P_loss : 0.000232 |  Q_loss : 0.020427 |  R_L2_loss : 0.041663 |  L_tv_loss : 0.000142 |  R_ssim_loss : 0.347434 |  R_vgg_loss : 0.638327 |  total_loss : 1.050931 |  lr : 0.0000100
+Train: Epoch 0: 104/475 with  ssim : 0.652321 |  psnr : 14.613579 |  P_loss : 0.000234 |  Q_loss : 0.020377 |  R_L2_loss : 0.041487 |  L_tv_loss : 0.000145 |  R_ssim_loss : 0.347679 |  R_vgg_loss : 0.640238 |  total_loss : 1.052917 |  lr : 0.0000100
+Train: Epoch 0: 105/475 with  ssim : 0.654370 |  psnr : 14.665531 |  P_loss : 0.000236 |  Q_loss : 0.020383 |  R_L2_loss : 0.041187 |  L_tv_loss : 0.000150 |  R_ssim_loss : 0.345630 |  R_vgg_loss : 0.640550 |  total_loss : 1.050976 |  lr : 0.0000100
+Train: Epoch 0: 106/475 with  ssim : 0.655619 |  psnr : 14.661030 |  P_loss : 0.000237 |  Q_loss : 0.020293 |  R_L2_loss : 0.041159 |  L_tv_loss : 0.000151 |  R_ssim_loss : 0.344381 |  R_vgg_loss : 0.640358 |  total_loss : 1.049457 |  lr : 0.0000100
+Train: Epoch 0: 107/475 with  ssim : 0.655977 |  psnr : 14.648902 |  P_loss : 0.000238 |  Q_loss : 0.020196 |  R_L2_loss : 0.041206 |  L_tv_loss : 0.000153 |  R_ssim_loss : 0.344023 |  R_vgg_loss : 0.640703 |  total_loss : 1.049420 |  lr : 0.0000100
+Train: Epoch 0: 108/475 with  ssim : 0.656749 |  psnr : 14.647822 |  P_loss : 0.000238 |  Q_loss : 0.020148 |  R_L2_loss : 0.041151 |  L_tv_loss : 0.000155 |  R_ssim_loss : 0.343251 |  R_vgg_loss : 0.639428 |  total_loss : 1.047315 |  lr : 0.0000100
+Train: Epoch 0: 109/475 with  ssim : 0.656641 |  psnr : 14.637068 |  P_loss : 0.000239 |  Q_loss : 0.020039 |  R_L2_loss : 0.041186 |  L_tv_loss : 0.000156 |  R_ssim_loss : 0.343359 |  R_vgg_loss : 0.639040 |  total_loss : 1.046983 |  lr : 0.0000100
+Train: Epoch 0: 110/475 with  ssim : 0.656722 |  psnr : 14.631475 |  P_loss : 0.000240 |  Q_loss : 0.019870 |  R_L2_loss : 0.041172 |  L_tv_loss : 0.000155 |  R_ssim_loss : 0.343278 |  R_vgg_loss : 0.638150 |  total_loss : 1.045815 |  lr : 0.0000100
+Train: Epoch 0: 111/475 with  ssim : 0.656831 |  psnr : 14.622716 |  P_loss : 0.000241 |  Q_loss : 0.019701 |  R_L2_loss : 0.041190 |  L_tv_loss : 0.000154 |  R_ssim_loss : 0.343169 |  R_vgg_loss : 0.637433 |  total_loss : 1.044821 |  lr : 0.0000100
+Train: Epoch 0: 112/475 with  ssim : 0.656320 |  psnr : 14.623616 |  P_loss : 0.000242 |  Q_loss : 0.019556 |  R_L2_loss : 0.041124 |  L_tv_loss : 0.000155 |  R_ssim_loss : 0.343680 |  R_vgg_loss : 0.639314 |  total_loss : 1.047009 |  lr : 0.0000100
+Train: Epoch 0: 113/475 with  ssim : 0.656633 |  psnr : 14.625968 |  P_loss : 0.000243 |  Q_loss : 0.019392 |  R_L2_loss : 0.041047 |  L_tv_loss : 0.000154 |  R_ssim_loss : 0.343367 |  R_vgg_loss : 0.639479 |  total_loss : 1.046607 |  lr : 0.0000100
+Train: Epoch 0: 114/475 with  ssim : 0.656861 |  psnr : 14.638867 |  P_loss : 0.000245 |  Q_loss : 0.019293 |  R_L2_loss : 0.040903 |  L_tv_loss : 0.000155 |  R_ssim_loss : 0.343139 |  R_vgg_loss : 0.640891 |  total_loss : 1.047580 |  lr : 0.0000100
+Train: Epoch 0: 115/475 with  ssim : 0.656798 |  psnr : 14.675684 |  P_loss : 0.000245 |  Q_loss : 0.019146 |  R_L2_loss : 0.040662 |  L_tv_loss : 0.000155 |  R_ssim_loss : 0.343202 |  R_vgg_loss : 0.640026 |  total_loss : 1.046384 |  lr : 0.0000100
+Train: Epoch 0: 116/475 with  ssim : 0.657129 |  psnr : 14.729210 |  P_loss : 0.000247 |  Q_loss : 0.018991 |  R_L2_loss : 0.040383 |  L_tv_loss : 0.000154 |  R_ssim_loss : 0.342871 |  R_vgg_loss : 0.639108 |  total_loss : 1.044687 |  lr : 0.0000100
+Train: Epoch 0: 117/475 with  ssim : 0.656515 |  psnr : 14.735497 |  P_loss : 0.000247 |  Q_loss : 0.018924 |  R_L2_loss : 0.040281 |  L_tv_loss : 0.000156 |  R_ssim_loss : 0.343485 |  R_vgg_loss : 0.639152 |  total_loss : 1.045211 |  lr : 0.0000100
+Train: Epoch 0: 118/475 with  ssim : 0.656574 |  psnr : 14.729746 |  P_loss : 0.000248 |  Q_loss : 0.018780 |  R_L2_loss : 0.040273 |  L_tv_loss : 0.000156 |  R_ssim_loss : 0.343426 |  R_vgg_loss : 0.638365 |  total_loss : 1.044203 |  lr : 0.0000100
+Train: Epoch 0: 119/475 with  ssim : 0.657424 |  psnr : 14.730678 |  P_loss : 0.000250 |  Q_loss : 0.018719 |  R_L2_loss : 0.040211 |  L_tv_loss : 0.000158 |  R_ssim_loss : 0.342576 |  R_vgg_loss : 0.638749 |  total_loss : 1.043658 |  lr : 0.0000100
+Train: Epoch 0: 120/475 with  ssim : 0.657700 |  psnr : 14.765840 |  P_loss : 0.000250 |  Q_loss : 0.018591 |  R_L2_loss : 0.039983 |  L_tv_loss : 0.000157 |  R_ssim_loss : 0.342300 |  R_vgg_loss : 0.638111 |  total_loss : 1.042384 |  lr : 0.0000100
+Train: Epoch 0: 121/475 with  ssim : 0.656960 |  psnr : 14.761558 |  P_loss : 0.000251 |  Q_loss : 0.018460 |  R_L2_loss : 0.039964 |  L_tv_loss : 0.000157 |  R_ssim_loss : 0.343040 |  R_vgg_loss : 0.640266 |  total_loss : 1.045129 |  lr : 0.0000100
+Train: Epoch 0: 122/475 with  ssim : 0.657327 |  psnr : 14.775728 |  P_loss : 0.000252 |  Q_loss : 0.018401 |  R_L2_loss : 0.039821 |  L_tv_loss : 0.000160 |  R_ssim_loss : 0.342673 |  R_vgg_loss : 0.640810 |  total_loss : 1.045147 |  lr : 0.0000100
+Train: Epoch 0: 123/475 with  ssim : 0.658246 |  psnr : 14.793316 |  P_loss : 0.000253 |  Q_loss : 0.018285 |  R_L2_loss : 0.039662 |  L_tv_loss : 0.000160 |  R_ssim_loss : 0.341754 |  R_vgg_loss : 0.639779 |  total_loss : 1.042927 |  lr : 0.0000100
+Train: Epoch 0: 124/475 with  ssim : 0.657090 |  psnr : 14.767579 |  P_loss : 0.000253 |  Q_loss : 0.018219 |  R_L2_loss : 0.039901 |  L_tv_loss : 0.000161 |  R_ssim_loss : 0.342910 |  R_vgg_loss : 0.642615 |  total_loss : 1.047122 |  lr : 0.0000100
+Train: Epoch 0: 125/475 with  ssim : 0.657570 |  psnr : 14.776341 |  P_loss : 0.000254 |  Q_loss : 0.018108 |  R_L2_loss : 0.039790 |  L_tv_loss : 0.000161 |  R_ssim_loss : 0.342430 |  R_vgg_loss : 0.642006 |  total_loss : 1.045816 |  lr : 0.0000100
+Train: Epoch 0: 126/475 with  ssim : 0.657407 |  psnr : 14.741141 |  P_loss : 0.000256 |  Q_loss : 0.018020 |  R_L2_loss : 0.040211 |  L_tv_loss : 0.000162 |  R_ssim_loss : 0.342593 |  R_vgg_loss : 0.642531 |  total_loss : 1.046856 |  lr : 0.0000100
+Train: Epoch 0: 127/475 with  ssim : 0.657200 |  psnr : 14.731596 |  P_loss : 0.000258 |  Q_loss : 0.017922 |  R_L2_loss : 0.040244 |  L_tv_loss : 0.000163 |  R_ssim_loss : 0.342800 |  R_vgg_loss : 0.644062 |  total_loss : 1.048544 |  lr : 0.0000100
+Train: Epoch 0: 128/475 with  ssim : 0.657969 |  psnr : 14.727598 |  P_loss : 0.000259 |  Q_loss : 0.017917 |  R_L2_loss : 0.040226 |  L_tv_loss : 0.000166 |  R_ssim_loss : 0.342031 |  R_vgg_loss : 0.644645 |  total_loss : 1.048402 |  lr : 0.0000100
+Train: Epoch 0: 129/475 with  ssim : 0.657593 |  psnr : 14.727331 |  P_loss : 0.000261 |  Q_loss : 0.017798 |  R_L2_loss : 0.040177 |  L_tv_loss : 0.000166 |  R_ssim_loss : 0.342407 |  R_vgg_loss : 0.645284 |  total_loss : 1.049247 |  lr : 0.0000100
+Train: Epoch 0: 130/475 with  ssim : 0.657678 |  psnr : 14.707541 |  P_loss : 0.000263 |  Q_loss : 0.017687 |  R_L2_loss : 0.040337 |  L_tv_loss : 0.000166 |  R_ssim_loss : 0.342322 |  R_vgg_loss : 0.645666 |  total_loss : 1.049597 |  lr : 0.0000100
+Train: Epoch 0: 131/475 with  ssim : 0.657598 |  psnr : 14.712665 |  P_loss : 0.000264 |  Q_loss : 0.017590 |  R_L2_loss : 0.040251 |  L_tv_loss : 0.000167 |  R_ssim_loss : 0.342402 |  R_vgg_loss : 0.646325 |  total_loss : 1.050165 |  lr : 0.0000100
+Train: Epoch 0: 132/475 with  ssim : 0.657606 |  psnr : 14.696382 |  P_loss : 0.000265 |  Q_loss : 0.017469 |  R_L2_loss : 0.040367 |  L_tv_loss : 0.000166 |  R_ssim_loss : 0.342394 |  R_vgg_loss : 0.644888 |  total_loss : 1.048702 |  lr : 0.0000100
+Train: Epoch 0: 133/475 with  ssim : 0.658414 |  psnr : 14.740053 |  P_loss : 0.000265 |  Q_loss : 0.017348 |  R_L2_loss : 0.040131 |  L_tv_loss : 0.000165 |  R_ssim_loss : 0.341586 |  R_vgg_loss : 0.643846 |  total_loss : 1.046481 |  lr : 0.0000100
+Train: Epoch 0: 134/475 with  ssim : 0.658944 |  psnr : 14.786521 |  P_loss : 0.000265 |  Q_loss : 0.017296 |  R_L2_loss : 0.039893 |  L_tv_loss : 0.000166 |  R_ssim_loss : 0.341056 |  R_vgg_loss : 0.643851 |  total_loss : 1.045686 |  lr : 0.0000100
+Train: Epoch 0: 135/475 with  ssim : 0.659346 |  psnr : 14.780340 |  P_loss : 0.000267 |  Q_loss : 0.017181 |  R_L2_loss : 0.039896 |  L_tv_loss : 0.000166 |  R_ssim_loss : 0.340654 |  R_vgg_loss : 0.643767 |  total_loss : 1.045083 |  lr : 0.0000100
+Train: Epoch 0: 136/475 with  ssim : 0.659697 |  psnr : 14.807504 |  P_loss : 0.000269 |  Q_loss : 0.017084 |  R_L2_loss : 0.039708 |  L_tv_loss : 0.000166 |  R_ssim_loss : 0.340303 |  R_vgg_loss : 0.643320 |  total_loss : 1.044003 |  lr : 0.0000100
+Train: Epoch 0: 137/475 with  ssim : 0.660050 |  psnr : 14.788641 |  P_loss : 0.000269 |  Q_loss : 0.017040 |  R_L2_loss : 0.039856 |  L_tv_loss : 0.000168 |  R_ssim_loss : 0.339950 |  R_vgg_loss : 0.643567 |  total_loss : 1.044036 |  lr : 0.0000100
+Train: Epoch 0: 138/475 with  ssim : 0.659583 |  psnr : 14.769684 |  P_loss : 0.000271 |  Q_loss : 0.017053 |  R_L2_loss : 0.040007 |  L_tv_loss : 0.000171 |  R_ssim_loss : 0.340417 |  R_vgg_loss : 0.644326 |  total_loss : 1.045493 |  lr : 0.0000100
+Train: Epoch 0: 139/475 with  ssim : 0.660066 |  psnr : 14.761724 |  P_loss : 0.000272 |  Q_loss : 0.017037 |  R_L2_loss : 0.040030 |  L_tv_loss : 0.000173 |  R_ssim_loss : 0.339934 |  R_vgg_loss : 0.645742 |  total_loss : 1.046485 |  lr : 0.0000100
+Train: Epoch 0: 140/475 with  ssim : 0.660950 |  psnr : 14.777473 |  P_loss : 0.000274 |  Q_loss : 0.016950 |  R_L2_loss : 0.039888 |  L_tv_loss : 0.000174 |  R_ssim_loss : 0.339050 |  R_vgg_loss : 0.644922 |  total_loss : 1.044561 |  lr : 0.0000100
+Train: Epoch 0: 141/475 with  ssim : 0.661328 |  psnr : 14.778210 |  P_loss : 0.000275 |  Q_loss : 0.016843 |  R_L2_loss : 0.039836 |  L_tv_loss : 0.000173 |  R_ssim_loss : 0.338672 |  R_vgg_loss : 0.643967 |  total_loss : 1.043059 |  lr : 0.0000100
+Train: Epoch 0: 142/475 with  ssim : 0.661783 |  psnr : 14.765482 |  P_loss : 0.000277 |  Q_loss : 0.016757 |  R_L2_loss : 0.039911 |  L_tv_loss : 0.000174 |  R_ssim_loss : 0.338217 |  R_vgg_loss : 0.642863 |  total_loss : 1.041497 |  lr : 0.0000100
+Train: Epoch 0: 143/475 with  ssim : 0.662610 |  psnr : 14.759834 |  P_loss : 0.000279 |  Q_loss : 0.016686 |  R_L2_loss : 0.039913 |  L_tv_loss : 0.000174 |  R_ssim_loss : 0.337390 |  R_vgg_loss : 0.642182 |  total_loss : 1.039935 |  lr : 0.0000100
+Train: Epoch 0: 144/475 with  ssim : 0.663430 |  psnr : 14.759030 |  P_loss : 0.000280 |  Q_loss : 0.016772 |  R_L2_loss : 0.039875 |  L_tv_loss : 0.000179 |  R_ssim_loss : 0.336570 |  R_vgg_loss : 0.642208 |  total_loss : 1.039283 |  lr : 0.0000100
+Train: Epoch 0: 145/475 with  ssim : 0.663546 |  psnr : 14.762227 |  P_loss : 0.000282 |  Q_loss : 0.016676 |  R_L2_loss : 0.039807 |  L_tv_loss : 0.000179 |  R_ssim_loss : 0.336454 |  R_vgg_loss : 0.642118 |  total_loss : 1.038910 |  lr : 0.0000100
+Train: Epoch 0: 146/475 with  ssim : 0.663952 |  psnr : 14.784043 |  P_loss : 0.000282 |  Q_loss : 0.016568 |  R_L2_loss : 0.039645 |  L_tv_loss : 0.000178 |  R_ssim_loss : 0.336048 |  R_vgg_loss : 0.641540 |  total_loss : 1.037638 |  lr : 0.0000100
+Train: Epoch 0: 147/475 with  ssim : 0.664126 |  psnr : 14.794406 |  P_loss : 0.000283 |  Q_loss : 0.016467 |  R_L2_loss : 0.039535 |  L_tv_loss : 0.000177 |  R_ssim_loss : 0.335874 |  R_vgg_loss : 0.641924 |  total_loss : 1.037627 |  lr : 0.0000100
+Train: Epoch 0: 148/475 with  ssim : 0.663963 |  psnr : 14.780352 |  P_loss : 0.000283 |  Q_loss : 0.016364 |  R_L2_loss : 0.039630 |  L_tv_loss : 0.000176 |  R_ssim_loss : 0.336037 |  R_vgg_loss : 0.641226 |  total_loss : 1.037068 |  lr : 0.0000100
+Train: Epoch 0: 149/475 with  ssim : 0.663717 |  psnr : 14.792417 |  P_loss : 0.000284 |  Q_loss : 0.016284 |  R_L2_loss : 0.039512 |  L_tv_loss : 0.000176 |  R_ssim_loss : 0.336283 |  R_vgg_loss : 0.641008 |  total_loss : 1.036898 |  lr : 0.0000100
+Train: Epoch 0: 150/475 with  ssim : 0.664097 |  psnr : 14.813355 |  P_loss : 0.000284 |  Q_loss : 0.016381 |  R_L2_loss : 0.039356 |  L_tv_loss : 0.000180 |  R_ssim_loss : 0.335903 |  R_vgg_loss : 0.641254 |  total_loss : 1.036777 |  lr : 0.0000100
+Train: Epoch 0: 151/475 with  ssim : 0.664358 |  psnr : 14.820589 |  P_loss : 0.000285 |  Q_loss : 0.016302 |  R_L2_loss : 0.039266 |  L_tv_loss : 0.000180 |  R_ssim_loss : 0.335642 |  R_vgg_loss : 0.641114 |  total_loss : 1.036211 |  lr : 0.0000100
+Train: Epoch 0: 152/475 with  ssim : 0.665065 |  psnr : 14.818598 |  P_loss : 0.000287 |  Q_loss : 0.016312 |  R_L2_loss : 0.039241 |  L_tv_loss : 0.000183 |  R_ssim_loss : 0.334935 |  R_vgg_loss : 0.641588 |  total_loss : 1.036016 |  lr : 0.0000100
+Train: Epoch 0: 153/475 with  ssim : 0.665725 |  psnr : 14.822656 |  P_loss : 0.000287 |  Q_loss : 0.016261 |  R_L2_loss : 0.039171 |  L_tv_loss : 0.000183 |  R_ssim_loss : 0.334275 |  R_vgg_loss : 0.640644 |  total_loss : 1.034307 |  lr : 0.0000100
+Train: Epoch 0: 154/475 with  ssim : 0.665650 |  psnr : 14.821507 |  P_loss : 0.000289 |  Q_loss : 0.016229 |  R_L2_loss : 0.039140 |  L_tv_loss : 0.000185 |  R_ssim_loss : 0.334350 |  R_vgg_loss : 0.641158 |  total_loss : 1.034861 |  lr : 0.0000100
+Train: Epoch 0: 155/475 with  ssim : 0.665729 |  psnr : 14.821718 |  P_loss : 0.000290 |  Q_loss : 0.016134 |  R_L2_loss : 0.039099 |  L_tv_loss : 0.000184 |  R_ssim_loss : 0.334271 |  R_vgg_loss : 0.640506 |  total_loss : 1.033981 |  lr : 0.0000100
+Train: Epoch 0: 156/475 with  ssim : 0.665858 |  psnr : 14.807296 |  P_loss : 0.000290 |  Q_loss : 0.016042 |  R_L2_loss : 0.039203 |  L_tv_loss : 0.000183 |  R_ssim_loss : 0.334142 |  R_vgg_loss : 0.639098 |  total_loss : 1.032444 |  lr : 0.0000100
+Train: Epoch 0: 157/475 with  ssim : 0.666049 |  psnr : 14.804288 |  P_loss : 0.000291 |  Q_loss : 0.015967 |  R_L2_loss : 0.039188 |  L_tv_loss : 0.000183 |  R_ssim_loss : 0.333951 |  R_vgg_loss : 0.638483 |  total_loss : 1.031551 |  lr : 0.0000100
+Train: Epoch 0: 158/475 with  ssim : 0.666979 |  psnr : 14.807786 |  P_loss : 0.000293 |  Q_loss : 0.015927 |  R_L2_loss : 0.039125 |  L_tv_loss : 0.000185 |  R_ssim_loss : 0.333021 |  R_vgg_loss : 0.638329 |  total_loss : 1.030388 |  lr : 0.0000100
+Train: Epoch 0: 159/475 with  ssim : 0.667974 |  psnr : 14.869096 |  P_loss : 0.000293 |  Q_loss : 0.015851 |  R_L2_loss : 0.038902 |  L_tv_loss : 0.000184 |  R_ssim_loss : 0.332026 |  R_vgg_loss : 0.636736 |  total_loss : 1.027497 |  lr : 0.0000100
+
+===== 2026-11-22 23:04:21 D:\Programs\MiniConda\envs\aml4\python.exe D:\AML_assignment4\scripts\run_official.py D:\AML_assignment4\models\URetinex-Net-PLUS\adjust_L_training.py --epoch 1 --batch_size 4 --eval_epoch 1000000 --n_cpu 4 --patch_low D:\AML_assignment4\data\UHD-LL\split_train\low --patch_high D:\AML_assignment4\data\UHD-LL\split_train\high --eval_low D:\AML_assignment4\data\UHD-LL\split_val\low --eval_high D:\AML_assignment4\data\UHD-LL\split_val\high --size 96 --fusion_model weight3 --A_model naive --fusion_layers 1 2 3 --gpu_id 0 --adjust_L_loss rec-grad-spatial --l_grad 1 --l_spa 10 --saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_adjust --adjust_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\adjust/ --milestones 483 981 2355 --min_ratio 1 --pretrain_unfolding_model_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\unfolding\unfolding_model.pth --Decom_model_low_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth --Decom_model_high_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_high_light.pth =====
+batch_size 4
+n_cpu 4
+epoch 1
+size 96
+iteration_to_print 1
+current_epoch 0
+eval_epoch 1000000
+fusion_layers [1, 2, 3]
+net_L False
+gpu_id 0
+milestones [483, 981, 2355]
+min_ratio 1.0
+patch_low D:\AML_assignment4\data\UHD-LL\split_train\low
+patch_high D:\AML_assignment4\data\UHD-LL\split_train\high
+eval_low D:\AML_assignment4\data\UHD-LL\split_val\low
+eval_high D:\AML_assignment4\data\UHD-LL\split_val\high
+saving_eval_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\eval_adjust
+l_grad 1.0
+l_spa 10.0
+adjust_L_loss rec-grad-spatial
+A_model naive
+fusion_model weight3
+init xavier
+reload True
+adjust_model_dir D:\AML_assignment4\checkpoints\URetinex-Net++\_bench\UHD-LL\adjust/
+model_path 
+Decom_model_low_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth
+Decom_model_high_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_high_light.pth
+pretrain_unfolding_model_path D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\unfolding\unfolding_model.pth
+[*]------------------------xavier initialization for model
+[*]------------------------xavier initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:262: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(path)
+ ******============>  loading pretrained Decomposition Model from: D:\AML_assignment4\models\URetinex-Net-PLUS\pretrained_model\decom\decom_low_light.pth 
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:280: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.pretrain_unfolding_model_path)
+[*]------------------------normal initialization for model
+[*]------------------------normal initialization for model
+D:\AML_assignment4\models\URetinex-Net-PLUS\adjust_L_training.py:95: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  unfolding_opts = torch.load(opts.pretrain_unfolding_model_path)["opts"]
+[run_official] name shortened: layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030  <=  layers=[1, 2, 3]-stage=3-size=96-batch=4-naive_A--weight3_fusion-NetHigh:False-Loss:[rec-grad-spatial]-weights:[l_grad:1.0-l_spa:10.00_min_ratio:1.00]
+Training the 0 epoch ...
+Train: Epoch 0: 0/475 with  grad : 0.001511 |  high_rec : 0.105247 |  spatial : 0.022246 |  total_loss : 0.329215 |  lr : 0.000100 | 
+Train: Epoch 0: 1/475 with  grad : 0.001704 |  high_rec : 0.163267 |  spatial : 0.032053 |  total_loss : 0.485498 |  lr : 0.000100 | 
+Train: Epoch 0: 2/475 with  grad : 0.002002 |  high_rec : 0.200835 |  spatial : 0.037184 |  total_loss : 0.574672 |  lr : 0.000100 | 
+Train: Epoch 0: 3/475 with  grad : 0.002096 |  high_rec : 0.190112 |  spatial : 0.036289 |  total_loss : 0.555094 |  lr : 0.000100 | 
+Train: Epoch 0: 4/475 with  grad : 0.002267 |  high_rec : 0.193327 |  spatial : 0.035544 |  total_loss : 0.551035 |  lr : 0.000100 | 
+Train: Epoch 0: 5/475 with  grad : 0.002276 |  high_rec : 0.203166 |  spatial : 0.036690 |  total_loss : 0.572343 |  lr : 0.000100 | 
+Train: Epoch 0: 6/475 with  grad : 0.002463 |  high_rec : 0.230573 |  spatial : 0.041211 |  total_loss : 0.645147 |  lr : 0.000100 | 
+Train: Epoch 0: 7/475 with  grad : 0.002361 |  high_rec : 0.225166 |  spatial : 0.039981 |  total_loss : 0.627343 |  lr : 0.000100 | 
+Train: Epoch 0: 8/475 with  grad : 0.002481 |  high_rec : 0.235366 |  spatial : 0.042179 |  total_loss : 0.659635 |  lr : 0.000100 | 
+Train: Epoch 0: 9/475 with  grad : 0.002612 |  high_rec : 0.247718 |  spatial : 0.046212 |  total_loss : 0.712446 |  lr : 0.000100 | 
+Train: Epoch 0: 10/475 with  grad : 0.002625 |  high_rec : 0.240704 |  spatial : 0.045115 |  total_loss : 0.694477 |  lr : 0.000100 | 
+Train: Epoch 0: 11/475 with  grad : 0.002871 |  high_rec : 0.235675 |  spatial : 0.044654 |  total_loss : 0.685089 |  lr : 0.000100 | 
+Train: Epoch 0: 12/475 with  grad : 0.002754 |  high_rec : 0.229665 |  spatial : 0.043224 |  total_loss : 0.664659 |  lr : 0.000100 | 
+Train: Epoch 0: 13/475 with  grad : 0.002933 |  high_rec : 0.246938 |  spatial : 0.045980 |  total_loss : 0.709667 |  lr : 0.000100 | 
+Train: Epoch 0: 14/475 with  grad : 0.002953 |  high_rec : 0.251149 |  spatial : 0.046913 |  total_loss : 0.723231 |  lr : 0.000100 | 
+Train: Epoch 0: 15/475 with  grad : 0.002835 |  high_rec : 0.237395 |  spatial : 0.044297 |  total_loss : 0.683203 |  lr : 0.000100 | 
+Train: Epoch 0: 16/475 with  grad : 0.002829 |  high_rec : 0.237700 |  spatial : 0.044470 |  total_loss : 0.685233 |  lr : 0.000100 | 
+Train: Epoch 0: 17/475 with  grad : 0.003061 |  high_rec : 0.240724 |  spatial : 0.046220 |  total_loss : 0.705988 |  lr : 0.000100 | 
+Train: Epoch 0: 18/475 with  grad : 0.003040 |  high_rec : 0.238419 |  spatial : 0.045841 |  total_loss : 0.699868 |  lr : 0.000100 | 
+Train: Epoch 0: 19/475 with  grad : 0.003000 |  high_rec : 0.239259 |  spatial : 0.045864 |  total_loss : 0.700896 |  lr : 0.000100 | 
+Train: Epoch 0: 20/475 with  grad : 0.002950 |  high_rec : 0.236617 |  spatial : 0.045095 |  total_loss : 0.690519 |  lr : 0.000100 | 
+Train: Epoch 0: 21/475 with  grad : 0.003093 |  high_rec : 0.233528 |  spatial : 0.044962 |  total_loss : 0.686239 |  lr : 0.000100 | 
+Train: Epoch 0: 22/475 with  grad : 0.003044 |  high_rec : 0.233234 |  spatial : 0.044742 |  total_loss : 0.683700 |  lr : 0.000100 | 
+Train: Epoch 0: 23/475 with  grad : 0.002990 |  high_rec : 0.229981 |  spatial : 0.044056 |  total_loss : 0.673532 |  lr : 0.000100 | 
+Train: Epoch 0: 24/475 with  grad : 0.003043 |  high_rec : 0.230605 |  spatial : 0.044390 |  total_loss : 0.677552 |  lr : 0.000100 | 
+Train: Epoch 0: 25/475 with  grad : 0.003134 |  high_rec : 0.231425 |  spatial : 0.044635 |  total_loss : 0.680907 |  lr : 0.000100 | 
+Train: Epoch 0: 26/475 with  grad : 0.003055 |  high_rec : 0.226227 |  spatial : 0.043549 |  total_loss : 0.664776 |  lr : 0.000100 | 
+Train: Epoch 0: 27/475 with  grad : 0.003028 |  high_rec : 0.219835 |  spatial : 0.042308 |  total_loss : 0.645947 |  lr : 0.000100 | 
+Train: Epoch 0: 28/475 with  grad : 0.002976 |  high_rec : 0.217336 |  spatial : 0.041723 |  total_loss : 0.637545 |  lr : 0.000100 | 
+Train: Epoch 0: 29/475 with  grad : 0.003002 |  high_rec : 0.214079 |  spatial : 0.041440 |  total_loss : 0.631482 |  lr : 0.000100 | 
+Train: Epoch 0: 30/475 with  grad : 0.003012 |  high_rec : 0.212816 |  spatial : 0.041156 |  total_loss : 0.627390 |  lr : 0.000100 | 
+Train: Epoch 0: 31/475 with  grad : 0.002989 |  high_rec : 0.213834 |  spatial : 0.041270 |  total_loss : 0.629521 |  lr : 0.000100 | 
+Train: Epoch 0: 32/475 with  grad : 0.003028 |  high_rec : 0.211892 |  spatial : 0.041017 |  total_loss : 0.625091 |  lr : 0.000100 | 
+Train: Epoch 0: 33/475 with  grad : 0.003096 |  high_rec : 0.211596 |  spatial : 0.041238 |  total_loss : 0.627070 |  lr : 0.000100 | 
+Train: Epoch 0: 34/475 with  grad : 0.003107 |  high_rec : 0.211972 |  spatial : 0.041259 |  total_loss : 0.627668 |  lr : 0.000100 | 
+Train: Epoch 0: 35/475 with  grad : 0.003169 |  high_rec : 0.213129 |  spatial : 0.041740 |  total_loss : 0.633700 |  lr : 0.000100 | 
+Train: Epoch 0: 36/475 with  grad : 0.003194 |  high_rec : 0.213635 |  spatial : 0.041768 |  total_loss : 0.634509 |  lr : 0.000100 | 
+Train: Epoch 0: 37/475 with  grad : 0.003274 |  high_rec : 0.210806 |  spatial : 0.041469 |  total_loss : 0.628768 |  lr : 0.000100 | 
+Train: Epoch 0: 38/475 with  grad : 0.003296 |  high_rec : 0.207591 |  spatial : 0.040921 |  total_loss : 0.620099 |  lr : 0.000100 | 
+Train: Epoch 0: 39/475 with  grad : 0.003338 |  high_rec : 0.204294 |  spatial : 0.040307 |  total_loss : 0.610706 |  lr : 0.000100 | 
+Train: Epoch 0: 40/475 with  grad : 0.003425 |  high_rec : 0.203072 |  spatial : 0.040357 |  total_loss : 0.610067 |  lr : 0.000100 | 
+Train: Epoch 0: 41/475 with  grad : 0.003471 |  high_rec : 0.203912 |  spatial : 0.040513 |  total_loss : 0.612518 |  lr : 0.000100 | 
+Train: Epoch 0: 42/475 with  grad : 0.003536 |  high_rec : 0.201657 |  spatial : 0.040169 |  total_loss : 0.606880 |  lr : 0.000100 | 
+Train: Epoch 0: 43/475 with  grad : 0.003652 |  high_rec : 0.202334 |  spatial : 0.040840 |  total_loss : 0.614389 |  lr : 0.000100 | 
+Train: Epoch 0: 44/475 with  grad : 0.003720 |  high_rec : 0.198813 |  spatial : 0.040255 |  total_loss : 0.605085 |  lr : 0.000100 | 
+Train: Epoch 0: 45/475 with  grad : 0.003826 |  high_rec : 0.196726 |  spatial : 0.039976 |  total_loss : 0.600310 |  lr : 0.000100 | 
+Train: Epoch 0: 46/475 with  grad : 0.003911 |  high_rec : 0.198016 |  spatial : 0.040325 |  total_loss : 0.605174 |  lr : 0.000100 | 
+Train: Epoch 0: 47/475 with  grad : 0.003995 |  high_rec : 0.196901 |  spatial : 0.040177 |  total_loss : 0.602668 |  lr : 0.000100 | 
+Train: Epoch 0: 48/475 with  grad : 0.004096 |  high_rec : 0.194016 |  spatial : 0.039728 |  total_loss : 0.595395 |  lr : 0.000100 | 
+Train: Epoch 0: 49/475 with  grad : 0.004243 |  high_rec : 0.191488 |  spatial : 0.039351 |  total_loss : 0.589240 |  lr : 0.000100 | 
+Train: Epoch 0: 50/475 with  grad : 0.004275 |  high_rec : 0.187865 |  spatial : 0.038660 |  total_loss : 0.578736 |  lr : 0.000100 | 
+Train: Epoch 0: 51/475 with  grad : 0.004342 |  high_rec : 0.185940 |  spatial : 0.038454 |  total_loss : 0.574824 |  lr : 0.000100 | 
+Train: Epoch 0: 52/475 with  grad : 0.004569 |  high_rec : 0.183489 |  spatial : 0.038213 |  total_loss : 0.570184 |  lr : 0.000100 | 
+Train: Epoch 0: 53/475 with  grad : 0.004734 |  high_rec : 0.180228 |  spatial : 0.037706 |  total_loss : 0.562018 |  lr : 0.000100 | 
+Train: Epoch 0: 54/475 with  grad : 0.004864 |  high_rec : 0.179352 |  spatial : 0.037733 |  total_loss : 0.561544 |  lr : 0.000100 | 
+Train: Epoch 0: 55/475 with  grad : 0.004951 |  high_rec : 0.177049 |  spatial : 0.037422 |  total_loss : 0.556221 |  lr : 0.000100 | 
+Train: Epoch 0: 56/475 with  grad : 0.005024 |  high_rec : 0.174192 |  spatial : 0.036906 |  total_loss : 0.548275 |  lr : 0.000100 | 
+Train: Epoch 0: 57/475 with  grad : 0.005205 |  high_rec : 0.171763 |  spatial : 0.036604 |  total_loss : 0.543003 |  lr : 0.000100 | 
+Train: Epoch 0: 58/475 with  grad : 0.005625 |  high_rec : 0.170214 |  spatial : 0.036555 |  total_loss : 0.541389 |  lr : 0.000100 | 
+Train: Epoch 0: 59/475 with  grad : 0.005700 |  high_rec : 0.167652 |  spatial : 0.036153 |  total_loss : 0.534880 |  lr : 0.000100 | 
+Train: Epoch 0: 60/475 with  grad : 0.005879 |  high_rec : 0.166071 |  spatial : 0.036047 |  total_loss : 0.532425 |  lr : 0.000100 | 
+Train: Epoch 0: 61/475 with  grad : 0.006019 |  high_rec : 0.163892 |  spatial : 0.035627 |  total_loss : 0.526177 |  lr : 0.000100 | 
+Train: Epoch 0: 62/475 with  grad : 0.006159 |  high_rec : 0.161886 |  spatial : 0.035336 |  total_loss : 0.521406 |  lr : 0.000100 | 
+Train: Epoch 0: 63/475 with  grad : 0.006347 |  high_rec : 0.159781 |  spatial : 0.035091 |  total_loss : 0.517034 |  lr : 0.000100 | 
+Train: Epoch 0: 64/475 with  grad : 0.006458 |  high_rec : 0.157608 |  spatial : 0.034763 |  total_loss : 0.511698 |  lr : 0.000100 | 
+Train: Epoch 0: 65/475 with  grad : 0.006625 |  high_rec : 0.155583 |  spatial : 0.034431 |  total_loss : 0.506515 |  lr : 0.000100 | 
+Train: Epoch 0: 66/475 with  grad : 0.006716 |  high_rec : 0.153463 |  spatial : 0.034121 |  total_loss : 0.501386 |  lr : 0.000100 | 
+Train: Epoch 0: 67/475 with  grad : 0.006927 |  high_rec : 0.152193 |  spatial : 0.034052 |  total_loss : 0.499638 |  lr : 0.000100 | 
+Train: Epoch 0: 68/475 with  grad : 0.007042 |  high_rec : 0.150416 |  spatial : 0.033692 |  total_loss : 0.494377 |  lr : 0.000100 | 
+Train: Epoch 0: 69/475 with  grad : 0.007150 |  high_rec : 0.148741 |  spatial : 0.033305 |  total_loss : 0.488945 |  lr : 0.000100 | 
+Train: Epoch 0: 70/475 with  grad : 0.007444 |  high_rec : 0.148002 |  spatial : 0.033303 |  total_loss : 0.488478 |  lr : 0.000100 | 
+Train: Epoch 0: 71/475 with  grad : 0.007712 |  high_rec : 0.147544 |  spatial : 0.033336 |  total_loss : 0.488618 |  lr : 0.000100 | 
+Train: Epoch 0: 72/475 with  grad : 0.007812 |  high_rec : 0.145737 |  spatial : 0.032991 |  total_loss : 0.483461 |  lr : 0.000100 | 
+Train: Epoch 0: 73/475 with  grad : 0.007945 |  high_rec : 0.144256 |  spatial : 0.032779 |  total_loss : 0.479991 |  lr : 0.000100 | 
+Train: Epoch 0: 74/475 with  grad : 0.008339 |  high_rec : 0.144611 |  spatial : 0.032930 |  total_loss : 0.482250 |  lr : 0.000100 | 
+Train: Epoch 0: 75/475 with  grad : 0.008506 |  high_rec : 0.143450 |  spatial : 0.032731 |  total_loss : 0.479270 |  lr : 0.000100 | 
+Train: Epoch 0: 76/475 with  grad : 0.008758 |  high_rec : 0.143228 |  spatial : 0.032682 |  total_loss : 0.478809 |  lr : 0.000100 | 
+Train: Epoch 0: 77/475 with  grad : 0.009023 |  high_rec : 0.143179 |  spatial : 0.032906 |  total_loss : 0.481262 |  lr : 0.000100 | 
+Train: Epoch 0: 78/475 with  grad : 0.009115 |  high_rec : 0.141769 |  spatial : 0.032821 |  total_loss : 0.479091 |  lr : 0.000100 | 
+Train: Epoch 0: 79/475 with  grad : 0.009287 |  high_rec : 0.141008 |  spatial : 0.032764 |  total_loss : 0.477933 |  lr : 0.000100 | 
+Train: Epoch 0: 80/475 with  grad : 0.009434 |  high_rec : 0.140296 |  spatial : 0.032689 |  total_loss : 0.476622 |  lr : 0.000100 | 
+Train: Epoch 0: 81/475 with  grad : 0.009541 |  high_rec : 0.139115 |  spatial : 0.032465 |  total_loss : 0.473307 |  lr : 0.000100 | 
+Train: Epoch 0: 82/475 with  grad : 0.009634 |  high_rec : 0.137684 |  spatial : 0.032283 |  total_loss : 0.470151 |  lr : 0.000100 | 
+Train: Epoch 0: 83/475 with  grad : 0.009772 |  high_rec : 0.136760 |  spatial : 0.032219 |  total_loss : 0.468727 |  lr : 0.000100 | 
+Train: Epoch 0: 84/475 with  grad : 0.009852 |  high_rec : 0.135850 |  spatial : 0.032124 |  total_loss : 0.466942 |  lr : 0.000100 | 
+Train: Epoch 0: 85/475 with  grad : 0.009934 |  high_rec : 0.134491 |  spatial : 0.032009 |  total_loss : 0.464513 |  lr : 0.000100 | 
+Train: Epoch 0: 86/475 with  grad : 0.010032 |  high_rec : 0.133387 |  spatial : 0.031898 |  total_loss : 0.462399 |  lr : 0.000100 | 
+Train: Epoch 0: 87/475 with  grad : 0.010109 |  high_rec : 0.132180 |  spatial : 0.031640 |  total_loss : 0.458691 |  lr : 0.000100 | 
+Train: Epoch 0: 88/475 with  grad : 0.010242 |  high_rec : 0.131189 |  spatial : 0.031512 |  total_loss : 0.456553 |  lr : 0.000100 | 
+Train: Epoch 0: 89/475 with  grad : 0.010219 |  high_rec : 0.130542 |  spatial : 0.031413 |  total_loss : 0.454887 |  lr : 0.000100 | 
+Train: Epoch 0: 90/475 with  grad : 0.010333 |  high_rec : 0.129666 |  spatial : 0.031256 |  total_loss : 0.452554 |  lr : 0.000100 | 
+Train: Epoch 0: 91/475 with  grad : 0.010471 |  high_rec : 0.128723 |  spatial : 0.031184 |  total_loss : 0.451039 |  lr : 0.000100 | 
+Train: Epoch 0: 92/475 with  grad : 0.010634 |  high_rec : 0.127772 |  spatial : 0.031141 |  total_loss : 0.449811 |  lr : 0.000100 | 
+Train: Epoch 0: 93/475 with  grad : 0.010625 |  high_rec : 0.126575 |  spatial : 0.030883 |  total_loss : 0.446032 |  lr : 0.000100 | 
+Train: Epoch 0: 94/475 with  grad : 0.010745 |  high_rec : 0.125762 |  spatial : 0.030748 |  total_loss : 0.443987 |  lr : 0.000100 | 
+Train: Epoch 0: 95/475 with  grad : 0.010754 |  high_rec : 0.124545 |  spatial : 0.030490 |  total_loss : 0.440201 |  lr : 0.000100 | 
+Train: Epoch 0: 96/475 with  grad : 0.010741 |  high_rec : 0.123358 |  spatial : 0.030256 |  total_loss : 0.436655 |  lr : 0.000100 | 
+Train: Epoch 0: 97/475 with  grad : 0.010784 |  high_rec : 0.122289 |  spatial : 0.030117 |  total_loss : 0.434246 |  lr : 0.000100 | 
+Train: Epoch 0: 98/475 with  grad : 0.010808 |  high_rec : 0.121207 |  spatial : 0.029908 |  total_loss : 0.431093 |  lr : 0.000100 | 
+Train: Epoch 0: 99/475 with  grad : 0.010848 |  high_rec : 0.120220 |  spatial : 0.029763 |  total_loss : 0.428692 |  lr : 0.000100 | 
+Train: Epoch 0: 100/475 with  grad : 0.010852 |  high_rec : 0.119089 |  spatial : 0.029521 |  total_loss : 0.425153 |  lr : 0.000100 | 
+Train: Epoch 0: 101/475 with  grad : 0.010862 |  high_rec : 0.118745 |  spatial : 0.029524 |  total_loss : 0.424846 |  lr : 0.000100 | 
+Train: Epoch 0: 102/475 with  grad : 0.010822 |  high_rec : 0.118192 |  spatial : 0.029396 |  total_loss : 0.422974 |  lr : 0.000100 | 
+Train: Epoch 0: 103/475 with  grad : 0.010790 |  high_rec : 0.117258 |  spatial : 0.029219 |  total_loss : 0.420239 |  lr : 0.000100 | 
+Train: Epoch 0: 104/475 with  grad : 0.010773 |  high_rec : 0.116265 |  spatial : 0.029030 |  total_loss : 0.417342 |  lr : 0.000100 | 
+Train: Epoch 0: 105/475 with  grad : 0.010794 |  high_rec : 0.115951 |  spatial : 0.029050 |  total_loss : 0.417249 |  lr : 0.000100 | 
+Train: Epoch 0: 106/475 with  grad : 0.010822 |  high_rec : 0.115411 |  spatial : 0.029024 |  total_loss : 0.416475 |  lr : 0.000100 | 
+Train: Epoch 0: 107/475 with  grad : 0.010800 |  high_rec : 0.114705 |  spatial : 0.028876 |  total_loss : 0.414269 |  lr : 0.000100 | 
+Train: Epoch 0: 108/475 with  grad : 0.010795 |  high_rec : 0.114227 |  spatial : 0.028822 |  total_loss : 0.413242 |  lr : 0.000100 | 
+Train: Epoch 0: 109/475 with  grad : 0.010824 |  high_rec : 0.113437 |  spatial : 0.028734 |  total_loss : 0.411602 |  lr : 0.000100 | 
+Train: Epoch 0: 110/475 with  grad : 0.010835 |  high_rec : 0.113050 |  spatial : 0.028722 |  total_loss : 0.411102 |  lr : 0.000100 | 
+Train: Epoch 0: 111/475 with  grad : 0.010813 |  high_rec : 0.112850 |  spatial : 0.028676 |  total_loss : 0.410428 |  lr : 0.000100 | 
+Train: Epoch 0: 112/475 with  grad : 0.010787 |  high_rec : 0.112879 |  spatial : 0.028720 |  total_loss : 0.410863 |  lr : 0.000100 | 
+Train: Epoch 0: 113/475 with  grad : 0.010764 |  high_rec : 0.112109 |  spatial : 0.028580 |  total_loss : 0.408672 |  lr : 0.000100 | 
+Train: Epoch 0: 114/475 with  grad : 0.010718 |  high_rec : 0.111212 |  spatial : 0.028364 |  total_loss : 0.405572 |  lr : 0.000100 | 
+Train: Epoch 0: 115/475 with  grad : 0.010690 |  high_rec : 0.110843 |  spatial : 0.028327 |  total_loss : 0.404806 |  lr : 0.000100 | 
+Train: Epoch 0: 116/475 with  grad : 0.010649 |  high_rec : 0.109947 |  spatial : 0.028126 |  total_loss : 0.401857 |  lr : 0.000100 | 
+Train: Epoch 0: 117/475 with  grad : 0.010661 |  high_rec : 0.110291 |  spatial : 0.028258 |  total_loss : 0.403530 |  lr : 0.000100 | 
+Train: Epoch 0: 118/475 with  grad : 0.010644 |  high_rec : 0.110387 |  spatial : 0.028264 |  total_loss : 0.403667 |  lr : 0.000100 | 
+Train: Epoch 0: 119/475 with  grad : 0.010602 |  high_rec : 0.109738 |  spatial : 0.028133 |  total_loss : 0.401667 |  lr : 0.000100 | 
+Train: Epoch 0: 120/475 with  grad : 0.010563 |  high_rec : 0.109487 |  spatial : 0.028071 |  total_loss : 0.400762 |  lr : 0.000100 | 
+Train: Epoch 0: 121/475 with  grad : 0.010549 |  high_rec : 0.109408 |  spatial : 0.028059 |  total_loss : 0.400545 |  lr : 0.000100 | 
+Train: Epoch 0: 122/475 with  grad : 0.010527 |  high_rec : 0.109070 |  spatial : 0.027988 |  total_loss : 0.399473 |  lr : 0.000100 | 
+Train: Epoch 0: 123/475 with  grad : 0.010490 |  high_rec : 0.108887 |  spatial : 0.027951 |  total_loss : 0.398887 |  lr : 0.000100 | 
+Train: Epoch 0: 124/475 with  grad : 0.010493 |  high_rec : 0.108660 |  spatial : 0.027926 |  total_loss : 0.398414 |  lr : 0.000100 | 
+Train: Epoch 0: 125/475 with  grad : 0.010477 |  high_rec : 0.108241 |  spatial : 0.027909 |  total_loss : 0.397812 |  lr : 0.000100 | 
+Train: Epoch 0: 126/475 with  grad : 0.010475 |  high_rec : 0.108659 |  spatial : 0.028026 |  total_loss : 0.399391 |  lr : 0.000100 | 
+Train: Epoch 0: 127/475 with  grad : 0.010422 |  high_rec : 0.107975 |  spatial : 0.027851 |  total_loss : 0.396902 |  lr : 0.000100 | 
+Train: Epoch 0: 128/475 with  grad : 0.010389 |  high_rec : 0.107242 |  spatial : 0.027707 |  total_loss : 0.394705 |  lr : 0.000100 | 
+Train: Epoch 0: 129/475 with  grad : 0.010372 |  high_rec : 0.108029 |  spatial : 0.027919 |  total_loss : 0.397587 |  lr : 0.000100 | 
+Train: Epoch 0: 130/475 with  grad : 0.010348 |  high_rec : 0.108319 |  spatial : 0.027995 |  total_loss : 0.398620 |  lr : 0.000100 | 
+Train: Epoch 0: 131/475 with  grad : 0.010326 |  high_rec : 0.108650 |  spatial : 0.028078 |  total_loss : 0.399753 |  lr : 0.000100 | 
+Train: Epoch 0: 132/475 with  grad : 0.010326 |  high_rec : 0.108304 |  spatial : 0.028027 |  total_loss : 0.398897 |  lr : 0.000100 | 
+Train: Epoch 0: 133/475 with  grad : 0.010318 |  high_rec : 0.107672 |  spatial : 0.027901 |  total_loss : 0.397000 |  lr : 0.000100 | 
+Train: Epoch 0: 134/475 with  grad : 0.010313 |  high_rec : 0.107360 |  spatial : 0.027902 |  total_loss : 0.396692 |  lr : 0.000100 | 
+Train: Epoch 0: 135/475 with  grad : 0.010286 |  high_rec : 0.106976 |  spatial : 0.027832 |  total_loss : 0.395578 |  lr : 0.000100 | 
+Train: Epoch 0: 136/475 with  grad : 0.010273 |  high_rec : 0.106770 |  spatial : 0.027769 |  total_loss : 0.394735 |  lr : 0.000100 | 
+Train: Epoch 0: 137/475 with  grad : 0.010251 |  high_rec : 0.106858 |  spatial : 0.027768 |  total_loss : 0.394793 |  lr : 0.000100 | 
+Train: Epoch 0: 138/475 with  grad : 0.010252 |  high_rec : 0.106453 |  spatial : 0.027696 |  total_loss : 0.393668 |  lr : 0.000100 | 
+Train: Epoch 0: 139/475 with  grad : 0.010228 |  high_rec : 0.106047 |  spatial : 0.027594 |  total_loss : 0.392215 |  lr : 0.000100 | 
+Train: Epoch 0: 140/475 with  grad : 0.010215 |  high_rec : 0.105790 |  spatial : 0.027543 |  total_loss : 0.391432 |  lr : 0.000100 | 
+Train: Epoch 0: 141/475 with  grad : 0.010232 |  high_rec : 0.105852 |  spatial : 0.027610 |  total_loss : 0.392187 |  lr : 0.000100 | 
+Train: Epoch 0: 142/475 with  grad : 0.010231 |  high_rec : 0.105562 |  spatial : 0.027569 |  total_loss : 0.391483 |  lr : 0.000100 | 
+Train: Epoch 0: 143/475 with  grad : 0.010239 |  high_rec : 0.106012 |  spatial : 0.027679 |  total_loss : 0.393038 |  lr : 0.000100 | 
+Train: Epoch 0: 144/475 with  grad : 0.010222 |  high_rec : 0.106233 |  spatial : 0.027712 |  total_loss : 0.393577 |  lr : 0.000100 | 
+Train: Epoch 0: 145/475 with  grad : 0.010234 |  high_rec : 0.106087 |  spatial : 0.027754 |  total_loss : 0.393862 |  lr : 0.000100 | 
+Train: Epoch 0: 146/475 with  grad : 0.010233 |  high_rec : 0.105573 |  spatial : 0.027644 |  total_loss : 0.392244 |  lr : 0.000100 | 
+Train: Epoch 0: 147/475 with  grad : 0.010236 |  high_rec : 0.105189 |  spatial : 0.027649 |  total_loss : 0.391914 |  lr : 0.000100 | 
+Train: Epoch 0: 148/475 with  grad : 0.010235 |  high_rec : 0.104777 |  spatial : 0.027603 |  total_loss : 0.391042 |  lr : 0.000100 | 
+Train: Epoch 0: 149/475 with  grad : 0.010258 |  high_rec : 0.104480 |  spatial : 0.027587 |  total_loss : 0.390608 |  lr : 0.000100 | 
+Train: Epoch 0: 150/475 with  grad : 0.010250 |  high_rec : 0.103943 |  spatial : 0.027490 |  total_loss : 0.389089 |  lr : 0.000100 | 
+Train: Epoch 0: 151/475 with  grad : 0.010259 |  high_rec : 0.103458 |  spatial : 0.027405 |  total_loss : 0.387772 |  lr : 0.000100 | 
+Train: Epoch 0: 152/475 with  grad : 0.010249 |  high_rec : 0.103229 |  spatial : 0.027387 |  total_loss : 0.387344 |  lr : 0.000100 | 
+Train: Epoch 0: 153/475 with  grad : 0.010272 |  high_rec : 0.102801 |  spatial : 0.027361 |  total_loss : 0.386679 |  lr : 0.000100 | 
+Train: Epoch 0: 154/475 with  grad : 0.010279 |  high_rec : 0.102228 |  spatial : 0.027277 |  total_loss : 0.385275 |  lr : 0.000100 | 
+Train: Epoch 0: 155/475 with  grad : 0.010302 |  high_rec : 0.101627 |  spatial : 0.027139 |  total_loss : 0.383324 |  lr : 0.000100 | 
+Train: Epoch 0: 156/475 with  grad : 0.010319 |  high_rec : 0.101034 |  spatial : 0.027009 |  total_loss : 0.381445 |  lr : 0.000100 | 
+Train: Epoch 0: 157/475 with  grad : 0.010353 |  high_rec : 0.100478 |  spatial : 0.026935 |  total_loss : 0.380177 |  lr : 0.000100 | 
+Train: Epoch 0: 158/475 with  grad : 0.010379 |  high_rec : 0.099901 |  spatial : 0.026826 |  total_loss : 0.378535 |  lr : 0.000100 | 
+Train: Epoch 0: 159/475 with  grad : 0.010415 |  high_rec : 0.099333 |  spatial : 0.026729 |  total_loss : 0.377037 |  lr : 0.000100 | 

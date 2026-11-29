@@ -1,0 +1,29 @@
+D:\AML_assignment4\scripts\test_models.py:88: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  sd = torch.load(CKPT / "Retinexformer" / best["checkpoint"], map_location="cpu")
+{'model': 'Retinexformer', 'params_M': '1.6057', 'GFLOPs_256': '16.716', 's_600x400': '0.1043', 's_4K_tiled': '6.817', 'fvcore_skipped_ops': 'aten::add;aten::clamp_min;aten::div;aten::expand_as;aten::gelu;aten::linalg_vector_norm;aten::mean;aten::mul;aten::softmax'}
+D:\AML_assignment4\scripts\test_models.py:57: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  net.load_state_dict(torch.load(rd / state["final"], map_location="cpu"))
+{'model': 'SCI', 'params_M': '0.0003', 'GFLOPs_256': '0.016', 's_600x400': '0.0056', 's_4K_tiled': '0.361', 'fvcore_skipped_ops': 'aten::add;aten::div;aten::sigmoid'}
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:280: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.pretrain_unfolding_model_path)
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(opts.fusion_model_A_path)
+D:\AML_assignment4\models\URetinex-Net-PLUS\utils.py:262: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  ckpt = torch.load(path)
+[*]------------------------normal initialization for model
+[*]------------------------normal initialization for model
+[*]------------------------xavier initialization for model
+[*]------------------------xavier initialization for model
+ ******============>  loading pretrained Decomposition Model from: D:\AML_assignment4\checkpoints\URetinex-Net++\LOL-v2-Real\decom\low\decom_model.pth 
+{'model': 'URetinex-Net++', 'params_M': '0.3724', 'GFLOPs_256': '57.779', 's_600x400': '0.0884', 's_4K_tiled': '5.641', 'fvcore_skipped_ops': 'aten::add;aten::div;aten::expand_as;aten::leaky_relu;aten::leaky_relu_;aten::max_pool2d;aten::mul;aten::sigmoid;aten::softmax'}
+D:\AML_assignment4\scripts\test_models.py:64: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  net.load_state_dict(torch.load(rd / best["checkpoint"], map_location="cpu"))
+{'model': 'HVI-CIDNet', 'params_M': '1.9756', 'GFLOPs_256': '7.912', 's_600x400': '0.0903', 's_4K_tiled': '5.309', 'fvcore_skipped_ops': 'aten::add;aten::atan2;aten::clamp_min;aten::cos;aten::div;aten::expand_as;aten::linalg_vector_norm;aten::mean;aten::min;aten::mul;aten::mul_;aten::pad;aten::pow;aten::prelu;aten::rsub;aten::sin;aten::softmax;aten::sqrt;aten::sub;aten::tanh'}
+D:\AML_assignment4\models\R2RNet\model.py:93: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  vgg.load_state_dict(torch.load(os.path.join(model_dir, 'vgg16.weight')))
+D:\AML_assignment4\scripts\test_models.py:75: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  getattr(net, sub).load_state_dict(torch.load(rd / best[key], map_location="cpu"))
+{'model': 'R2RNet', 'params_M': '21.0287', 'GFLOPs_256': '611.567', 's_600x400': '0.6529', 's_4K_tiled': '37.732', 'fvcore_skipped_ops': 'aten::add;aten::fft_irfftn;aten::fft_rfftn;aten::imag;aten::leaky_relu;aten::mul;aten::pad;aten::real;aten::sigmoid;aten::sub'}
+D:\AML_assignment4\scripts\test_models.py:50: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  net.load_state_dict(torch.load(rd / best["checkpoint"], map_location="cpu"))
+{'model': 'LYT-Net', 'params_M': '0.0449', 'GFLOPs_256': '1.837', 's_600x400': '0.0318', 's_4K_tiled': '18.372', 'fvcore_skipped_ops': 'aten::add;aten::div;aten::max_pool2d;aten::mul;aten::sigmoid;aten::softmax;aten::sub;aten::tanh'}

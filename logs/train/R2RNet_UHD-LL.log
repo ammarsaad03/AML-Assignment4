@@ -1,0 +1,84 @@
+2026-11-26 01:03:59 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-26 01:04:03 | R2RNet | UHD-LL | 1900 train pairs | 475 it/epoch | 8 epochs per phase (official 20) | lr drop after epoch 4 | checkpoint every 1 epoch(s)
+2026-11-26 01:04:03 | --- phase Decom
+2026-11-26 01:12:07 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 01:13:11 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.026
+2026-11-26 01:13:11 | Decom attempt 1 (seed 42) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.026 (no reflectance, colour lost); moved to _collapsed_Decom_attempt1
+2026-11-26 01:13:11 | Decom attempt 2: fresh init with seed 1042
+2026-11-26 01:21:04 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 01:21:10 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.014
+2026-11-26 01:21:10 | Decom attempt 2 (seed 1042) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.014 (no reflectance, colour lost); moved to _collapsed_Decom_attempt2
+2026-11-26 01:21:10 | Decom attempt 3: fresh init with seed 2042
+2026-11-26 01:29:16 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 01:29:20 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.023
+2026-11-26 01:29:20 | Decom attempt 3 (seed 2042) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.023 (no reflectance, colour lost); moved to _collapsed_Decom_attempt3
+2026-11-26 01:29:20 | Decom attempt 4: fresh init with seed 3042
+2026-11-26 01:37:25 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 01:37:30 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.048
+2026-11-26 01:37:30 | Decom attempt 4 (seed 3042) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.048 (no reflectance, colour lost); moved to _collapsed_Decom_attempt4
+2026-11-26 01:37:30 | Decom attempt 5: fresh init with seed 4042
+2026-11-26 01:45:47 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 01:45:52 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.033
+2026-11-26 01:45:52 | Decom attempt 5 (seed 4042) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.033 (no reflectance, colour lost); moved to _collapsed_Decom_attempt5
+2026-11-26 01:45:52 | Decom attempt 6: fresh init with seed 5042
+2026-11-26 01:54:14 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 01:54:21 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.021
+2026-11-26 01:54:21 | Decom attempt 6 (seed 5042) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.021 (no reflectance, colour lost); moved to _collapsed_Decom_attempt6
+2026-11-26 01:54:21 | Decom attempt 7: fresh init with seed 6042
+2026-11-26 02:02:42 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 02:02:47 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.028
+2026-11-26 02:02:47 | Decom attempt 7 (seed 6042) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.028 (no reflectance, colour lost); moved to _collapsed_Decom_attempt7
+2026-11-26 02:02:47 | Decom attempt 8: fresh init with seed 7042
+2026-11-26 02:11:04 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 02:11:08 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.040
+2026-11-26 02:11:08 | Decom attempt 8 (seed 7042) COLLAPSED at epoch 1: R_low saturated on 0% of val pixels, R std 0.040 (no reflectance, colour lost); moved to _collapsed_Decom_attempt8
+2026-11-26 02:11:14 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-26 02:11:18 | R2RNet | UHD-LL | 1900 train pairs | 475 it/epoch | 8 epochs per phase (official 20) | lr drop after epoch 4 | checkpoint every 1 epoch(s)
+2026-11-26 02:11:18 | --- phase Decom
+2026-11-26 02:19:22 | Decom epoch 1/8 | checkpoint Decom/475.tar
+2026-11-26 02:20:38 | Decom epoch 1: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.035
+2026-11-26 02:28:39 | Decom epoch 2/8 | checkpoint Decom/950.tar
+2026-11-26 02:29:54 | Decom epoch 2: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.045
+2026-11-26 02:37:55 | Decom epoch 3/8 | checkpoint Decom/1425.tar
+2026-11-26 02:39:10 | Decom epoch 3: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.038
+2026-11-26 02:47:11 | Decom epoch 4/8 | checkpoint Decom/1900.tar
+2026-11-26 02:48:26 | Decom epoch 4: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.037
+2026-11-26 02:56:27 | Decom epoch 5/8 | checkpoint Decom/2375.tar
+2026-11-26 02:57:42 | Decom epoch 5: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.033
+2026-11-26 03:05:43 | Decom epoch 6/8 | checkpoint Decom/2850.tar
+2026-11-26 03:06:58 | Decom epoch 6: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.040
+2026-11-26 03:14:58 | Decom epoch 7/8 | checkpoint Decom/3325.tar
+2026-11-26 03:16:14 | Decom epoch 7: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.077
+2026-11-26 03:24:13 | Decom epoch 8/8 | checkpoint Decom/3800.tar
+2026-11-26 03:25:29 | Decom epoch 8: low-light reflectance saturated (R > 0.99) on 0% of val pixels, R std 0.069
+2026-11-26 03:26:44 | Decom end: sat 0%, R std 0.069 (flat if < 0.05)
+2026-11-26 03:26:44 | Denoise: loaded Decom weights 3800.tar
+2026-11-26 03:26:44 | --- phase Denoise
+2026-11-26 03:35:05 | Denoise epoch 1/8 | checkpoint Denoise/475.tar
+2026-11-26 03:43:27 | Denoise epoch 2/8 | checkpoint Denoise/950.tar
+2026-11-26 03:51:48 | Denoise epoch 3/8 | checkpoint Denoise/1425.tar
+2026-11-26 04:00:11 | Denoise epoch 4/8 | checkpoint Denoise/1900.tar
+2026-11-26 04:08:34 | Denoise epoch 5/8 | checkpoint Denoise/2375.tar
+2026-11-26 04:16:55 | Denoise epoch 6/8 | checkpoint Denoise/2850.tar
+2026-11-26 04:25:14 | Denoise epoch 7/8 | checkpoint Denoise/3325.tar
+2026-11-26 04:33:35 | Denoise epoch 8/8 | checkpoint Denoise/3800.tar
+2026-11-26 04:33:35 | Relight: loaded Decom weights 3800.tar
+2026-11-26 04:33:35 | Relight: loaded Denoise weights 3800.tar
+2026-11-26 04:33:35 | --- phase Relight
+2026-11-26 04:42:24 | Relight epoch 1/8 | checkpoint Relight/475.tar
+2026-11-26 04:51:11 | Relight epoch 2/8 | checkpoint Relight/950.tar
+2026-11-26 05:00:01 | Relight epoch 3/8 | checkpoint Relight/1425.tar
+2026-11-26 05:08:50 | Relight epoch 4/8 | checkpoint Relight/1900.tar
+2026-11-26 05:17:41 | Relight epoch 5/8 | checkpoint Relight/2375.tar
+2026-11-26 05:26:28 | Relight epoch 6/8 | checkpoint Relight/2850.tar
+2026-11-26 05:35:19 | Relight epoch 7/8 | checkpoint Relight/3325.tar
+2026-11-26 05:44:09 | Relight epoch 8/8 | checkpoint Relight/3800.tar
+2026-11-26 05:47:10 | Relight/475.tar: val PSNR 17.692 SSIM 0.7545
+2026-11-26 05:50:09 | Relight/950.tar: val PSNR 18.464 SSIM 0.7688
+2026-11-26 05:53:09 | Relight/1425.tar: val PSNR 18.705 SSIM 0.7706
+2026-11-26 05:56:09 | Relight/1900.tar: val PSNR 19.127 SSIM 0.7780
+2026-11-26 05:59:08 | Relight/2375.tar: val PSNR 18.757 SSIM 0.7746
+2026-11-26 06:02:08 | Relight/2850.tar: val PSNR 18.977 SSIM 0.7785
+2026-11-26 06:05:08 | Relight/3325.tar: val PSNR 19.125 SSIM 0.7799
+2026-11-26 06:08:07 | Relight/3800.tar: val PSNR 18.914 SSIM 0.7783
+2026-11-26 06:08:07 | DONE R2RNet / UHD-LL | elapsed 5.07 h | best {'checkpoint': 'Relight/1900.tar', 'decom': 'Decom/3800.tar', 'denoise': 'Denoise/3800.tar', 'stage': 'Relight', 'step': 1900, 'val_psnr': 19.126756550708862, 'val_ssim': 0.7779988093686266}

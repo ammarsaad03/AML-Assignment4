@@ -1,0 +1,3 @@
+2026-11-22 20:45:56 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 20:45:56 | Retinexformer | LOL-v2-Real | 400 iterations (official 150000) | option file RetinexFormer_LOL-v2-Real_trial.yml
+2026-11-22 20:59:48 | DONE Retinexformer_trial / LOL-v2-Real | elapsed 0.23 h | best {'checkpoint': 'RetinexFormer_LOL-v2-Real_trial/best_psnr_19.58_300.pth', 'step': 300, 'val_psnr': 19.58}

@@ -1,0 +1,36 @@
+2026-11-26 06:08:13 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-26 06:08:13 | URetinex-Net++ | UHD-LL | 30400 train pairs | 7600 it/epoch | epochs per stage {'decom_low': 10, 'decom_high': 1, 'unfolding': 10, 'adjust': 1} (official {'decom_low': 2000, 'decom_high': 300, 'unfolding': 2000, 'adjust': 100})
+2026-11-26 06:08:13 | stage decom_low: 10 epochs = 76000 iterations, checkpoint every 1 epoch(s)
+2026-11-26 07:34:52 | stage decom_high: 1 epochs = 7600 iterations, checkpoint every 1 epoch(s)
+2026-11-26 07:44:51 | stage unfolding: 10 epochs = 76000 iterations, checkpoint every 1 epoch(s)
+2026-11-26 10:29:44 | stage adjust: 1 epochs = 7600 iterations, checkpoint every 1 epoch(s)
+2026-11-26 10:43:58 | adjust layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth: val PSNR nan SSIM nan (ratio 5)
+2026-11-26 10:45:19 | adjust layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030.pth: val PSNR nan SSIM nan (ratio 5)
+2026-11-26 10:46:41 | ratio 2: val PSNR nan SSIM nan
+2026-11-26 10:48:02 | ratio 3: val PSNR nan SSIM nan
+2026-11-26 10:49:24 | ratio 4: val PSNR nan SSIM nan
+2026-11-26 10:50:46 | ratio 5: val PSNR nan SSIM nan
+2026-11-26 10:52:08 | ratio 6: val PSNR nan SSIM nan
+2026-11-26 10:53:30 | ratio 8: val PSNR nan SSIM nan
+2026-11-26 10:54:51 | ratio 10: val PSNR nan SSIM nan
+2026-11-26 10:56:13 | ratio 12: val PSNR nan SSIM nan
+2026-11-26 10:57:35 | ratio 15: val PSNR nan SSIM nan
+2026-11-26 10:57:35 | DONE URetinex-Net++ / UHD-LL | elapsed 4.82 h | best {'checkpoint': 'adjust\\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth', 'unfolding': 'unfolding\\IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e--pami---one_step_model.pth', 'stage': 'adjust', 'step': 7600, 'val_psnr': nan, 'val_ssim': nan, 'ratio': 5}
+2026-11-27 02:58:15 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-27 02:58:15 | URetinex-Net++ | UHD-LL | 30400 train pairs | 7600 it/epoch | epochs per stage {'decom_low': 10, 'decom_high': 1, 'unfolding': 10, 'adjust': 1} (official {'decom_low': 2000, 'decom_high': 300, 'unfolding': 2000, 'adjust': 100})
+2026-11-27 02:58:15 | stage decom_low: already finished (decom_model.pth), skipped
+2026-11-27 02:58:15 | stage decom_high: already finished (decom_model.pth), skipped
+2026-11-27 02:58:15 | stage unfolding: already finished (IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e--pami---one_step_model.pth), skipped
+2026-11-27 02:58:15 | stage adjust: 1 epochs = 7600 iterations, checkpoint every 1 epoch(s)
+2026-11-27 03:12:35 | adjust layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth: val PSNR 13.612 SSIM 0.7082 (ratio 5)
+2026-11-27 03:13:57 | adjust layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030.pth: val PSNR 13.612 SSIM 0.7082 (ratio 5)
+2026-11-27 03:15:19 | ratio 2: val PSNR 18.936 SSIM 0.7988
+2026-11-27 03:16:41 | ratio 3: val PSNR 19.110 SSIM 0.7962
+2026-11-27 03:18:03 | ratio 4: val PSNR 16.513 SSIM 0.7571
+2026-11-27 03:19:25 | ratio 5: val PSNR 13.612 SSIM 0.7082
+2026-11-27 03:20:47 | ratio 6: val PSNR 11.419 SSIM 0.6650
+2026-11-27 03:22:09 | ratio 8: val PSNR 8.682 SSIM 0.6046
+2026-11-27 03:23:31 | ratio 10: val PSNR 7.342 SSIM 0.5672
+2026-11-27 03:24:53 | ratio 12: val PSNR 6.557 SSIM 0.5463
+2026-11-27 03:26:15 | ratio 15: val PSNR 5.902 SSIM 0.5330
+2026-11-27 03:26:15 | DONE URetinex-Net++ / UHD-LL | elapsed 4.83 h | best {'checkpoint': 'adjust\\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth', 'unfolding': 'unfolding\\IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e--pami---one_step_model.pth', 'stage': 'adjust', 'step': 7600, 'val_psnr': 19.109827768695414, 'val_ssim': 0.7962169082626658, 'ratio': 3}

@@ -1,0 +1,406 @@
+
+===== 2026-11-22 21:49:21 D:\Programs\MiniConda\envs\aml4\python.exe basicsr/train.py --opt D:\AML_assignment4\configs\retinexformer\RetinexFormer_LOL-v2-Real_bench.yml =====
+Disable distributed.
+iter (20261122_214926),psnr
+2026-11-22 21:49:26,020 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+cc63400
+	PyTorch: 2.7.1+cu118
+	TorchVision: 0.22.1+cu118
+2026-11-22 21:49:26,020 INFO: 
+  name: RetinexFormer_LOL-v2-Real_bench
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 42
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_train/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_train/low
+      geometric_augs: True
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 8
+      mini_batch_sizes: [8]
+      iters: [300000]
+      gt_size: 256
+      gt_sizes: [256]
+      dataset_enlarge_ratio: 13
+      prefetch_mode: None
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_val/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_val/low
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: D:\AML_assignment4\models\Retinexformer
+    experiments_root: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    models: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\models
+    training_states: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\training_states
+    log: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    visualization: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\visualization
+  ]
+  train:[
+    total_iter: 400
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [123, 277]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 1000000000
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 10
+    save_checkpoint_freq: 1000000000
+    use_tb_logger: False
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-11-22 21:49:26,072 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-11-22 21:49:26,073 INFO: Training statistics:
+	Number of train images: 639
+	Dataset enlarge ratio: 13
+	Batch size per gpu: 8
+	World size (gpu number): 1
+	Require iter number per epoch: 1039
+	Total epochs: 1; iters: 400.
+2026-11-22 21:49:26,077 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-11-22 21:49:26,077 INFO: Number of val images/folders in ValSet: 50
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:69: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+Not using Automatic Mixed Precision
+2026-11-22 21:49:26,219 INFO: Model [ImageCleanModel] is created.
+2026-11-22 21:49:44,330 INFO: Start training from epoch: 0, iter: 0
+2026-11-22 21:50:03,509 INFO: 
+ Updating Patch_Size to 256 and Batch_Size to 8 
+
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:174: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+2026-11-22 21:50:36,487 INFO: [Retin..][epoch:  0, iter:      10, lr:(2.013e-04,)] [eta: 0:41:24, time (data): 1.382 (0.000)] l_pix: 1.9812e-01 
+2026-11-22 21:50:50,416 INFO: [Retin..][epoch:  0, iter:      20, lr:(2.058e-04,)] [eta: 0:25:19, time (data): 1.399 (0.000)] l_pix: 1.7136e-01 
+2026-11-22 21:51:04,472 INFO: [Retin..][epoch:  0, iter:      30, lr:(2.131e-04,)] [eta: 0:19:29, time (data): 1.418 (0.000)] l_pix: 1.1979e-01 
+2026-11-22 21:51:18,479 INFO: [Retin..][epoch:  0, iter:      40, lr:(2.228e-04,)] [eta: 0:16:22, time (data): 1.403 (0.001)] l_pix: 1.5309e-01 
+2026-11-22 21:51:35,687 INFO: [Retin..][epoch:  0, iter:      50, lr:(2.343e-04,)] [eta: 0:14:45, time (data): 1.547 (0.000)] l_pix: 1.2281e-01 
+2026-11-22 21:51:51,958 INFO: [Retin..][epoch:  0, iter:      60, lr:(2.468e-04,)] [eta: 0:13:29, time (data): 1.811 (0.000)] l_pix: 1.3471e-01 
+2026-11-22 21:52:10,381 INFO: [Retin..][epoch:  0, iter:      70, lr:(2.595e-04,)] [eta: 0:12:40, time (data): 1.738 (0.000)] l_pix: 1.2209e-01 
+2026-11-22 21:52:26,199 INFO: [Retin..][epoch:  0, iter:      80, lr:(2.716e-04,)] [eta: 0:11:48, time (data): 1.561 (0.000)] l_pix: 1.3591e-01 
+2026-11-22 21:52:44,491 INFO: [Retin..][epoch:  0, iter:      90, lr:(2.823e-04,)] [eta: 0:11:13, time (data): 2.047 (0.001)] l_pix: 1.1304e-01 
+2026-11-22 21:53:01,363 INFO: [Retin..][epoch:  0, iter:     100, lr:(2.909e-04,)] [eta: 0:10:36, time (data): 1.709 (0.000)] l_pix: 1.0984e-01 
+2026-11-22 21:53:17,855 INFO: [Retin..][epoch:  0, iter:     110, lr:(2.968e-04,)] [eta: 0:10:03, time (data): 1.838 (0.001)] l_pix: 1.1577e-01 
+2026-11-22 21:53:34,978 INFO: [Retin..][epoch:  0, iter:     120, lr:(2.997e-04,)] [eta: 0:09:33, time (data): 1.581 (0.000)] l_pix: 1.4974e-01 
+2026-11-22 21:53:55,988 INFO: [Retin..][epoch:  0, iter:     130, lr:(1.998e-04,)] [eta: 0:09:13, time (data): 2.888 (0.000)] l_pix: 9.0709e-02 
+2026-11-22 21:54:26,088 INFO: [Retin..][epoch:  0, iter:     140, lr:(1.984e-04,)] [eta: 0:09:10, time (data): 3.826 (0.000)] l_pix: 1.2444e-01 
+2026-11-22 21:54:53,627 INFO: [Retin..][epoch:  0, iter:     150, lr:(1.957e-04,)] [eta: 0:08:59, time (data): 2.414 (0.000)] l_pix: 9.0083e-02 
+2026-11-22 21:55:17,645 INFO: [Retin..][epoch:  0, iter:     160, lr:(1.918e-04,)] [eta: 0:08:41, time (data): 2.390 (0.000)] l_pix: 8.5936e-02 
+2026-11-22 21:55:46,326 INFO: [Retin..][epoch:  0, iter:     170, lr:(1.868e-04,)] [eta: 0:08:29, time (data): 2.906 (0.001)] l_pix: 1.0850e-01 
+2026-11-22 21:56:13,327 INFO: [Retin..][epoch:  0, iter:     180, lr:(1.806e-04,)] [eta: 0:08:12, time (data): 2.599 (0.001)] l_pix: 7.8167e-02 
+2026-11-22 21:56:40,922 INFO: [Retin..][epoch:  0, iter:     190, lr:(1.734e-04,)] [eta: 0:07:55, time (data): 2.751 (0.000)] l_pix: 7.8709e-02 
+2026-11-22 21:57:07,024 INFO: [Retin..][epoch:  0, iter:     200, lr:(1.653e-04,)] [eta: 0:07:36, time (data): 2.938 (0.001)] l_pix: 1.1894e-01 
+2026-11-22 21:57:33,521 INFO: [Retin..][epoch:  0, iter:     210, lr:(1.563e-04,)] [eta: 0:07:16, time (data): 2.498 (0.001)] l_pix: 9.9218e-02 
+2026-11-22 21:57:59,635 INFO: [Retin..][epoch:  0, iter:     220, lr:(1.466e-04,)] [eta: 0:06:55, time (data): 2.521 (0.000)] l_pix: 8.3557e-02 
+2026-11-22 21:58:27,140 INFO: [Retin..][epoch:  0, iter:     230, lr:(1.364e-04,)] [eta: 0:06:35, time (data): 2.916 (0.000)] l_pix: 7.9601e-02 
+2026-11-22 21:58:54,382 INFO: [Retin..][epoch:  0, iter:     240, lr:(1.256e-04,)] [eta: 0:06:14, time (data): 2.585 (0.000)] l_pix: 1.0051e-01 
+2026-11-22 21:59:20,507 INFO: [Retin..][epoch:  0, iter:     250, lr:(1.146e-04,)] [eta: 0:05:52, time (data): 2.520 (0.001)] l_pix: 1.0867e-01 
+2026-11-22 21:59:46,076 INFO: [Retin..][epoch:  0, iter:     260, lr:(1.033e-04,)] [eta: 0:05:30, time (data): 2.980 (0.000)] l_pix: 1.0548e-01 
+2026-11-22 22:00:12,413 INFO: [Retin..][epoch:  0, iter:     270, lr:(9.205e-05,)] [eta: 0:05:07, time (data): 2.445 (0.001)] l_pix: 1.0889e-01 
+2026-11-22 22:00:39,617 INFO: [Retin..][epoch:  0, iter:     280, lr:(8.088e-05,)] [eta: 0:04:45, time (data): 2.595 (0.000)] l_pix: 1.3023e-01 
+2026-11-22 22:01:06,165 INFO: [Retin..][epoch:  0, iter:     290, lr:(6.997e-05,)] [eta: 0:04:22, time (data): 2.434 (0.000)] l_pix: 1.1020e-01 
+2026-11-22 22:01:32,321 INFO: [Retin..][epoch:  0, iter:     300, lr:(5.945e-05,)] [eta: 0:03:58, time (data): 2.427 (0.001)] l_pix: 1.1477e-01 
+2026-11-22 22:01:56,754 INFO: [Retin..][epoch:  0, iter:     310, lr:(4.945e-05,)] [eta: 0:03:34, time (data): 2.503 (0.000)] l_pix: 1.2298e-01 
+2026-11-22 22:02:22,828 INFO: [Retin..][epoch:  0, iter:     320, lr:(4.011e-05,)] [eta: 0:03:11, time (data): 2.836 (0.000)] l_pix: 8.7448e-02 
+2026-11-22 22:02:47,806 INFO: [Retin..][epoch:  0, iter:     330, lr:(3.155e-05,)] [eta: 0:02:47, time (data): 2.486 (0.001)] l_pix: 9.6086e-02 
+2026-11-22 22:03:13,953 INFO: [Retin..][epoch:  0, iter:     340, lr:(2.388e-05,)] [eta: 0:02:23, time (data): 2.754 (0.000)] l_pix: 7.6910e-02 
+2026-11-22 22:03:39,976 INFO: [Retin..][epoch:  0, iter:     350, lr:(1.719e-05,)] [eta: 0:01:59, time (data): 2.432 (0.001)] l_pix: 9.7787e-02 
+2026-11-22 22:04:04,858 INFO: [Retin..][epoch:  0, iter:     360, lr:(1.156e-05,)] [eta: 0:01:34, time (data): 2.433 (0.001)] l_pix: 1.2520e-01 
+2026-11-22 22:04:29,791 INFO: [Retin..][epoch:  0, iter:     370, lr:(7.087e-06,)] [eta: 0:01:10, time (data): 2.609 (0.001)] l_pix: 1.1192e-01 
+2026-11-22 22:04:54,098 INFO: [Retin..][epoch:  0, iter:     380, lr:(3.809e-06,)] [eta: 0:00:46, time (data): 2.436 (0.000)] l_pix: 8.4014e-02 
+2026-11-22 22:05:22,746 INFO: [Retin..][epoch:  0, iter:     390, lr:(1.773e-06,)] [eta: 0:00:22, time (data): 3.485 (0.001)] l_pix: 1.1955e-01 
+2026-11-22 22:05:54,698 INFO: [Retin..][epoch:  0, iter:     400, lr:(1.006e-06,)] [eta: -1 day, 23:59:58, time (data): 3.128 (0.000)] l_pix: 1.2131e-01 
+2026-11-22 22:05:54,699 INFO: End of training. Time consumed: 0:16:10
+2026-11-22 22:05:54,699 INFO: Save the latest model.
+2026-11-22 22:06:05,175 INFO: Validation ValSet,		 # psnr: 19.2604
+
+===== 2026-11-22 22:25:39 D:\Programs\MiniConda\envs\aml4\python.exe basicsr/train.py --opt D:\AML_assignment4\configs\retinexformer\RetinexFormer_LOL-v2-Real_bench.yml =====
+Disable distributed.
+iter (20261122_222544),psnr
+2026-11-22 22:25:44,267 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+cc63400
+	PyTorch: 2.7.1+cu118
+	TorchVision: 0.22.1+cu118
+2026-11-22 22:25:44,267 INFO: 
+  name: RetinexFormer_LOL-v2-Real_bench
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 42
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_train/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_train/low
+      geometric_augs: True
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 4
+      batch_size_per_gpu: 4
+      mini_batch_sizes: [4]
+      iters: [300000]
+      gt_size: 256
+      gt_sizes: [256]
+      dataset_enlarge_ratio: 7
+      prefetch_mode: None
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: D:/AML_assignment4/data/LOL-v2-Real/split_val/high
+      dataroot_lq: D:/AML_assignment4/data/LOL-v2-Real/split_val/low
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    root: D:\AML_assignment4\models\Retinexformer
+    experiments_root: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    models: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\models
+    training_states: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\training_states
+    log: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench
+    visualization: D:\AML_assignment4\models\Retinexformer\experiments\RetinexFormer_LOL-v2-Real_bench\visualization
+  ]
+  train:[
+    total_iter: 400
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [123, 277]
+      restart_weights: [1, 1]
+      eta_mins: [0.0003, 1e-06]
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 1000000000
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 10
+    save_checkpoint_freq: 1000000000
+    use_tb_logger: False
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-11-22 22:25:44,317 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-11-22 22:25:44,317 INFO: Training statistics:
+	Number of train images: 639
+	Dataset enlarge ratio: 7
+	Batch size per gpu: 4
+	World size (gpu number): 1
+	Require iter number per epoch: 1119
+	Total epochs: 1; iters: 400.
+2026-11-22 22:25:44,321 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-11-22 22:25:44,321 INFO: Number of val images/folders in ValSet: 50
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:69: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+Not using Automatic Mixed Precision
+2026-11-22 22:25:44,457 INFO: Model [ImageCleanModel] is created.
+2026-11-22 22:26:02,868 INFO: Start training from epoch: 0, iter: 0
+2026-11-22 22:26:22,173 INFO: 
+ Updating Patch_Size to 256 and Batch_Size to 4 
+
+D:\AML_assignment4\models\Retinexformer\basicsr\models\image_restoration_model.py:174: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+2026-11-22 22:26:30,611 INFO: [Retin..][epoch:  0, iter:      10, lr:(2.013e-04,)] [eta: 0:27:12, time (data): 0.313 (0.000)] l_pix: 1.9684e-01 
+2026-11-22 22:26:33,729 INFO: [Retin..][epoch:  0, iter:      20, lr:(2.058e-04,)] [eta: 0:14:49, time (data): 0.312 (0.001)] l_pix: 1.4617e-01 
+2026-11-22 22:26:36,850 INFO: [Retin..][epoch:  0, iter:      30, lr:(2.131e-04,)] [eta: 0:10:23, time (data): 0.311 (0.000)] l_pix: 1.4461e-01 
+2026-11-22 22:26:39,962 INFO: [Retin..][epoch:  0, iter:      40, lr:(2.228e-04,)] [eta: 0:08:05, time (data): 0.311 (0.000)] l_pix: 2.4847e-01 
+2026-11-22 22:26:43,074 INFO: [Retin..][epoch:  0, iter:      50, lr:(2.343e-04,)] [eta: 0:06:41, time (data): 0.312 (0.000)] l_pix: 1.9341e-01 
+2026-11-22 22:26:46,186 INFO: [Retin..][epoch:  0, iter:      60, lr:(2.468e-04,)] [eta: 0:05:43, time (data): 0.313 (0.000)] l_pix: 1.0969e-01 
+2026-11-22 22:26:49,300 INFO: [Retin..][epoch:  0, iter:      70, lr:(2.595e-04,)] [eta: 0:05:00, time (data): 0.312 (0.000)] l_pix: 1.0490e-01 
+2026-11-22 22:26:52,410 INFO: [Retin..][epoch:  0, iter:      80, lr:(2.716e-04,)] [eta: 0:04:27, time (data): 0.311 (0.001)] l_pix: 9.8016e-02 
+2026-11-22 22:26:55,523 INFO: [Retin..][epoch:  0, iter:      90, lr:(2.823e-04,)] [eta: 0:04:01, time (data): 0.311 (0.000)] l_pix: 1.0014e-01 
+2026-11-22 22:26:58,635 INFO: [Retin..][epoch:  0, iter:     100, lr:(2.909e-04,)] [eta: 0:03:39, time (data): 0.312 (0.001)] l_pix: 1.1980e-01 
+2026-11-22 22:27:01,813 INFO: [Retin..][epoch:  0, iter:     110, lr:(2.968e-04,)] [eta: 0:03:21, time (data): 0.310 (0.000)] l_pix: 1.3811e-01 
+2026-11-22 22:27:04,946 INFO: [Retin..][epoch:  0, iter:     120, lr:(2.997e-04,)] [eta: 0:03:05, time (data): 0.312 (0.000)] l_pix: 1.2961e-01 
+2026-11-22 22:27:08,073 INFO: [Retin..][epoch:  0, iter:     130, lr:(1.998e-04,)] [eta: 0:02:51, time (data): 0.312 (0.000)] l_pix: 1.0639e-01 
+2026-11-22 22:27:11,200 INFO: [Retin..][epoch:  0, iter:     140, lr:(1.984e-04,)] [eta: 0:02:39, time (data): 0.314 (0.000)] l_pix: 1.0495e-01 
+2026-11-22 22:27:14,332 INFO: [Retin..][epoch:  0, iter:     150, lr:(1.957e-04,)] [eta: 0:02:28, time (data): 0.312 (0.001)] l_pix: 1.8288e-01 
+2026-11-22 22:27:17,460 INFO: [Retin..][epoch:  0, iter:     160, lr:(1.918e-04,)] [eta: 0:02:18, time (data): 0.313 (0.000)] l_pix: 8.7970e-02 
+2026-11-22 22:27:20,586 INFO: [Retin..][epoch:  0, iter:     170, lr:(1.868e-04,)] [eta: 0:02:08, time (data): 0.313 (0.001)] l_pix: 1.0093e-01 
+2026-11-22 22:27:23,713 INFO: [Retin..][epoch:  0, iter:     180, lr:(1.806e-04,)] [eta: 0:02:00, time (data): 0.313 (0.001)] l_pix: 7.6366e-02 
+2026-11-22 22:27:26,843 INFO: [Retin..][epoch:  0, iter:     190, lr:(1.734e-04,)] [eta: 0:01:52, time (data): 0.313 (0.000)] l_pix: 7.0245e-02 
+2026-11-22 22:27:29,972 INFO: [Retin..][epoch:  0, iter:     200, lr:(1.653e-04,)] [eta: 0:01:44, time (data): 0.314 (0.000)] l_pix: 8.8700e-02 
+2026-11-22 22:27:33,098 INFO: [Retin..][epoch:  0, iter:     210, lr:(1.563e-04,)] [eta: 0:01:37, time (data): 0.312 (0.001)] l_pix: 9.8985e-02 
+2026-11-22 22:27:36,224 INFO: [Retin..][epoch:  0, iter:     220, lr:(1.466e-04,)] [eta: 0:01:30, time (data): 0.313 (0.001)] l_pix: 1.1021e-01 
+2026-11-22 22:27:39,350 INFO: [Retin..][epoch:  0, iter:     230, lr:(1.364e-04,)] [eta: 0:01:24, time (data): 0.312 (0.000)] l_pix: 8.8644e-02 
+2026-11-22 22:27:42,478 INFO: [Retin..][epoch:  0, iter:     240, lr:(1.256e-04,)] [eta: 0:01:17, time (data): 0.314 (0.000)] l_pix: 8.9368e-02 
+2026-11-22 22:27:45,603 INFO: [Retin..][epoch:  0, iter:     250, lr:(1.146e-04,)] [eta: 0:01:11, time (data): 0.313 (0.001)] l_pix: 1.0314e-01 
+2026-11-22 22:27:48,756 INFO: [Retin..][epoch:  0, iter:     260, lr:(1.033e-04,)] [eta: 0:01:06, time (data): 0.312 (0.001)] l_pix: 7.2209e-02 
+2026-11-22 22:27:51,900 INFO: [Retin..][epoch:  0, iter:     270, lr:(9.205e-05,)] [eta: 0:01:00, time (data): 0.313 (0.001)] l_pix: 1.1549e-01 
+2026-11-22 22:27:55,085 INFO: [Retin..][epoch:  0, iter:     280, lr:(8.088e-05,)] [eta: 0:00:55, time (data): 0.312 (0.001)] l_pix: 7.8272e-02 
+2026-11-22 22:27:58,237 INFO: [Retin..][epoch:  0, iter:     290, lr:(6.997e-05,)] [eta: 0:00:50, time (data): 0.317 (0.001)] l_pix: 5.7050e-02 
+2026-11-22 22:28:01,386 INFO: [Retin..][epoch:  0, iter:     300, lr:(5.945e-05,)] [eta: 0:00:45, time (data): 0.314 (0.001)] l_pix: 1.7452e-01 
+2026-11-22 22:28:04,541 INFO: [Retin..][epoch:  0, iter:     310, lr:(4.945e-05,)] [eta: 0:00:40, time (data): 0.312 (0.000)] l_pix: 1.1425e-01 
+2026-11-22 22:28:07,683 INFO: [Retin..][epoch:  0, iter:     320, lr:(4.011e-05,)] [eta: 0:00:35, time (data): 0.325 (0.001)] l_pix: 1.0453e-01 
+2026-11-22 22:28:10,820 INFO: [Retin..][epoch:  0, iter:     330, lr:(3.155e-05,)] [eta: 0:00:30, time (data): 0.312 (0.000)] l_pix: 8.1497e-02 
+2026-11-22 22:28:13,951 INFO: [Retin..][epoch:  0, iter:     340, lr:(2.388e-05,)] [eta: 0:00:25, time (data): 0.312 (0.000)] l_pix: 9.0307e-02 
+2026-11-22 22:28:17,083 INFO: [Retin..][epoch:  0, iter:     350, lr:(1.719e-05,)] [eta: 0:00:21, time (data): 0.312 (0.001)] l_pix: 1.3018e-01 
+2026-11-22 22:28:20,220 INFO: [Retin..][epoch:  0, iter:     360, lr:(1.156e-05,)] [eta: 0:00:16, time (data): 0.311 (0.000)] l_pix: 9.0362e-02 
+2026-11-22 22:28:23,351 INFO: [Retin..][epoch:  0, iter:     370, lr:(7.087e-06,)] [eta: 0:00:12, time (data): 0.312 (0.001)] l_pix: 8.3137e-02 
+2026-11-22 22:28:26,473 INFO: [Retin..][epoch:  0, iter:     380, lr:(3.809e-06,)] [eta: 0:00:08, time (data): 0.312 (0.001)] l_pix: 1.2895e-01 
+2026-11-22 22:28:29,618 INFO: [Retin..][epoch:  0, iter:     390, lr:(1.773e-06,)] [eta: 0:00:03, time (data): 0.312 (0.000)] l_pix: 1.1400e-01 
+2026-11-22 22:28:32,754 INFO: [Retin..][epoch:  0, iter:     400, lr:(1.006e-06,)] [eta: 0:00:00, time (data): 0.312 (0.000)] l_pix: 7.9529e-02 
+2026-11-22 22:28:32,754 INFO: End of training. Time consumed: 0:02:29
+2026-11-22 22:28:32,755 INFO: Save the latest model.
+2026-11-22 22:28:41,484 INFO: Validation ValSet,		 # psnr: 19.1035

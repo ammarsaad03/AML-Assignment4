@@ -1,0 +1,26 @@
+stage,step,epoch,lr,train_loss,val_psnr,val_ssim,checkpoint,elapsed_s
+decom_low,89488,238,,,,,decom\low\decom_model.pth,4038
+decom_high,13160,35,,,,,decom\high\decom_model.pth,4993
+unfolding,89488,238,,,,,unfolding\IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e--pami---one_step_model.pth,15006
+adjust,4136,11,,,,,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030.pth",16394
+adjust_val_ratio5,376,1,,,6.1907,0.1166,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",16456
+adjust_val_ratio5,752,2,,,6.4115,0.1678,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep2.pth",16511
+adjust_val_ratio5,1128,3,,,6.6509,0.2193,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep3.pth",16565
+adjust_val_ratio5,1504,4,,,6.8129,0.2512,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep4.pth",16619
+adjust_val_ratio5,1880,5,,,7.0546,0.2941,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep5.pth",16674
+adjust_val_ratio5,2256,6,,,7.1846,0.3174,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",16728
+adjust_val_ratio5,2632,7,,,6.9519,0.2743,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep7.pth",16783
+adjust_val_ratio5,3008,8,,,5.7711,0.0084,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep8.pth",16837
+adjust_val_ratio5,3384,9,,,5.7711,0.0084,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep9.pth",16891
+adjust_val_ratio5,3760,10,,,5.7711,0.0084,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep10.pth",16946
+adjust_val_ratio5,4136,11,,,5.7711,0.0084,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep11.pth",17000
+adjust_val_ratio5,4136,11,,,5.7711,0.0084,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030.pth",17055
+ratio_2,2256,,,,7.1885,0.3181,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17109
+ratio_3,2256,,,,7.1813,0.3168,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17164
+ratio_4,2256,,,,7.1825,0.3170,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17218
+ratio_5,2256,,,,7.1846,0.3174,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17273
+ratio_6,2256,,,,7.1866,0.3177,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17327
+ratio_8,2256,,,,7.1907,0.3185,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17382
+ratio_10,2256,,,,7.1937,0.3190,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17436
+ratio_12,2256,,,,7.1955,0.3193,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17491
+ratio_15,2256,,,,7.1982,0.3198,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep6.pth",17545

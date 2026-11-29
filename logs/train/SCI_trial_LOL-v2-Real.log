@@ -1,0 +1,6 @@
+2026-11-22 20:24:47 | python 3.10.21 | torch 2.7.1+cu118 | CUDA build 11.8 | GPU NVIDIA GeForce RTX 3060
+2026-11-22 20:24:48 | SCI (TPAMI) | LOL-v2-Real | 639 train images | 639 it/epoch | 1 epochs (official 3000) = 639 iterations | checkpoints after epochs [1]
+2026-11-22 20:26:10 | step 500/639 | loss 1.78630 | 0.165 s/it | ETA 0.01 h
+2026-11-22 20:26:28 | step 639/639 | loss 0.65677 | 0.156 s/it | ETA 0.00 h
+2026-11-22 20:26:34 | checkpoint ckpt_0000639.pth | val PSNR 11.133 SSIM 0.3300
+2026-11-22 20:26:34 | DONE SCI_trial / LOL-v2-Real | elapsed 0.03 h | best None

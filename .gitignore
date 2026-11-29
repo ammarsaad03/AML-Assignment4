@@ -1,12 +1,13 @@
-# Datasets (built by scripts/prepare_data.py from the official downloads; links in docs/sources.md)
+# Datasets (built by scripts/prepare_data.py from the official downloads; sources in README.md)
 data/
 
-# Official model repos (cloned separately; URLs + commit hashes in docs/sources.md)
+# Official model repos (cloned separately; URLs + commit hashes in README.md)
 models/
 
 # Training outputs and large result image folders (keep CSV/metric files directly in results/)
 checkpoints/
 results/*/
+!results/figures/
 runs/
 
 # Model weights: git cannot filter by size, so all weight files are ignored.
@@ -22,3 +23,10 @@ __pycache__/
 *.pyc
 .vscode/
 _smoke/
+
+# Raw console output of the training runs (large); the per-run .log and .csv files are kept
+logs/train/*.stdout.log
+logs/train/*.official.log
+
+# Office lock files
+~$*

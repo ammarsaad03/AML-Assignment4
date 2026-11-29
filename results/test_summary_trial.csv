@@ -1,0 +1,7 @@
+model,dataset,checkpoint,n,psnr,ssim,lpips,s_per_image
+SCI,LOL-v2-Real,ckpt_0000639.pth,100,15.9336,0.5510,0.3135,0.0201
+URetinex-Net++,LOL-v2-Real,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth (ratio 10)",100,14.7619,0.5755,0.7649,0.0909
+Retinexformer,LOL-v2-Real,RetinexFormer_LOL-v2-Real_trial/best_psnr_19.58_300.pth,100,18.7561,0.7670,0.2863,0.1084
+LYT-Net,LOL-v2-Real,ckpt_0001278.pth,100,17.9010,0.7237,0.5021,0.0338
+R2RNet,LOL-v2-Real,Decom/318.tar + Denoise/318.tar + Relight/318.tar,100,11.6136,0.3401,1.0297,0.6857
+HVI-CIDNet,LOL-v2-Real,ckpt_0000480.pth,100,18.6683,0.5986,0.4152,0.0931

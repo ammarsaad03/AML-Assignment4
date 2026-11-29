@@ -1,0 +1,92 @@
+{
+  "LYT-Net / LOL-v2-Real": {
+    "state": "done",
+    "hours": 4.03,
+    "finished": "2026-11-23 07:33:18"
+  },
+  "SCI / LOL-v2-Real": {
+    "state": "done",
+    "hours": 4.06,
+    "finished": "2026-11-23 11:36:55"
+  },
+  "HVI-CIDNet / LOL-v2-Real": {
+    "state": "done",
+    "hours": 3.93,
+    "finished": "2026-11-23 15:32:53"
+  },
+  "R2RNet / LOL-v2-Real": {
+    "state": "done",
+    "hours": 0.56,
+    "finished": "2026-11-27 09:58:14"
+  },
+  "URetinex-Net++ / LOL-v2-Real": {
+    "state": "done",
+    "hours": 4.51,
+    "finished": "2026-11-24 02:28:11"
+  },
+  "Retinexformer / LOL-v2-Real": {
+    "state": "done",
+    "attempt": 2,
+    "started": "2026-11-24 03:09:07"
+  },
+  "LYT-Net / SDSD-indoor": {
+    "state": "done",
+    "hours": 3.84,
+    "finished": "2026-11-24 10:26:39"
+  },
+  "SCI / SDSD-indoor": {
+    "state": "done",
+    "hours": 3.95,
+    "finished": "2026-11-24 14:23:49"
+  },
+  "HVI-CIDNet / SDSD-indoor": {
+    "state": "done",
+    "hours": 4.02,
+    "finished": "2026-11-24 18:25:01"
+  },
+  "R2RNet / SDSD-indoor": {
+    "state": "done",
+    "hours": 3.99,
+    "finished": "2026-11-27 02:58:09"
+  },
+  "URetinex-Net++ / SDSD-indoor": {
+    "state": "done",
+    "hours": 3.55,
+    "finished": "2026-11-26 19:40:05"
+  },
+  "Retinexformer / SDSD-indoor": {
+    "state": "done",
+    "hours": 0.27,
+    "finished": "2026-11-25 12:38:38"
+  },
+  "LYT-Net / UHD-LL": {
+    "state": "done",
+    "hours": 4.34,
+    "finished": "2026-11-25 16:58:52"
+  },
+  "SCI / UHD-LL": {
+    "state": "done",
+    "hours": 4.05,
+    "finished": "2026-11-25 21:01:40"
+  },
+  "HVI-CIDNet / UHD-LL": {
+    "state": "done",
+    "hours": 4.04,
+    "finished": "2026-11-26 01:03:55"
+  },
+  "R2RNet / UHD-LL": {
+    "state": "done",
+    "hours": 3.95,
+    "finished": "2026-11-26 06:08:08"
+  },
+  "URetinex-Net++ / UHD-LL": {
+    "state": "done",
+    "hours": 0.47,
+    "finished": "2026-11-27 03:26:15"
+  },
+  "Retinexformer / UHD-LL": {
+    "state": "done",
+    "hours": 3.87,
+    "finished": "2026-11-26 14:49:34"
+  }
+}

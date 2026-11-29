@@ -1,0 +1,7 @@
+stage,step,epoch,lr,train_loss,val_psnr,val_ssim,checkpoint,elapsed_s
+Decom,159,1,1.000e-04,,,,Decom/159.tar,68
+Decom,318,2,1.000e-05,,,,Decom/318.tar,133
+Denoise,159,1,1.000e-04,,,,Denoise/159.tar,204
+Denoise,318,2,1.000e-05,,,,Denoise/318.tar,275
+Relight_val,159,1,,,9.1586,0.3720,Relight/159.tar,314
+Relight_val,318,2,,,9.1757,0.3701,Relight/318.tar,352

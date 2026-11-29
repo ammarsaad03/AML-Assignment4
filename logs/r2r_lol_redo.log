@@ -1,0 +1,16 @@
+unfinished training runs, finishing them first: [('R2RNet', 'LOL-v2-Real')]
+2026-11-27 09:24:49 | queue start: datasets ['LOL-v2-Real'] | models ['R2RNet']
+2026-11-27 09:24:49 | start: R2RNet / LOL-v2-Real (attempt 1)
+2026-11-27 09:58:14 | done: R2RNet / LOL-v2-Real in 0.56 h
+2026-11-27 09:58:14 | queue finished | all runs done
+D:\AML_assignment4\models\R2RNet\model.py:93: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  vgg.load_state_dict(torch.load(os.path.join(model_dir, 'vgg16.weight')))
+D:\AML_assignment4\scripts\test_models.py:75: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  getattr(net, sub).load_state_dict(torch.load(rd / best[key], map_location="cpu"))
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+D:\Programs\MiniConda\envs\aml4\lib\site-packages\lpips\lpips.py:107: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  self.load_state_dict(torch.load(model_path, map_location='cpu'), strict=False)
+R2RNet          LOL-v2-Real  PSNR 18.058 SSIM 0.7116 LPIPS 0.5648 | 0.6533 s/img | Decom/3180.tar + Denoise/3180.tar + Relight/2544.tar

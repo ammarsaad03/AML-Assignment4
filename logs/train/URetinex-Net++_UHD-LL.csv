@@ -1,0 +1,16 @@
+stage,step,epoch,lr,train_loss,val_psnr,val_ssim,checkpoint,elapsed_s
+decom_low,76000,10,,,,,decom\low\decom_model.pth,5199
+decom_high,7600,1,,,,,decom\high\decom_model.pth,5798
+unfolding,76000,10,,,,,unfolding\IsPretrained-False-HalfDnCNNSE_R-Illumin-c3acc07e--pami---one_step_model.pth,15692
+adjust,7600,1,,,,,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030.pth",16462
+adjust_val_ratio5,7600,1,,,13.6123,0.7082,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",16552
+adjust_val_ratio5,7600,1,,,13.6123,0.7082,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030.pth",16634
+ratio_2,7600,,,,18.9361,0.7988,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",16716
+ratio_3,7600,,,,19.1098,0.7962,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",16798
+ratio_4,7600,,,,16.5130,0.7571,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",16880
+ratio_5,7600,,,,13.6123,0.7082,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",16962
+ratio_6,7600,,,,11.4193,0.6650,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",17044
+ratio_8,7600,,,,8.6822,0.6046,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",17126
+ratio_10,7600,,,,7.3419,0.5672,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",17208
+ratio_12,7600,,,,6.5571,0.5463,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",17289
+ratio_15,7600,,,,5.9021,0.5330,"adjust\layers=[1, 2, 3]-stage=3-size=96-batch=4-328ad030ep1.pth",17371
