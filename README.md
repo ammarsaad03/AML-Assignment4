@@ -7,8 +7,7 @@ recent paired datasets (18 runs) under one protocol — the same budget of 4 GPU
 held-out validation split, no ground-truth-mean correction at test time — and compared on accuracy, colour fidelity and
 efficiency.
 
-**Report:** [report/AML_Assignment4_Report.pdf](report/AML_Assignment4_Report.pdf)
-(Word version: [report/AML_Assignment4_Report.docx](report/AML_Assignment4_Report.docx)) ·
+**Report:** ([report/AML_Assignment4_Report.docx](report/AML_Assignment4_Report.docx)) ·
 **Protocol and every deviation:** [docs/protocol.md](docs/protocol.md)
 
 ## Assignment deliverables
