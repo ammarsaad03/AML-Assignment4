@@ -1,10 +1,10 @@
 # Retinex-Centred Low-Light Image Enhancement under an Equal Compute Budget
 
-Advanced Machine Learning — Assignment 4 (Option 1: Recent Models and Datasets) · Ammar Saad · November 2026
+Advanced Machine Learning : Assignment 4 (Option 1: Recent Models and Datasets) · Ammar Saad · November 2026
 
 Six recent low-light image enhancement (LLIE) models are trained **from scratch** with their official code on three
-recent paired datasets (18 runs) under one protocol — the same budget of 4 GPU-hours per run, checkpoint selection on a
-held-out validation split, no ground-truth-mean correction at test time — and compared on accuracy, colour fidelity and
+recent paired datasets (18 runs) under one protocol ; the same budget of 4 GPU-hours per run, checkpoint selection on a
+held-out validation split, no ground-truth-mean correction at test time and compared on accuracy, colour fidelity and
 efficiency.
 
 **Report:** ([report/AML_Assignment4_Report.docx](report/AML_Assignment4_Report.docx)) ·
