@@ -1,12 +1,6 @@
-# AML Assignment 4: exact Python packages of the "aml4" environment (2026-11-25)
-#   Python 3.10.21 | PyTorch 2.7.1 CUDA 11.8 build (cu118), cuDNN 9.1.0 (bundled in the torch wheels)
-#   Trained on: Windows 11, NVIDIA GeForce RTX 3060 12 GB, driver 610.88
-# Install (Linux or Windows):  pip install -r requirements_aml4.txt
-# The torch/torchvision/torchaudio "+cu118" builds come from the PyTorch index below (not on plain PyPI).
-# No system CUDA toolkit is needed (the wheels ship CUDA runtime + cuDNN); only an NVIDIA driver >= 520.
-# See docs/environment.md for the full setup.
+# Python 3.10. Install: pip install -r requirements_aml4.txt
+# torch / torchvision / torchaudio are the CUDA 11.8 builds, served by the PyTorch index below.
 --extra-index-url https://download.pytorch.org/whl/cu118
-
 absl-py==2.5.1
 addict==2.4.0
 albucore==0.0.24
