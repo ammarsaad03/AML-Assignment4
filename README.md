@@ -92,7 +92,7 @@ eval/metrics.py PSNR / SSIM / LPIPS (as in Assignment 2)
 docs/           protocol.md (setting, rules, incidents), environment.md
 results/        test_summary.csv, complexity.csv, output_checks*.csv, per-image metrics, figures/
 logs/           training logs and per-checkpoint CSVs (logs/train), queue and benchmark logs
-report/         the report (PDF and Word)
+report/         the report (Word)
 run_all.ps1     the full pipeline: benchmark -> 18 trainings -> testing -> complexity
 ```
 
